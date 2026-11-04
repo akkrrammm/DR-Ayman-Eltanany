@@ -233,6 +233,8 @@ minutes later. Without these steps, run the workflow manually after editing.
 - `out/.htaccess` forces HTTPS, sends `/` to `/en` or `/ar` (remembered
   choice, then browser language), serves clean URLs, removes trailing
   slashes, shows the 404 page and sets caching.
+- `.htaccess` only works on Hostinger. On Vercel, `vercel.json` sends `/` and paths
+  without a language to `/en` or `/ar`, based on the browser's language.
 
 ## What's still on the roadmap after this
 

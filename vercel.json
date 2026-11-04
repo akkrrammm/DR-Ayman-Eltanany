@@ -1,0 +1,26 @@
+{
+  "redirects": [
+    {
+      "source": "/",
+      "has": [{ "type": "header", "key": "accept-language", "value": "^(?:(?!\\s*(?:en|ar))[^,]*,)*\\s*ar.*" }],
+      "destination": "/ar",
+      "permanent": false
+    },
+    {
+      "source": "/",
+      "destination": "/en",
+      "permanent": false
+    },
+    {
+      "source": "/:path((?!(?:en|ar|admin)(?:/|$)|_next/|api/|\\.well-known/)[^.]*)",
+      "has": [{ "type": "header", "key": "accept-language", "value": "^(?:(?!\\s*(?:en|ar))[^,]*,)*\\s*ar.*" }],
+      "destination": "/ar/:path",
+      "permanent": false
+    },
+    {
+      "source": "/:path((?!(?:en|ar|admin)(?:/|$)|_next/|api/|\\.well-known/)[^.]*)",
+      "destination": "/en/:path",
+      "permanent": false
+    }
+  ]
+}

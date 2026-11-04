@@ -29,8 +29,8 @@ npm run lint    # ESLint
 Every route lives under `app/[locale]/` (`en` | `ar`), pre-rendered for both
 locales. On the host, `public/.htaccess` (copied into `out/`) detects the
 visitor's preferred language and redirects `/` and bare paths (`/services`)
-to their localized form (`/en/services`); under `npm run dev`, open `/en` or
-`/ar` directly. `app/[locale]/layout.tsx` sets `dir`/`lang` and is the app's
+to their localized form (`/en/services`); on Vercel, `vercel.json` does the same.
+Under `npm run dev`, open `/en` or `/ar` directly. `app/[locale]/layout.tsx` sets `dir`/`lang` and is the app's
 root layout.
 
 RTL is handled with CSS logical properties (`ms-*`, `me-*`, `start-*`,
