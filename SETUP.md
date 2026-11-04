@@ -169,8 +169,8 @@ is involved.
 
 ### One-time Hostinger setup
 
-1. Add the site's domain (`dr-aymaneltanany.com` is assumed throughout; see
-   CONTENT-NEEDED.md if it differs) in hPanel as a regular (non-Node.js) website and
+1. Add the site's domain (`dr-aymaneltanany.com` is only an assumption here; see
+   CONTENT-NEEDED.md for everything to update once it's chosen) in hPanel as a regular (non-Node.js) website and
    enable its free SSL certificate.
 2. Enable SSH access (hPanel → Advanced → SSH Access) and note the host,
    port (usually `65002`) and username.

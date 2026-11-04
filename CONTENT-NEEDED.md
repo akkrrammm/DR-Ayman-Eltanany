@@ -101,7 +101,7 @@ If the doctor confirms it, it is a useful start for sections 1 and 2:
 
 | Needed | Notes |
 |---|---|
-| **The real domain** | `dr-aymaneltanany.com` is an assumption and has not been checked or registered. If it changes, update [lib/seo.ts](lib/seo.ts), [public/.htaccess](public/.htaccess), and `website_url` in `supabase/migrations/0004_global_settings.sql` and `0012_seed_data.sql` |
+| **The real domain** | The site's links and sharing previews currently use the temporary address `dr-ayman-eltanany.vercel.app`, set in [lib/seo.ts](lib/seo.ts). [public/.htaccess](public/.htaccess) and `website_url` in `supabase/migrations/0004_global_settings.sql` and `0012_seed_data.sql` still say `dr-aymaneltanany.com`, an assumption that has not been checked or registered. Once the real domain is chosen, update all of them |
 | A Supabase project of its own | See [SETUP.md](SETUP.md). The admin area cannot sign in until this exists |
 | A GitHub repository of its own | Needed for deployment, and for the rebuild trigger in `supabase/migrations/0018_rebuild_trigger.sql` |
 | Hostinger site and deploy secrets | See [SETUP.md](SETUP.md), section 8 |

@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import { locales, localeTag, type Locale } from "@/lib/i18n/config";
 import type { Localized } from "@/lib/types";
 
-// Assumed domain, not yet confirmed — see CONTENT-NEEDED.md. If it changes, also
-// update public/.htaccess and the website_url in supabase/migrations.
-export const SITE_URL = "https://dr-aymaneltanany.com";
+// Temporary: the Vercel address, until the real domain is chosen. Then update
+// this, public/.htaccess and the website_url in supabase/migrations — see
+// CONTENT-NEEDED.md.
+export const SITE_URL = "https://dr-ayman-eltanany.vercel.app";
 
 export const PUBLIC_PATHS = ["", "about", "services", "videos", "articles", "contact"] as const;
 export type PublicPath = (typeof PUBLIC_PATHS)[number];
