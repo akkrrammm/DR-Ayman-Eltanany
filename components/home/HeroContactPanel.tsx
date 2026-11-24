@@ -21,14 +21,14 @@ export function HeroContactPanel({ locale, contactInfo, socialLinks, className }
       <div className="glass-card-strong glass-sheen animate-float-slow flex w-full max-w-sm flex-col gap-4 overflow-hidden rounded-3xl p-5 sm:p-6 lg:w-72">
         <a
           href={contactInfo.phoneHref}
-          className="flex items-center gap-3 rounded-2xl bg-white/[0.05] p-3 transition-colors duration-300 hover:bg-white/[0.1]"
+          className="flex items-center gap-3 rounded-2xl p-3 transition-colors duration-300 hover:bg-brand-accent-soft"
         >
-          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-brand text-white">
+          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-accent text-white">
             <Icon name="phone" className="h-5 w-5" />
           </span>
           <span className="min-w-0">
             <span className="block text-xs font-medium text-brand-muted">{callLabel[locale]}</span>
-            <span dir="ltr" className="block truncate text-sm font-bold text-brand-ink">
+            <span dir="ltr" className="block truncate text-sm font-bold text-brand-navy">
               {contactInfo.phoneDisplay}
             </span>
           </span>
@@ -42,7 +42,7 @@ export function HeroContactPanel({ locale, contactInfo, socialLinks, className }
               target="_blank"
               rel="noreferrer noopener"
               aria-label={social.label[locale]}
-              className="glass-panel flex h-11 w-11 items-center justify-center rounded-xl text-brand-purple-glow transition-all duration-300 hover:-translate-y-0.5 hover:text-brand-blue"
+              className="glass-panel flex h-11 w-11 items-center justify-center rounded-xl text-brand-navy transition-all duration-300 hover:-translate-y-0.5 hover:text-brand-accent"
             >
               <Icon name={social.key} className="h-4 w-4" />
             </a>

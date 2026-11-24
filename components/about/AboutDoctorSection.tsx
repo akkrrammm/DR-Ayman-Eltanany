@@ -16,7 +16,7 @@ export function AboutDoctorSection({ locale, content }: { locale: Locale; conten
           <Reveal delay={0.1}>
             <h2
               id="about-doctor-heading"
-              className="text-3xl font-bold text-brand-ink sm:text-4xl lg:text-[2.6rem] lg:leading-tight"
+              className="text-3xl font-bold text-brand-navy sm:text-4xl lg:text-[2.6rem] lg:leading-tight"
             >
               {content.title[locale]}
             </h2>
@@ -31,7 +31,7 @@ export function AboutDoctorSection({ locale, content }: { locale: Locale; conten
           </Stagger>
 
           <Reveal delay={0.2}>
-            <GlassCard hover={false} className="glass-tint-blue mt-8 p-5">
+            <GlassCard hover={false} className="mt-8 p-5">
               <p className="text-sm font-semibold leading-relaxed text-brand-ink-soft sm:text-base">
                 “{content.supportingStatement[locale]}”
               </p>
@@ -49,7 +49,7 @@ export function AboutDoctorSection({ locale, content }: { locale: Locale; conten
 
         {/* Image second in DOM: inline-end (right in LTR, left in RTL). */}
         <Reveal delay={0.15} scale>
-          <GlassCard strong className="glass-tint-purple relative mx-auto aspect-[3/4] w-full max-w-md overflow-hidden p-3 sm:p-4">
+          <GlassCard strong className="relative mx-auto aspect-[3/4] w-full max-w-md overflow-hidden p-3 sm:p-4">
             <div className="relative h-full w-full overflow-hidden rounded-[1.5rem]">
               <Image
                 src={content.image.src}
@@ -62,7 +62,7 @@ export function AboutDoctorSection({ locale, content }: { locale: Locale; conten
             </div>
             <div
               aria-hidden="true"
-              className="animate-float-slow absolute -bottom-8 -end-8 h-40 w-40 rounded-full bg-brand-purple-soft/25 blur-3xl"
+              className="animate-float-slow absolute -bottom-8 -end-8 h-40 w-40 rounded-full bg-brand-accent/15 blur-3xl"
             />
           </GlassCard>
         </Reveal>

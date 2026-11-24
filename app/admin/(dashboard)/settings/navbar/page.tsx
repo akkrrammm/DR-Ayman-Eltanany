@@ -41,7 +41,7 @@ export default function AdminNavbarSettingsPage() {
         logo_media_id: site?.logo_media_id,
       }}
     >
-      <h2 className="mb-4 text-base font-bold text-brand-ink">Navigation Items</h2>
+      <h2 className="mb-4 text-base font-bold text-brand-navy">Navigation Items</h2>
       <CollectionManager
         table="navigation_items"
         title=""

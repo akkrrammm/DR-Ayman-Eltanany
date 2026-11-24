@@ -68,7 +68,7 @@ function NavLink({ item }: { item: NavLeaf }) {
       href={item.href}
       className={cn(
         "block rounded-lg px-3 py-2 text-sm font-medium transition-colors",
-        active ? "bg-gradient-brand text-white shadow-glass" : "text-brand-muted hover:bg-white/60 hover:text-brand-ink"
+        active ? "bg-brand-navy text-white shadow-glass" : "text-brand-muted hover:bg-white/60 hover:text-brand-ink"
       )}
     >
       {item.label}
@@ -106,7 +106,7 @@ export function Sidebar() {
   return (
     <aside className="glass-panel hidden w-64 shrink-0 flex-col gap-1 overflow-y-auto rounded-none border-e p-4 lg:flex">
       <Link href="/admin" className="mb-4 block px-3 py-2">
-        <span className="text-sm font-extrabold text-brand-ink">Dr. Ayman El-Tanany</span>
+        <span className="text-sm font-extrabold text-brand-navy">Dr. Ayman El-Tanany</span>
         <span className="block text-xs text-brand-muted">CMS Dashboard</span>
       </Link>
 

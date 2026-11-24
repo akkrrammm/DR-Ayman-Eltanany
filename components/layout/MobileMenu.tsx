@@ -46,7 +46,7 @@ export function MobileMenu({ open, onClose, locale, isActive, navigationItems, b
         <>
           <motion.div
             key="backdrop"
-            className="fixed inset-0 z-40 bg-black/50 backdrop-blur-sm lg:hidden"
+            className="fixed inset-0 z-40 bg-brand-navy/50 backdrop-blur-sm lg:hidden"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -59,7 +59,7 @@ export function MobileMenu({ open, onClose, locale, isActive, navigationItems, b
             role="dialog"
             aria-modal="true"
             aria-label={siteContent.actions.menu[locale]}
-            className="glass-card-strong fixed inset-x-4 top-4 z-50 max-h-[calc(100vh-2rem)] overflow-y-auto rounded-3xl p-6 lg:hidden"
+            className="fixed inset-x-4 top-4 z-50 max-h-[calc(100vh-2rem)] overflow-y-auto rounded-3xl border border-white/10 bg-brand-navy p-6 shadow-glass-lg lg:hidden"
             initial={{ opacity: 0, y: -18, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -18, scale: 0.97 }}
@@ -72,7 +72,7 @@ export function MobileMenu({ open, onClose, locale, isActive, navigationItems, b
                     <Image src={logo.src} alt={logo.alt[locale]} fill sizes="36px" className="object-cover" />
                   </span>
                 )}
-                <span className="font-heading text-lg font-extrabold text-brand-ink">
+                <span className="font-heading text-lg font-extrabold text-white">
                   {brandName[locale]}
                 </span>
               </span>
@@ -80,7 +80,7 @@ export function MobileMenu({ open, onClose, locale, isActive, navigationItems, b
                 type="button"
                 onClick={onClose}
                 aria-label={siteContent.actions.close[locale]}
-                className="glass-panel inline-flex h-10 w-10 items-center justify-center rounded-xl text-brand-ink transition-transform hover:scale-105 active:scale-95"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-white/10 text-white transition-transform hover:scale-105 hover:bg-white/15 active:scale-95"
               >
                 <Icon name="close" className="h-5 w-5" />
               </button>
@@ -98,8 +98,8 @@ export function MobileMenu({ open, onClose, locale, isActive, navigationItems, b
                       className={cn(
                         "flex items-center justify-between rounded-2xl px-4 py-3.5 text-base font-semibold transition-colors",
                         active
-                          ? "chip-blue"
-                          : "text-brand-ink-soft hover:bg-white/[0.06]"
+                          ? "bg-white/10 text-white"
+                          : "text-white/80 hover:bg-white/10 hover:text-white"
                       )}
                     >
                       {item.label[locale]}

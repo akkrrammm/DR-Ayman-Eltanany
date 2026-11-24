@@ -58,14 +58,14 @@ export function VideoThumbnail({
           sizes={imageSizes}
           className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/5 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-brand-navy/60 via-brand-navy/5 to-transparent" />
         <span className="absolute inset-0 flex items-center justify-center">
-          <span className="glass-card-strong flex h-16 w-16 items-center justify-center rounded-full text-brand-purple-glow shadow-glass-lg transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-110 sm:h-20 sm:w-20">
+          <span className="glass-card-strong flex h-16 w-16 items-center justify-center rounded-full text-brand-navy shadow-glass-lg transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-110 sm:h-20 sm:w-20">
             <Icon name="play" className="h-6 w-6 translate-x-0.5 sm:h-7 sm:w-7" />
           </span>
         </span>
         {durationLabel && (
-          <span className="absolute bottom-3 end-3 rounded-full bg-black/70 px-2.5 py-1 text-xs font-semibold text-white backdrop-blur-sm">
+          <span className="absolute bottom-3 end-3 rounded-full bg-brand-navy/70 px-2.5 py-1 text-xs font-semibold text-white backdrop-blur-sm">
             {durationLabel}
           </span>
         )}

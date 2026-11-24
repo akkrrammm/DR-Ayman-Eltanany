@@ -58,7 +58,7 @@ export default async function ArticlesPage({ params }: PageProps<"/[locale]/arti
       />
 
       {mainArticle && (
-        <section className="px-4 pt-16 pb-4 sm:px-6 sm:pt-24 lg:px-8" aria-label="Featured article">
+        <section className="px-4 pt-16 pb-4 sm:px-6 sm:pt-24 lg:px-8" aria-label="Featured article" data-band="alt">
           <div className="mx-auto max-w-7xl">
             <FeaturedArticle article={mainArticle} locale={locale} />
           </div>

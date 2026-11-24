@@ -136,13 +136,13 @@ export function CollectionManager({
     <div>
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h1 className="text-xl font-bold text-brand-ink">{title}</h1>
+          <h1 className="text-xl font-bold text-brand-navy">{title}</h1>
           {description && <p className="mt-1 text-sm text-brand-muted">{description}</p>}
         </div>
         <button
           type="button"
           onClick={openNew}
-          className="bg-gradient-brand shrink-0 rounded-full px-4 py-2.5 text-sm font-semibold text-white shadow-glass hover:-translate-y-0.5 hover:shadow-glass-lg"
+          className="bg-brand-accent hover:bg-brand-accent-hover shrink-0 rounded-full px-4 py-2.5 text-sm font-semibold text-white shadow-glass hover:-translate-y-0.5 hover:shadow-glass-lg"
         >
           + Add New
         </button>
@@ -153,7 +153,7 @@ export function CollectionManager({
         value={query}
         onChange={(e) => setQuery(e.target.value)}
         placeholder="Search…"
-        className="glass-panel mt-5 w-full max-w-sm rounded-xl border-transparent px-4 py-2 text-sm text-brand-ink outline-none focus-visible:outline-2 focus-visible:outline-brand-blue"
+        className="glass-panel mt-5 w-full max-w-sm rounded-xl border-transparent px-4 py-2 text-sm text-brand-ink outline-none focus-visible:outline-2 focus-visible:outline-brand-accent"
       />
 
       <div className="mt-5 flex flex-col gap-2">
@@ -166,10 +166,10 @@ export function CollectionManager({
           <div key={row.id as string} className="glass-panel flex items-center gap-3 rounded-xl p-3">
             {hasOrder && (
               <div className="flex flex-col">
-                <button type="button" onClick={() => move(row, -1)} className="text-brand-muted hover:text-brand-blue" aria-label="Move up">
+                <button type="button" onClick={() => move(row, -1)} className="text-brand-muted hover:text-brand-accent-strong" aria-label="Move up">
                   ▲
                 </button>
-                <button type="button" onClick={() => move(row, 1)} className="text-brand-muted hover:text-brand-blue" aria-label="Move down">
+                <button type="button" onClick={() => move(row, 1)} className="text-brand-muted hover:text-brand-accent-strong" aria-label="Move down">
                   ▼
                 </button>
               </div>
@@ -178,11 +178,11 @@ export function CollectionManager({
               <p className="truncate text-sm font-semibold text-brand-ink">{summarize(row, titleField)}</p>
               <div className="mt-0.5 flex gap-2">
                 {hasActive && (
-                  <span className={cn("text-xs", get(row, "is_active") === false ? "text-brand-muted" : "text-brand-blue")}>
+                  <span className={cn("text-xs", get(row, "is_active") === false ? "text-brand-muted" : "text-brand-navy")}>
                     {get(row, "is_active") === false ? "Hidden" : "Visible"}
                   </span>
                 )}
-                {hasFeatured && get(row, "is_featured") === true && <span className="text-xs text-brand-purple">Featured</span>}
+                {hasFeatured && get(row, "is_featured") === true && <span className="text-xs text-brand-accent-strong">Featured</span>}
                 {get(row, "status") ? <span className="text-xs capitalize text-brand-muted">{String(get(row, "status"))}</span> : null}
               </div>
             </button>
@@ -190,7 +190,7 @@ export function CollectionManager({
               type="button"
               onClick={() => handleDelete(row)}
               disabled={busyId === row.id}
-              className="shrink-0 rounded-lg px-3 py-1.5 text-xs font-semibold text-brand-muted hover:text-[#c8452f] disabled:opacity-50"
+              className="shrink-0 rounded-lg px-3 py-1.5 text-xs font-semibold text-brand-muted hover:text-danger disabled:opacity-50"
             >
               Delete
             </button>
@@ -259,13 +259,13 @@ function RowEditor({
   }
 
   return (
-    <div className="fixed inset-0 z-[80] flex items-center justify-center bg-black/60 p-4" onClick={attemptClose}>
+    <div className="fixed inset-0 z-[80] flex items-center justify-center bg-brand-navy/60 p-4" onClick={attemptClose}>
       <div
         className="glass-card-strong max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-3xl p-6 sm:p-8"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between">
-          <h2 className="text-lg font-bold text-brand-ink">{isNew ? "Add New" : "Edit"}</h2>
+          <h2 className="text-lg font-bold text-brand-navy">{isNew ? "Add New" : "Edit"}</h2>
           <button type="button" onClick={attemptClose} className="text-sm text-brand-muted hover:text-brand-ink">
             Close
           </button>
@@ -310,14 +310,14 @@ function RowEditor({
               <button
                 type="button"
                 onClick={() => setLang("en")}
-                className={cn("rounded-full px-4 py-1.5 text-xs font-bold", lang === "en" ? "bg-gradient-brand text-white" : "text-brand-muted")}
+                className={cn("rounded-full px-4 py-1.5 text-xs font-bold", lang === "en" ? "bg-brand-navy text-white" : "text-brand-muted")}
               >
                 English
               </button>
               <button
                 type="button"
                 onClick={() => setLang("ar")}
-                className={cn("rounded-full px-4 py-1.5 text-xs font-bold", lang === "ar" ? "bg-gradient-brand text-white" : "text-brand-muted")}
+                className={cn("rounded-full px-4 py-1.5 text-xs font-bold", lang === "ar" ? "bg-brand-navy text-white" : "text-brand-muted")}
               >
                 العربية
               </button>
@@ -340,7 +340,7 @@ function RowEditor({
             type="button"
             onClick={handleSubmit}
             disabled={saving}
-            className="bg-gradient-brand rounded-full px-6 py-2.5 text-sm font-semibold text-white shadow-glass disabled:opacity-60"
+            className="bg-brand-accent hover:bg-brand-accent-hover rounded-full px-6 py-2.5 text-sm font-semibold text-white shadow-glass disabled:opacity-60"
           >
             {saving ? "Saving…" : "Save"}
           </button>
@@ -352,7 +352,7 @@ function RowEditor({
 
 function FieldInput({ field, value, onChange }: { field: FieldConfig; value: unknown; onChange: (v: unknown) => void }): ReactNode {
   const baseClasses =
-    "glass-panel w-full rounded-xl border-transparent px-4 py-2.5 text-sm text-brand-ink outline-none focus-visible:outline-2 focus-visible:outline-brand-blue";
+    "glass-panel w-full rounded-xl border-transparent px-4 py-2.5 text-sm text-brand-ink outline-none focus-visible:outline-2 focus-visible:outline-brand-accent";
 
   if (field.type === "media") {
     return (
@@ -370,7 +370,7 @@ function FieldInput({ field, value, onChange }: { field: FieldConfig; value: unk
     <div>
       <label className="mb-1.5 block text-sm font-semibold text-brand-ink">
         {field.label}
-        {field.required && <span className="text-brand-blue"> *</span>}
+        {field.required && <span className="text-brand-accent-strong"> *</span>}
       </label>
       {field.type === "richtext" ? (
         <RichTextEditor value={(value as JSONContent) ?? null} onChange={(doc) => onChange(doc)} />

@@ -36,7 +36,7 @@ export function TrustSection({ locale, content, trustPoints }: TrustSectionProps
         </div>
 
         <Reveal delay={0.15} scale>
-          <GlassCard strong className="glass-tint-purple relative mx-auto aspect-[3/4] w-full max-w-md overflow-hidden p-3 sm:p-4">
+          <GlassCard strong className="relative mx-auto aspect-[3/4] w-full max-w-md overflow-hidden p-3 sm:p-4">
             <div className="relative h-full w-full overflow-hidden rounded-[1.5rem]">
               <Image
                 src={content.portrait.src}
@@ -48,7 +48,7 @@ export function TrustSection({ locale, content, trustPoints }: TrustSectionProps
             </div>
             <div
               aria-hidden="true"
-              className="animate-float-slow absolute -bottom-8 -start-8 h-40 w-40 rounded-full bg-brand-blue/25 blur-3xl"
+              className="animate-float-slow absolute -bottom-8 -start-8 h-40 w-40 rounded-full bg-brand-accent/15 blur-3xl"
             />
           </GlassCard>
         </Reveal>

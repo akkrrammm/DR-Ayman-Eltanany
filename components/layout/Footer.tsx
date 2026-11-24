@@ -42,22 +42,22 @@ export function Footer({
 
   return (
     <footer className="mt-24 px-3 pb-8 sm:px-6 lg:px-8">
-      <div className="glass-panel mx-auto max-w-7xl rounded-3xl px-6 py-10 sm:px-10 sm:py-12">
+      <div className="mx-auto max-w-7xl rounded-3xl border border-white/10 bg-brand-navy px-6 py-10 shadow-glass-lg sm:px-10 sm:py-12">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           <div>
-            <span className="font-heading text-xl font-extrabold text-brand-ink">
+            <span className="font-heading text-xl font-extrabold text-white">
               {brandName[locale]}
             </span>
-            <p className="mt-2 text-sm font-semibold text-brand-blue">
+            <p className="mt-2 text-sm font-semibold text-brand-accent-light">
               {brandCredentials[locale]}
             </p>
-            <p className="mt-4 max-w-xs text-sm leading-relaxed text-brand-muted">
+            <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/70">
               {tagline[locale]}
             </p>
           </div>
 
           <div>
-            <h3 className="text-sm font-bold uppercase tracking-wide text-brand-ink">
+            <h3 className="text-sm font-bold uppercase tracking-wide text-white">
               {siteContent.footer.quickLinksTitle[locale]}
             </h3>
             <ul className="mt-4 space-y-2.5">
@@ -65,7 +65,7 @@ export function Footer({
                 <li key={item.key}>
                   <Link
                     href={item.path ? `${localeRoot}/${item.path}` : localeRoot}
-                    className="text-sm text-brand-muted transition-colors hover:text-brand-blue"
+                    className="text-sm text-white/70 transition-colors hover:text-brand-accent-light"
                   >
                     {item.label[locale]}
                   </Link>
@@ -75,42 +75,42 @@ export function Footer({
           </div>
 
           <div>
-            <h3 className="text-sm font-bold uppercase tracking-wide text-brand-ink">
+            <h3 className="text-sm font-bold uppercase tracking-wide text-white">
               {siteContent.footer.contactTitle[locale]}
             </h3>
-            <ul className="mt-4 space-y-3 text-sm text-brand-muted">
+            <ul className="mt-4 space-y-3 text-sm text-white/70">
               <li className="flex items-start gap-2.5">
-                <Icon name="phone" className="mt-0.5 h-4 w-4 shrink-0 text-brand-blue" />
-                <a href={contactInfo.phoneHref} className="hover:text-brand-blue">
+                <Icon name="phone" className="mt-0.5 h-4 w-4 shrink-0 text-brand-accent-light" />
+                <a href={contactInfo.phoneHref} className="hover:text-brand-accent-light">
                   {contactInfo.phoneDisplay}
                 </a>
               </li>
               <li className="flex items-start gap-2.5">
-                <Icon name="mail" className="mt-0.5 h-4 w-4 shrink-0 text-brand-blue" />
-                <a href={contactInfo.emailHref} className="hover:text-brand-blue">
+                <Icon name="mail" className="mt-0.5 h-4 w-4 shrink-0 text-brand-accent-light" />
+                <a href={contactInfo.emailHref} className="hover:text-brand-accent-light">
                   {contactInfo.email}
                 </a>
               </li>
               {locations.map((location) => (
                 <li key={location.id} className="flex items-start gap-2.5">
-                  <Icon name="map-pin" className="mt-0.5 h-4 w-4 shrink-0 text-brand-blue" />
+                  <Icon name="map-pin" className="mt-0.5 h-4 w-4 shrink-0 text-brand-accent-light" />
                   <span className="flex flex-col">
-                    <span className="font-semibold text-brand-ink">{location.name[locale]}</span>
+                    <span className="font-semibold text-white">{location.name[locale]}</span>
                     <span>{location.address[locale]}</span>
                   </span>
                 </li>
               ))}
               <li className="flex items-start gap-2.5">
-                <Icon name="clock" className="mt-0.5 h-4 w-4 shrink-0 text-brand-blue" />
+                <Icon name="clock" className="mt-0.5 h-4 w-4 shrink-0 text-brand-accent-light" />
                 <span>
-                  <span className="font-semibold text-brand-ink">{bookingTimesLabel[locale]}:</span> {contactInfo.workingHours[locale]}
+                  <span className="font-semibold text-white">{bookingTimesLabel[locale]}:</span> {contactInfo.workingHours[locale]}
                 </span>
               </li>
             </ul>
           </div>
 
           <div>
-            <h3 className="text-sm font-bold uppercase tracking-wide text-brand-ink">
+            <h3 className="text-sm font-bold uppercase tracking-wide text-white">
               {siteContent.footer.followTitle[locale]}
             </h3>
             <div className="mt-4 flex flex-wrap gap-2.5">
@@ -121,7 +121,7 @@ export function Footer({
                   target="_blank"
                   rel="noreferrer noopener"
                   aria-label={social.label[locale]}
-                  className="glass-panel inline-flex h-10 w-10 items-center justify-center rounded-xl text-brand-purple-glow transition-all hover:-translate-y-0.5 hover:text-brand-blue"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-white/10 text-white transition-all hover:-translate-y-0.5 hover:bg-brand-accent"
                 >
                   <Icon name={social.key} className="h-4 w-4" />
                 </a>
@@ -130,7 +130,7 @@ export function Footer({
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col items-center gap-4 border-t border-brand-line/70 pt-6 text-center text-xs text-brand-muted">
+        <div className="mt-10 flex flex-col items-center gap-4 border-t border-white/15 pt-6 text-center text-xs text-white/60">
           <p>
             © {year} {brandName[locale]} — {rights[locale]}
           </p>

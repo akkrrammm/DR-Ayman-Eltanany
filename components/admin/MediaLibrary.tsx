@@ -70,7 +70,7 @@ export function MediaLibrary({ initialItems }: { initialItems: MediaRow[] }) {
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Search by file name…"
-          className="glass-panel w-full max-w-xs rounded-xl border-transparent px-4 py-2 text-sm text-brand-ink outline-none focus-visible:outline-2 focus-visible:outline-brand-blue"
+          className="glass-panel w-full max-w-xs rounded-xl border-transparent px-4 py-2 text-sm text-brand-ink outline-none focus-visible:outline-2 focus-visible:outline-brand-accent"
         />
         <div className="flex flex-wrap gap-1.5">
           {CATEGORIES.map((c) => (
@@ -80,7 +80,7 @@ export function MediaLibrary({ initialItems }: { initialItems: MediaRow[] }) {
               onClick={() => setCategory(c)}
               className={cn(
                 "rounded-full px-3 py-1.5 text-xs font-semibold capitalize",
-                category === c ? "bg-gradient-brand text-white" : "glass-panel text-brand-muted"
+                category === c ? "bg-brand-navy text-white" : "glass-panel text-brand-muted"
               )}
             >
               {c}
@@ -101,14 +101,14 @@ export function MediaLibrary({ initialItems }: { initialItems: MediaRow[] }) {
             type="button"
             disabled={uploading}
             onClick={() => fileInputRef.current?.click()}
-            className="bg-gradient-brand rounded-full px-4 py-2 text-xs font-semibold text-white shadow-glass disabled:opacity-60"
+            className="bg-brand-accent hover:bg-brand-accent-hover rounded-full px-4 py-2 text-xs font-semibold text-white shadow-glass disabled:opacity-60"
           >
             {uploading ? `Uploading… ${Math.round(progress * 100)}%` : "+ Upload File"}
           </button>
           {uploading && (
             <div className="h-1.5 w-32 overflow-hidden rounded-full bg-white/50">
               <div
-                className="bg-gradient-brand h-full rounded-full transition-[width] duration-200"
+                className="bg-brand-accent h-full rounded-full transition-[width] duration-200"
                 style={{ width: `${Math.round(progress * 100)}%` }}
               />
             </div>
@@ -183,10 +183,10 @@ function MediaDetailModal({
   }
 
   return (
-    <div className="fixed inset-0 z-[90] flex items-center justify-center bg-black/60 p-4" onClick={onClose}>
+    <div className="fixed inset-0 z-[90] flex items-center justify-center bg-brand-navy/60 p-4" onClick={onClose}>
       <div className="glass-card-strong w-full max-w-lg rounded-3xl p-6" onClick={(e) => e.stopPropagation()}>
         <div className="flex items-center justify-between">
-          <h3 className="text-base font-bold text-brand-ink">{item.file_name}</h3>
+          <h3 className="text-base font-bold text-brand-navy">{item.file_name}</h3>
           <button type="button" onClick={onClose} className="text-sm text-brand-muted hover:text-brand-ink">
             Close
           </button>
@@ -220,14 +220,14 @@ function MediaDetailModal({
         </div>
 
         <div className="mt-5 flex justify-between">
-          <button type="button" onClick={onDelete} className="text-xs font-semibold text-[#c8452f] hover:underline">
+          <button type="button" onClick={onDelete} className="text-xs font-semibold text-danger hover:underline">
             Delete File
           </button>
           <button
             type="button"
             onClick={handleSave}
             disabled={saving}
-            className="bg-gradient-brand rounded-full px-5 py-2 text-xs font-semibold text-white shadow-glass disabled:opacity-60"
+            className="bg-brand-accent hover:bg-brand-accent-hover rounded-full px-5 py-2 text-xs font-semibold text-white shadow-glass disabled:opacity-60"
           >
             {saving ? "Saving…" : "Save"}
           </button>

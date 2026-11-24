@@ -17,7 +17,7 @@ export function ResearchCard({ paper, locale }: { paper: ResearchPaper; locale: 
   const meta = [paper.journalName, paper.publishYear].filter(Boolean).join(" · ");
 
   return (
-    <GlassCard as="article" className="glass-tint-purple flex h-full flex-col overflow-hidden p-0">
+    <GlassCard as="article" className="flex h-full flex-col overflow-hidden p-0">
       <div className="relative aspect-[4/3] w-full overflow-hidden">
         {paper.image ? (
           <Image
@@ -34,8 +34,8 @@ export function ResearchCard({ paper, locale }: { paper: ResearchPaper; locale: 
         )}
       </div>
       <div className="flex flex-1 flex-col p-6">
-        {meta && <span className="text-xs font-semibold uppercase tracking-wide text-brand-blue">{meta}</span>}
-        <h3 className="mt-2 text-lg font-bold text-brand-ink">{paper.title[locale]}</h3>
+        {meta && <span className="text-xs font-semibold uppercase tracking-wide text-brand-accent-strong">{meta}</span>}
+        <h3 className="mt-2 text-lg font-bold text-brand-navy">{paper.title[locale]}</h3>
         {paper.excerpt[locale] && <p className="mt-2 flex-1 text-sm leading-relaxed text-brand-muted">{paper.excerpt[locale]}</p>}
 
         <div className="mt-4 flex flex-wrap items-center gap-4">
@@ -44,7 +44,7 @@ export function ResearchCard({ paper, locale }: { paper: ResearchPaper; locale: 
               href={paper.pdfUrl}
               target="_blank"
               rel="noreferrer noopener"
-              className="bg-gradient-brand inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold text-white shadow-glass transition-all duration-300 hover:-translate-y-0.5 hover:shadow-glass-lg"
+              className="inline-flex items-center gap-2 rounded-full bg-brand-accent px-4 py-2 text-xs font-semibold text-white shadow-glass transition-all duration-300 hover:-translate-y-0.5 hover:bg-brand-accent-hover hover:shadow-glass-lg"
             >
               <Icon name="arrow" className="h-3.5 w-3.5 rotate-90" />
               {downloadLabel[locale]}
@@ -55,7 +55,7 @@ export function ResearchCard({ paper, locale }: { paper: ResearchPaper; locale: 
               href={paper.externalUrl}
               target="_blank"
               rel="noreferrer noopener"
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-blue hover:underline"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-accent-strong hover:underline"
             >
               {viewPublishedLabel[locale]}
               <Icon name="arrow" className="h-3.5 w-3.5 rtl:rotate-180" />

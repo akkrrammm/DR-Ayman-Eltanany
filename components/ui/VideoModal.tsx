@@ -61,7 +61,7 @@ export function VideoModal({ open, onClose, video, title, locale, aspectRatio = 
         )}
       </div>
       <div className="p-6 sm:p-8">
-        <h3 className="text-xl font-bold text-brand-ink">{title[locale]}</h3>
+        <h3 className="text-xl font-bold text-brand-navy">{title[locale]}</h3>
       </div>
     </Modal>
   );

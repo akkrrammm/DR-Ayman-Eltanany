@@ -16,7 +16,7 @@ export function LanguageSwitcher({ locale, className }: { locale: Locale; classN
     <div
       role="group"
       aria-label="Language"
-      className={cn("inline-flex items-center gap-0.5 rounded-full glass-panel p-1", className)}
+      className={cn("inline-flex items-center gap-0.5 rounded-full border border-white/15 bg-white/10 p-1", className)}
     >
       {locales.map((loc) => {
         const active = loc === locale;
@@ -28,8 +28,8 @@ export function LanguageSwitcher({ locale, className }: { locale: Locale; classN
             className={cn(
               "rounded-full px-3.5 py-1.5 text-xs font-bold tracking-wide transition-all duration-300",
               active
-                ? "bg-gradient-brand text-white shadow-glass"
-                : "text-brand-ink-soft hover:text-brand-blue"
+                ? "bg-white text-brand-navy shadow-glass"
+                : "text-white/80 hover:text-white"
             )}
           >
             {localeLabel[loc]}

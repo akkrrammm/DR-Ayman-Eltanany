@@ -21,7 +21,7 @@ export function AgencyCredit({ locale }: { locale: Locale }) {
       <span
         aria-hidden="true"
         dir="ltr"
-        className="bg-gradient-brand shadow-glass inline-flex items-center gap-3 rounded-full px-5 py-2 text-white"
+        className="inline-flex items-center gap-3 rounded-full bg-white/10 px-5 py-2 text-white shadow-glass ring-1 ring-white/15"
       >
         <span className="font-[family-name:var(--font-manrope)] text-base font-extrabold tracking-tight">Transition</span>
         <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/25 bg-white/15">

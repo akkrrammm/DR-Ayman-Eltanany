@@ -39,7 +39,7 @@ export function PageEditor({ urlSlug }: { urlSlug: string }) {
   const { page, sections, videoOptions } = data;
   return (
     <div>
-      <h1 className="text-xl font-bold uppercase tracking-wide text-brand-ink">{page.name_en}</h1>
+      <h1 className="text-xl font-bold uppercase tracking-wide text-brand-navy">{page.name_en}</h1>
       <p className="mt-1 text-sm text-brand-muted">
         Sections below appear in the exact order they render on the live page. The Final CTA at the bottom of every
         page is edited once, globally, under Global Settings → Final CTA.

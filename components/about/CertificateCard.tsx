@@ -16,8 +16,8 @@ export function CertificateCard({ certificate, locale }: { certificate: Certific
         />
       </div>
       <div className="flex flex-1 flex-col p-3 pt-4">
-        <span className="text-xs font-bold uppercase tracking-wide text-brand-blue">{certificate.year}</span>
-        <h3 className="mt-1.5 text-base font-bold leading-snug text-brand-ink">{certificate.title[locale]}</h3>
+        <span className="text-xs font-bold uppercase tracking-wide text-brand-accent-strong">{certificate.year}</span>
+        <h3 className="mt-1.5 text-base font-bold leading-snug text-brand-navy">{certificate.title[locale]}</h3>
         <p className="mt-1.5 text-xs leading-relaxed text-brand-muted">{certificate.institution[locale]}</p>
       </div>
     </div>

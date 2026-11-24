@@ -29,7 +29,7 @@ export function IconBadge({ icon, size = "md", className, tone = "solid" }: Icon
         sizes[size],
         tone === "solid"
           ? "bg-gradient-brand text-white shadow-glass"
-          : "glass-panel text-brand-blue",
+          : "glass-panel text-brand-accent",
         className
       )}
     >

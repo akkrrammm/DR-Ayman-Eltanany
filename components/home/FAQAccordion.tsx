@@ -16,7 +16,7 @@ export function FAQAccordion({ item, locale }: { item: FaqItem; locale: Locale }
     <div
       className={cn(
         "glass-card overflow-hidden rounded-2xl transition-colors duration-500",
-        open && "border-brand-blue/40 bg-white/[0.07]"
+        open && "border-brand-accent/40 bg-surface"
       )}
     >
       <button
@@ -29,7 +29,7 @@ export function FAQAccordion({ item, locale }: { item: FaqItem; locale: Locale }
         <span
           className={cn(
             "text-sm font-semibold transition-colors duration-300 sm:text-base",
-            open ? "text-brand-blue" : "text-brand-ink"
+            open ? "text-brand-accent-strong" : "text-brand-navy"
           )}
         >
           {item.question[locale]}
@@ -37,7 +37,7 @@ export function FAQAccordion({ item, locale }: { item: FaqItem; locale: Locale }
         <span
           className={cn(
             "flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-all duration-500",
-            open ? "rotate-180 bg-gradient-brand text-white" : "chip-purple"
+            open ? "rotate-180 bg-brand-accent text-white" : "chip"
           )}
         >
           <Icon name="chevron-down" className="h-4 w-4" />

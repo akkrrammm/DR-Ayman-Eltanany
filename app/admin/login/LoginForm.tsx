@@ -40,7 +40,7 @@ export function LoginForm() {
           autoComplete="email"
           required
           dir="ltr"
-          className="glass-panel w-full rounded-xl border-transparent px-4 py-2.5 text-sm text-brand-ink outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue"
+          className="glass-panel w-full rounded-xl border-transparent px-4 py-2.5 text-sm text-brand-ink outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent"
         />
       </div>
 
@@ -55,12 +55,12 @@ export function LoginForm() {
           autoComplete="current-password"
           required
           dir="ltr"
-          className="glass-panel w-full rounded-xl border-transparent px-4 py-2.5 text-sm text-brand-ink outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue"
+          className="glass-panel w-full rounded-xl border-transparent px-4 py-2.5 text-sm text-brand-ink outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent"
         />
       </div>
 
       {state.error && (
-        <p role="alert" className="text-sm font-medium text-[#c8452f]">
+        <p role="alert" className="text-sm font-medium text-danger">
           {state.error}
         </p>
       )}
@@ -68,7 +68,7 @@ export function LoginForm() {
       <button
         type="submit"
         disabled={pending}
-        className="bg-gradient-brand mt-1 rounded-full px-6 py-3 text-sm font-semibold text-white shadow-glass transition-all duration-300 hover:-translate-y-0.5 hover:shadow-glass-lg disabled:pointer-events-none disabled:opacity-60"
+        className="bg-brand-accent hover:bg-brand-accent-hover mt-1 rounded-full px-6 py-3 text-sm font-semibold text-white shadow-glass transition-all duration-300 hover:-translate-y-0.5 hover:shadow-glass-lg disabled:pointer-events-none disabled:opacity-60"
       >
         {pending ? "Signing in…" : "Sign In"}
       </button>

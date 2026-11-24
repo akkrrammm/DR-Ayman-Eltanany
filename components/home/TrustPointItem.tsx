@@ -12,15 +12,15 @@ export function TrustPointItem({
   locale: Locale;
 }) {
   return (
-    <div className="group flex items-start gap-4 rounded-2xl border border-transparent p-4 transition-all duration-500 hover:border-brand-blue/25 hover:bg-white/[0.05]">
+    <div className="group flex items-start gap-4 rounded-2xl border border-transparent p-4 transition-all duration-500 hover:border-brand-accent/25 hover:bg-surface">
       <div className="relative shrink-0">
         <IconBadge icon={point.icon} />
-        <span className="absolute -end-1.5 -top-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-white/95 text-[0.65rem] font-bold text-brand-purple shadow-glass">
+        <span className="absolute -end-1.5 -top-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-white/95 text-[0.65rem] font-bold text-brand-navy shadow-glass">
           {index + 1}
         </span>
       </div>
       <div>
-        <h3 className="text-base font-bold text-brand-ink sm:text-lg">{point.title[locale]}</h3>
+        <h3 className="text-base font-bold text-brand-navy sm:text-lg">{point.title[locale]}</h3>
         <p className="mt-1 text-sm leading-relaxed text-brand-muted">{point.description[locale]}</p>
       </div>
     </div>

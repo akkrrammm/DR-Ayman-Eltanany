@@ -44,13 +44,13 @@ export function ContentModal({ item, open, onClose, locale }: ContentModalProps)
           sizes="(min-width: 640px) 42rem, 100vw"
           className="object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-black/5 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-brand-navy/45 via-brand-navy/5 to-transparent" />
         <div className="absolute bottom-4 start-4">
           <IconBadge icon={item.icon} />
         </div>
       </div>
       <div className="p-6 sm:p-8">
-        <h2 className="text-2xl font-bold text-brand-ink sm:text-3xl">{item.title[locale]}</h2>
+        <h2 className="text-2xl font-bold text-brand-navy sm:text-3xl">{item.title[locale]}</h2>
         <p className="mt-3 text-base leading-relaxed text-brand-muted">{item.description[locale]}</p>
 
         <div className="mt-6 space-y-4 text-base leading-relaxed text-brand-ink-soft">
@@ -61,11 +61,11 @@ export function ContentModal({ item, open, onClose, locale }: ContentModalProps)
 
         {item.benefits[locale].length > 0 && (
           <div className="mt-8">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-brand-purple">{benefitsLabel[locale]}</h3>
+            <h3 className="text-xs font-bold uppercase tracking-wider text-brand-navy">{benefitsLabel[locale]}</h3>
             <ul className="mt-4 space-y-3">
               {item.benefits[locale].map((benefit, index) => (
                 <li key={index} className="flex items-start gap-3 text-sm leading-relaxed text-brand-ink-soft">
-                  <span className="chip-blue mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full">
+                  <span className="chip mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full">
                     <Icon name="check" className="h-3 w-3" />
                   </span>
                   {benefit}

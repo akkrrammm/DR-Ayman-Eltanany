@@ -21,7 +21,7 @@ const successTitle = contactFormContent.success.title;
 const inputClasses =
   "glass-panel w-full rounded-2xl border-transparent px-4 py-3 text-sm text-brand-ink placeholder:text-brand-muted/70 " +
   "outline-none transition-all duration-300 focus-visible:-translate-y-0.5 focus-visible:shadow-glass-lg " +
-  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue";
+  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent";
 
 interface ContactFormProps {
   locale: Locale;
@@ -80,7 +80,7 @@ export function ContactForm({ locale, fieldLabels, successMessage, errorMessage,
 
   return (
     <form onSubmit={handleSubmit} noValidate>
-      <GlassCard hover={false} className="glass-tint-blue flex flex-col gap-5 p-6 sm:p-8">
+      <GlassCard hover={false} className="flex flex-col gap-5 p-6 sm:p-8">
       <div>
         <label htmlFor={`${formId}-name`} className="mb-2 block text-sm font-semibold text-brand-ink">
           {fieldLabels.fullName.label[locale]}
@@ -94,10 +94,10 @@ export function ContactForm({ locale, fieldLabels, successMessage, errorMessage,
           placeholder={fieldLabels.fullName.placeholder[locale]}
           aria-invalid={Boolean(errors.fullName)}
           aria-describedby={errors.fullName ? `${formId}-name-error` : undefined}
-          className={cn(inputClasses, errors.fullName && "outline outline-2 outline-[#e0574c]/70")}
+          className={cn(inputClasses, errors.fullName && "outline outline-2 outline-danger-ring/70")}
         />
         {errors.fullName && (
-          <p id={`${formId}-name-error`} className="mt-1.5 text-xs font-medium text-[#c8452f]">
+          <p id={`${formId}-name-error`} className="mt-1.5 text-xs font-medium text-danger">
             {errors.fullName}
           </p>
         )}
@@ -117,10 +117,10 @@ export function ContactForm({ locale, fieldLabels, successMessage, errorMessage,
           placeholder={fieldLabels.phone.placeholder[locale]}
           aria-invalid={Boolean(errors.phone)}
           aria-describedby={errors.phone ? `${formId}-phone-error` : undefined}
-          className={cn(inputClasses, "text-start", errors.phone && "outline outline-2 outline-[#e0574c]/70")}
+          className={cn(inputClasses, "text-start", errors.phone && "outline outline-2 outline-danger-ring/70")}
         />
         {errors.phone && (
-          <p id={`${formId}-phone-error`} className="mt-1.5 text-xs font-medium text-[#c8452f]">
+          <p id={`${formId}-phone-error`} className="mt-1.5 text-xs font-medium text-danger">
             {errors.phone}
           </p>
         )}
@@ -141,7 +141,7 @@ export function ContactForm({ locale, fieldLabels, successMessage, errorMessage,
                 aria-pressed={active}
                 className={cn(
                   "rounded-xl px-3 py-2.5 text-xs font-semibold transition-all duration-300 sm:text-sm",
-                  active ? "bg-gradient-brand text-white shadow-glass" : "glass-panel text-brand-ink-soft hover:text-brand-blue"
+                  active ? "bg-brand-navy text-white shadow-glass" : "glass-panel text-brand-ink-soft hover:text-brand-accent-strong"
                 )}
               >
                 {preferredContactOptions[method][locale]}
@@ -179,14 +179,14 @@ export function ContactForm({ locale, fieldLabels, successMessage, errorMessage,
       </div>
 
       {showFixMessage && (
-        <p role="alert" className="flex items-start gap-2 text-sm font-medium text-[#c8452f]">
+        <p role="alert" className="flex items-start gap-2 text-sm font-medium text-danger">
           <Icon name="close" className="mt-0.5 h-4 w-4 shrink-0" />
           {errorMessage[locale]}
         </p>
       )}
 
       {sent && (
-        <div role="status" className="chip-blue flex items-start gap-3 rounded-2xl p-4">
+        <div role="status" className="chip flex items-start gap-3 rounded-2xl p-4">
           <Icon name="check" className="mt-0.5 h-4 w-4 shrink-0" />
           <div>
             <p className="text-sm font-bold text-brand-ink">{successTitle[locale]}</p>
@@ -197,7 +197,7 @@ export function ContactForm({ locale, fieldLabels, successMessage, errorMessage,
 
       <button
         type="submit"
-        className="group relative mt-1 inline-flex items-center justify-center gap-2.5 rounded-full bg-gradient-brand px-6 py-3.5 font-heading text-sm font-semibold text-white shadow-glass transition-all duration-500 hover:-translate-y-0.5 hover:shadow-glass-lg active:translate-y-0"
+        className="group relative mt-1 inline-flex items-center justify-center gap-2.5 rounded-full bg-brand-accent px-6 py-3.5 font-heading text-sm font-semibold text-white shadow-glass transition-all duration-500 hover:-translate-y-0.5 hover:bg-brand-accent-hover hover:shadow-glass-lg active:translate-y-0 active:bg-brand-accent-hover"
       >
         <Icon name="whatsapp" className="h-4 w-4" />
         {contactFormContent.submit.whatsapp[locale]}

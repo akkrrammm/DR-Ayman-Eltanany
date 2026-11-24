@@ -50,11 +50,11 @@ export function SectionEditor({ id, sectionType, displayOrder, initialContent, i
         className="flex w-full items-center justify-between gap-3 px-5 py-4 text-start"
       >
         <span className="flex items-center gap-3">
-          <span className="bg-gradient-brand flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-bold text-white">
+          <span className="bg-brand-navy flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-bold text-white">
             {String(displayOrder).padStart(2, "0")}
           </span>
           <span className="text-sm font-bold text-brand-ink">{SECTION_LABELS[sectionType] ?? sectionType}</span>
-          {!visible && <span className="chip-purple rounded-full px-2 py-0.5 text-[10px] font-bold uppercase">Hidden</span>}
+          {!visible && <span className="chip rounded-full px-2 py-0.5 text-[10px] font-bold uppercase">Hidden</span>}
         </span>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} className={cn("h-4 w-4 transition-transform", open && "rotate-180")}>
           <path d="M6 9l6 6 6-6" />
@@ -87,10 +87,10 @@ export function SectionEditor({ id, sectionType, displayOrder, initialContent, i
           {bilingualFields.length > 0 && (
             <>
               <div className="mt-5 inline-flex rounded-full bg-white/60 p-1">
-                <button type="button" onClick={() => setLang("en")} className={cn("rounded-full px-4 py-1.5 text-xs font-bold", lang === "en" ? "bg-gradient-brand text-white" : "text-brand-muted")}>
+                <button type="button" onClick={() => setLang("en")} className={cn("rounded-full px-4 py-1.5 text-xs font-bold", lang === "en" ? "bg-brand-navy text-white" : "text-brand-muted")}>
                   English
                 </button>
-                <button type="button" onClick={() => setLang("ar")} className={cn("rounded-full px-4 py-1.5 text-xs font-bold", lang === "ar" ? "bg-gradient-brand text-white" : "text-brand-muted")}>
+                <button type="button" onClick={() => setLang("ar")} className={cn("rounded-full px-4 py-1.5 text-xs font-bold", lang === "ar" ? "bg-brand-navy text-white" : "text-brand-muted")}>
                   العربية
                 </button>
               </div>
@@ -104,13 +104,13 @@ export function SectionEditor({ id, sectionType, displayOrder, initialContent, i
           )}
 
           <div className="mt-6 flex items-center justify-end gap-3">
-            {saveState === "saved" && <span className="text-xs font-semibold text-brand-blue">Saved ✓</span>}
-            {saveState === "error" && <span className="text-xs font-semibold text-[#c8452f]">Could not save</span>}
+            {saveState === "saved" && <span className="text-xs font-semibold text-brand-navy">Saved ✓</span>}
+            {saveState === "error" && <span className="text-xs font-semibold text-danger">Could not save</span>}
             <button
               type="button"
               onClick={handleSave}
               disabled={saveState === "saving"}
-              className="bg-gradient-brand rounded-full px-6 py-2.5 text-sm font-semibold text-white shadow-glass disabled:opacity-60"
+              className="bg-brand-accent hover:bg-brand-accent-hover rounded-full px-6 py-2.5 text-sm font-semibold text-white shadow-glass disabled:opacity-60"
             >
               {saveState === "saving" ? "Saving…" : "Save Section"}
             </button>
@@ -146,7 +146,7 @@ function SectionField({
   videoOptions?: { id: string; title: string }[];
 }) {
   const baseClasses =
-    "glass-panel w-full rounded-xl border-transparent px-4 py-2.5 text-sm text-brand-ink outline-none focus-visible:outline-2 focus-visible:outline-brand-blue";
+    "glass-panel w-full rounded-xl border-transparent px-4 py-2.5 text-sm text-brand-ink outline-none focus-visible:outline-2 focus-visible:outline-brand-accent";
 
   if (field.type === "media") {
     return (

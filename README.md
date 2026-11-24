@@ -68,9 +68,21 @@ stay at `0`, which displays as a dash, until real figures exist. See
 
 ## Design system
 
-- **Brand tokens & liquid-glass utilities**: `app/globals.css` (`@theme`
-  block + `.glass-card`, `.glass-panel`, `.glass-card-strong`,
-  `.text-gradient-brand`, `.bg-gradient-brand`, animation keyframes).
+- **Brand colors**: all defined once in the `@theme` block of
+  `app/globals.css`. The official palette is navy `#1C2A54`
+  (`brand-navy`), terracotta `#DE633A` (`brand-accent`) with hover
+  `#AE594A` (`brand-accent-hover`), white `#FFFFFF` (`surface`), alternate
+  background `#F7F5F6` (`surface-alt`) and text `#34313B` (`brand-ink`).
+  Every other brand token is a mix of those (`brand-ink-soft`,
+  `brand-muted`, `brand-line`, `brand-accent-strong` for small accent text,
+  `brand-accent-light` for accent text on navy, `brand-accent-soft` for
+  tints). `danger` / `danger-ring` are functional error colors, not brand
+  colors. Components use these tokens only; no hardcoded colors.
+- **Surfaces & utilities**: `app/globals.css` (`.glass-card`, `.glass-panel`,
+  `.glass-card-strong`, `.chip`, `.hero-overlay`, `.text-gradient-brand`,
+  `.bg-gradient-brand`, animation keyframes). Page sections alternate
+  between `surface` and `surface-alt` automatically; `data-band="alt"` or
+  `"plain"` on a section pins it.
 - **UI primitives**: `components/ui/*` (`Button`, `GlassCard`,
   `SectionHeader`, `IconBadge`, `Modal`, `VideoThumbnail`, `VideoModal`,
   `ComingSoon`).

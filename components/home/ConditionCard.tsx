@@ -15,7 +15,7 @@ interface ConditionCardProps {
 
 export function ConditionCard({ condition, locale, onSelect }: ConditionCardProps) {
   const className =
-    "glass-card glass-card-hover glass-sheen glass-tint-purple group flex h-full w-full flex-col overflow-hidden rounded-3xl text-start";
+    "glass-card glass-card-hover glass-sheen group flex h-full w-full flex-col overflow-hidden rounded-3xl text-start";
 
   const body = (
     <>
@@ -32,9 +32,9 @@ export function ConditionCard({ condition, locale, onSelect }: ConditionCardProp
         </div>
       </div>
       <div className="flex flex-1 flex-col p-6">
-        <h3 className="text-lg font-bold text-brand-ink">{condition.title[locale]}</h3>
+        <h3 className="text-lg font-bold text-brand-navy">{condition.title[locale]}</h3>
         <p className="mt-2 flex-1 text-sm leading-relaxed text-brand-muted">{condition.description[locale]}</p>
-        <span className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-brand-blue">
+        <span className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-brand-accent-strong">
           {siteContent.actions.learnMore[locale]}
           <Icon
             name="arrow"

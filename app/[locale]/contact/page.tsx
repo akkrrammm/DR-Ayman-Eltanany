@@ -99,7 +99,7 @@ export default async function ContactPage({ params }: PageProps<"/[locale]/conta
                     <a
                       href={contactInfo.phoneHref}
                       aria-label={siteContent.actions.contactUs[locale]}
-                      className="glass-panel flex h-11 w-11 items-center justify-center rounded-xl text-brand-purple-glow transition-all duration-300 hover:-translate-y-0.5 hover:text-brand-blue"
+                      className="glass-panel flex h-11 w-11 items-center justify-center rounded-xl text-brand-navy transition-all duration-300 hover:-translate-y-0.5 hover:text-brand-accent"
                     >
                       <Icon name="phone" className="h-4 w-4" />
                     </a>
@@ -108,7 +108,7 @@ export default async function ContactPage({ params }: PageProps<"/[locale]/conta
                       target="_blank"
                       rel="noreferrer noopener"
                       aria-label="WhatsApp"
-                      className="glass-panel flex h-11 w-11 items-center justify-center rounded-xl text-brand-purple-glow transition-all duration-300 hover:-translate-y-0.5 hover:text-brand-blue"
+                      className="glass-panel flex h-11 w-11 items-center justify-center rounded-xl text-brand-navy transition-all duration-300 hover:-translate-y-0.5 hover:text-brand-accent"
                     >
                       <Icon name="whatsapp" className="h-4 w-4" />
                     </a>
@@ -117,14 +117,14 @@ export default async function ContactPage({ params }: PageProps<"/[locale]/conta
 
                 <div className="mt-6 grid gap-4 border-t border-brand-line/70 pt-6 sm:grid-cols-2">
                   <div className="flex items-start gap-3">
-                    <Icon name="clock" className="mt-0.5 h-5 w-5 shrink-0 text-brand-blue" />
+                    <Icon name="clock" className="mt-0.5 h-5 w-5 shrink-0 text-brand-accent" />
                     <p className="text-sm text-brand-muted">
                       <span className="font-semibold text-brand-ink">{bookingTimesLabel[locale]}:</span> {contactInfo.workingHours[locale]}
                     </p>
                   </div>
                   <div className="flex items-start gap-3">
-                    <Icon name="mail" className="mt-0.5 h-5 w-5 shrink-0 text-brand-blue" />
-                    <a href={contactInfo.emailHref} dir="ltr" className="text-sm text-brand-muted hover:text-brand-blue">
+                    <Icon name="mail" className="mt-0.5 h-5 w-5 shrink-0 text-brand-accent" />
+                    <a href={contactInfo.emailHref} dir="ltr" className="text-sm text-brand-muted hover:text-brand-accent-strong">
                       {contactInfo.email}
                     </a>
                   </div>

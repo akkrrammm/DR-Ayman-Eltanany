@@ -2,12 +2,11 @@ import Image from "next/image";
 import { heroContent, type HeroContent } from "@/data/hero";
 import { siteContent } from "@/data/site";
 import type { SocialLink } from "@/data/contact";
-import { localeDirection, type Locale } from "@/lib/i18n/config";
+import type { Locale } from "@/lib/i18n/config";
 import type { Localized } from "@/lib/types";
 import type { ContactInfo } from "@/lib/cms/publicSettings";
 import { Button } from "@/components/ui/Button";
 import { Reveal } from "@/components/motion/Reveal";
-import { cn } from "@/lib/utils";
 import { HeroContactPanel } from "./HeroContactPanel";
 
 interface HeroCta {
@@ -31,7 +30,6 @@ interface HeroProps {
  * (optionally) the two CTAs change per page.
  */
 export function Hero({ locale, content = heroContent, primaryCta, secondaryCta, contactInfo, socialLinks }: HeroProps) {
-  const isRtl = localeDirection[locale] === "rtl";
   const localeRoot = `/${locale}`;
 
   const primary = primaryCta ?? { label: siteContent.actions.bookAppointment, href: `${localeRoot}/contact` };
@@ -50,45 +48,35 @@ export function Hero({ locale, content = heroContent, primaryCta, secondaryCta, 
           className="object-cover"
         />
 
-        {/* Legibility scrim: tinted to match the page background on the text
-            side (so it reads as one continuous surface in either theme),
-            fully transparent well before the image's focal area — the
-            doctor stays visually clear, this only shades the reading zone. */}
+        {/* Brand overlay: deep navy behind the text, warming into terracotta
+            toward the photo (hero-overlay in globals.css; mirrored in RTL). */}
+        <div aria-hidden="true" className="hero-overlay absolute inset-0" />
+        {/* Bottom vignette — gives the photo depth. */}
         <div
           aria-hidden="true"
-          className={cn(
-            "absolute inset-0",
-            isRtl ? "bg-gradient-to-l" : "bg-gradient-to-r",
-            "from-[var(--color-hero-scrim)] from-10% via-[var(--color-hero-scrim)]/70 via-40% to-transparent"
-          )}
-        />
-        {/* Photographic bottom vignette — darkens the image itself for
-            depth, independent of page theme. */}
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent"
+          className="absolute inset-0 bg-gradient-to-t from-brand-navy/45 via-transparent to-transparent"
         />
 
         {/* Ambient light — the site's continuous, subtle "gradient movement". */}
         <div
           aria-hidden="true"
-          className="animate-float-slow absolute -top-20 end-[-5rem] h-72 w-72 rounded-full bg-brand-blue/30 blur-3xl"
+          className="animate-float-slow absolute -top-20 end-[-5rem] h-72 w-72 rounded-full bg-brand-accent/25 blur-3xl"
         />
         <div
           aria-hidden="true"
-          className="animate-float-slow absolute bottom-10 start-[-4rem] h-64 w-64 rounded-full bg-brand-purple-soft/30 blur-3xl [animation-delay:-3s]"
+          className="animate-float-slow absolute bottom-10 start-[-4rem] h-64 w-64 rounded-full bg-brand-accent/15 blur-3xl [animation-delay:-3s]"
         />
 
         <div className="relative z-10 flex h-full flex-col justify-center px-6 py-16 sm:px-10 lg:max-w-2xl lg:px-16 lg:py-24">
           <Reveal delay={0.1}>
-            <h1 className="text-balance text-4xl font-extrabold leading-[1.12] text-brand-ink sm:text-5xl lg:text-6xl">
+            <h1 className="text-balance text-4xl font-extrabold leading-[1.12] text-white sm:text-5xl lg:text-6xl">
               {content.headline[locale]}{" "}
               <span className="text-gradient-brand">{content.headlineAccent[locale]}</span>
             </h1>
           </Reveal>
 
           <Reveal delay={0.2}>
-            <p className="mt-6 max-w-lg text-pretty text-base leading-relaxed text-brand-ink-soft sm:text-lg">
+            <p className="mt-6 max-w-lg text-pretty text-base leading-relaxed text-white/85 sm:text-lg">
               {content.description[locale]}
             </p>
           </Reveal>

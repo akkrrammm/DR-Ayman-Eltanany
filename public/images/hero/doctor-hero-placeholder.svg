@@ -2,21 +2,21 @@
   <defs>
 
   <linearGradient id="hero-doctor-l-bg" x1="88.3022221559489%" y1="17.86061951567303%" x2="11.697777844051103%" y2="82.13938048432698%">
-    <stop offset="0" stop-color="#EEECFB" />
-    <stop offset="0.55" stop-color="#E5F6FD" />
+    <stop offset="0" stop-color="#f7f5f6" />
+    <stop offset="0.55" stop-color="#fbefeb" />
     <stop offset="1" stop-color="#ffffff" />
   </linearGradient>
   <linearGradient id="hero-doctor-l-brand" x1="0%" y1="0%" x2="100%" y2="100%">
-    <stop offset="0" stop-color="#2F2483" />
-    <stop offset="1" stop-color="#009EE3" />
+    <stop offset="0" stop-color="#1c2a54" />
+    <stop offset="1" stop-color="#de633a" />
   </linearGradient>
   <radialGradient id="hero-doctor-l-glow" cx="50%" cy="35%" r="65%">
-    <stop offset="0" stop-color="#009EE3" stop-opacity="0.28" />
-    <stop offset="1" stop-color="#009EE3" stop-opacity="0" />
+    <stop offset="0" stop-color="#de633a" stop-opacity="0.28" />
+    <stop offset="1" stop-color="#de633a" stop-opacity="0" />
   </radialGradient>
     <linearGradient id="hero-doctor-l-figure" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0" stop-color="#1c1657" />
-      <stop offset="1" stop-color="#009EE3" />
+      <stop offset="0" stop-color="#141e3c" />
+      <stop offset="1" stop-color="#de633a" />
     </linearGradient>
     <clipPath id="hero-doctor-l-clip"><rect width="1920" height="1080" rx="0" /></clipPath>
   </defs>
@@ -24,12 +24,12 @@
   <g clip-path="url(#hero-doctor-l-clip)">
 
   <pattern id="hero-doctor-l-dots" width="26" height="26" patternUnits="userSpaceOnUse">
-    <circle cx="2" cy="2" r="1.6" fill="#2F2483" opacity="0.08" />
+    <circle cx="2" cy="2" r="1.6" fill="#1c2a54" opacity="0.08" />
   </pattern>
   <rect width="1920" height="1080" fill="url(#hero-doctor-l-dots)" />
     <rect width="1920" height="1080" fill="url(#hero-doctor-l-glow)" />
-    <circle cx="1600" cy="160" r="380" fill="#009EE3" opacity="0.10" />
-    <circle cx="200" cy="1000" r="320" fill="#2F2483" opacity="0.12" />
+    <circle cx="1600" cy="160" r="380" fill="#de633a" opacity="0.10" />
+    <circle cx="200" cy="1000" r="320" fill="#1c2a54" opacity="0.12" />
 
     <g transform="translate(360 -420)">
     <path d="M228 1500

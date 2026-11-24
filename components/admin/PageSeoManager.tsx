@@ -56,7 +56,7 @@ export function PageSeoManager({ entries }: { entries: { page: PageRow; seo: Pag
             onClick={() => setActiveId(page.id)}
             className={cn(
               "rounded-full px-4 py-2 text-xs font-bold",
-              activeId === page.id ? "bg-gradient-brand text-white" : "glass-panel text-brand-muted"
+              activeId === page.id ? "bg-brand-navy text-white" : "glass-panel text-brand-muted"
             )}
           >
             {page.name_en}
@@ -66,21 +66,21 @@ export function PageSeoManager({ entries }: { entries: { page: PageRow; seo: Pag
 
       <div className="mt-6 flex items-center justify-between">
         <div className="inline-flex rounded-full bg-white/60 p-1">
-          <button type="button" onClick={() => setLang("en")} className={cn("rounded-full px-4 py-1.5 text-xs font-bold", lang === "en" ? "bg-gradient-brand text-white" : "text-brand-muted")}>
+          <button type="button" onClick={() => setLang("en")} className={cn("rounded-full px-4 py-1.5 text-xs font-bold", lang === "en" ? "bg-brand-navy text-white" : "text-brand-muted")}>
             English
           </button>
-          <button type="button" onClick={() => setLang("ar")} className={cn("rounded-full px-4 py-1.5 text-xs font-bold", lang === "ar" ? "bg-gradient-brand text-white" : "text-brand-muted")}>
+          <button type="button" onClick={() => setLang("ar")} className={cn("rounded-full px-4 py-1.5 text-xs font-bold", lang === "ar" ? "bg-brand-navy text-white" : "text-brand-muted")}>
             العربية
           </button>
         </div>
         <div className="flex items-center gap-3">
-          {saveState === "saved" && <span className="text-xs font-semibold text-brand-blue">Saved ✓</span>}
-          {saveState === "error" && <span className="text-xs font-semibold text-[#c8452f]">Could not save</span>}
+          {saveState === "saved" && <span className="text-xs font-semibold text-brand-navy">Saved ✓</span>}
+          {saveState === "error" && <span className="text-xs font-semibold text-danger">Could not save</span>}
           <button
             type="button"
             onClick={handleSave}
             disabled={saveState === "saving"}
-            className="bg-gradient-brand rounded-full px-6 py-2.5 text-sm font-semibold text-white shadow-glass disabled:opacity-60"
+            className="bg-brand-accent hover:bg-brand-accent-hover rounded-full px-6 py-2.5 text-sm font-semibold text-white shadow-glass disabled:opacity-60"
           >
             {saveState === "saving" ? "Saving…" : "Save"}
           </button>
@@ -97,7 +97,7 @@ export function PageSeoManager({ entries }: { entries: { page: PageRow; seo: Pag
                 rows={f.key === "seo_title" || f.key === "og_title" ? 1 : 3}
                 value={(current[key] as string) ?? ""}
                 onChange={(e) => setField(key, e.target.value)}
-                className="glass-panel w-full resize-y rounded-xl border-transparent px-4 py-2.5 text-sm text-brand-ink outline-none focus-visible:outline-2 focus-visible:outline-brand-blue"
+                className="glass-panel w-full resize-y rounded-xl border-transparent px-4 py-2.5 text-sm text-brand-ink outline-none focus-visible:outline-2 focus-visible:outline-brand-accent"
               />
             </div>
           );
@@ -112,7 +112,7 @@ export function PageSeoManager({ entries }: { entries: { page: PageRow; seo: Pag
             dir="ltr"
             value={(current.canonical_url as string) ?? ""}
             onChange={(e) => setField("canonical_url", e.target.value)}
-            className="glass-panel w-full rounded-xl border-transparent px-4 py-2.5 text-sm text-brand-ink outline-none focus-visible:outline-2 focus-visible:outline-brand-blue"
+            className="glass-panel w-full rounded-xl border-transparent px-4 py-2.5 text-sm text-brand-ink outline-none focus-visible:outline-2 focus-visible:outline-brand-accent"
           />
         </div>
         <MediaPicker

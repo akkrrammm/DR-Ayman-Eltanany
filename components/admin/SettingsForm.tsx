@@ -55,17 +55,17 @@ export function SettingsForm({ table, title, description, fields, initialValues,
     <div>
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h1 className="text-xl font-bold text-brand-ink">{title}</h1>
+          <h1 className="text-xl font-bold text-brand-navy">{title}</h1>
           {description && <p className="mt-1 text-sm text-brand-muted">{description}</p>}
         </div>
         <div className="flex items-center gap-3">
-          {saveState === "saved" && <span className="text-xs font-semibold text-brand-blue">Saved ✓</span>}
-          {saveState === "error" && <span className="text-xs font-semibold text-[#c8452f]">Could not save</span>}
+          {saveState === "saved" && <span className="text-xs font-semibold text-brand-navy">Saved ✓</span>}
+          {saveState === "error" && <span className="text-xs font-semibold text-danger">Could not save</span>}
           <button
             type="button"
             onClick={handleSave}
             disabled={saveState === "saving"}
-            className="bg-gradient-brand rounded-full px-6 py-2.5 text-sm font-semibold text-white shadow-glass hover:-translate-y-0.5 hover:shadow-glass-lg disabled:opacity-60"
+            className="bg-brand-accent hover:bg-brand-accent-hover rounded-full px-6 py-2.5 text-sm font-semibold text-white shadow-glass hover:-translate-y-0.5 hover:shadow-glass-lg disabled:opacity-60"
           >
             {saveState === "saving" ? "Saving…" : "Save Changes"}
           </button>
@@ -86,14 +86,14 @@ export function SettingsForm({ table, title, description, fields, initialValues,
             <button
               type="button"
               onClick={() => setLang("en")}
-              className={cn("rounded-full px-4 py-1.5 text-xs font-bold", lang === "en" ? "bg-gradient-brand text-white" : "text-brand-muted")}
+              className={cn("rounded-full px-4 py-1.5 text-xs font-bold", lang === "en" ? "bg-brand-navy text-white" : "text-brand-muted")}
             >
               English
             </button>
             <button
               type="button"
               onClick={() => setLang("ar")}
-              className={cn("rounded-full px-4 py-1.5 text-xs font-bold", lang === "ar" ? "bg-gradient-brand text-white" : "text-brand-muted")}
+              className={cn("rounded-full px-4 py-1.5 text-xs font-bold", lang === "ar" ? "bg-brand-navy text-white" : "text-brand-muted")}
             >
               العربية
             </button>
@@ -114,7 +114,7 @@ export function SettingsForm({ table, title, description, fields, initialValues,
 
 function SettingsFieldInput({ field, value, onChange }: { field: FieldConfig; value: unknown; onChange: (v: unknown) => void }) {
   const baseClasses =
-    "glass-panel w-full rounded-xl border-transparent px-4 py-2.5 text-sm text-brand-ink outline-none focus-visible:outline-2 focus-visible:outline-brand-blue";
+    "glass-panel w-full rounded-xl border-transparent px-4 py-2.5 text-sm text-brand-ink outline-none focus-visible:outline-2 focus-visible:outline-brand-accent";
 
   if (field.type === "media") {
     return (

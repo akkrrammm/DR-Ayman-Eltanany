@@ -49,7 +49,7 @@ export function Modal({ open, onClose, closeLabel, className, children }: ModalP
           exit={{ opacity: 0 }}
         >
           <motion.div
-            className="absolute inset-0 bg-black/65 backdrop-blur-md"
+            className="absolute inset-0 bg-brand-navy/65 backdrop-blur-md"
             onClick={onClose}
             aria-hidden="true"
             initial={{ opacity: 0 }}
@@ -74,7 +74,7 @@ export function Modal({ open, onClose, closeLabel, className, children }: ModalP
               type="button"
               onClick={onClose}
               aria-label={closeLabel}
-              className="glass-panel absolute end-4 top-4 z-20 inline-flex h-10 w-10 items-center justify-center rounded-full text-brand-ink transition-transform duration-300 hover:scale-105 active:scale-95"
+              className="glass-panel absolute end-4 top-4 z-20 inline-flex h-10 w-10 items-center justify-center rounded-full text-brand-navy transition-transform duration-300 hover:scale-105 active:scale-95"
             >
               <Icon name="close" className="h-5 w-5" />
             </button>

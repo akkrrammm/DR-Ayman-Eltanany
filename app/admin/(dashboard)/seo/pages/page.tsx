@@ -9,7 +9,7 @@ export default function AdminPageSeoPage() {
   if (entries === undefined) return null;
   return (
     <div>
-      <h1 className="text-xl font-bold text-brand-ink">Page SEO</h1>
+      <h1 className="text-xl font-bold text-brand-navy">Page SEO</h1>
       <p className="mt-1 text-sm text-brand-muted">
         Independent SEO for each of the 6 pages. Service, Condition and Article SEO live inside each item&apos;s own
         editor under Content.

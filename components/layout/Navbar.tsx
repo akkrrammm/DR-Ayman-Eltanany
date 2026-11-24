@@ -37,7 +37,7 @@ export function Navbar({ locale, navigationItems, brandName, brandCredentials, l
     <header className="sticky top-0 z-50 px-3 pt-3 sm:px-6 sm:pt-5">
       <nav
         aria-label="Primary"
-        className="glass-panel mx-auto flex max-w-7xl items-center justify-between gap-3 rounded-2xl px-4 py-2.5 sm:px-6 sm:py-3"
+        className="mx-auto flex max-w-7xl items-center justify-between gap-3 rounded-2xl border border-white/10 bg-brand-navy px-4 py-2.5 shadow-glass-lg sm:px-6 sm:py-3"
       >
         <Link href={localeRoot} className="flex items-center gap-2.5">
           {logo && (
@@ -46,10 +46,10 @@ export function Navbar({ locale, navigationItems, brandName, brandCredentials, l
             </span>
           )}
           <span className="flex flex-col leading-tight">
-            <span className="font-heading text-base font-extrabold text-brand-ink sm:text-lg">
+            <span className="font-heading text-base font-extrabold text-white sm:text-lg">
               {brandName[locale]}
             </span>
-            <span className="hidden text-[0.68rem] font-medium text-brand-muted sm:block">
+            <span className="hidden text-[0.68rem] font-medium text-white/70 sm:block">
               {brandCredentials[locale]}
             </span>
           </span>
@@ -66,12 +66,12 @@ export function Navbar({ locale, navigationItems, brandName, brandCredentials, l
                   aria-current={active ? "page" : undefined}
                   className={cn(
                     "relative block rounded-full px-4 py-2 text-sm font-semibold transition-colors duration-300",
-                    active ? "text-brand-blue" : "text-brand-ink-soft hover:text-brand-blue"
+                    active ? "text-white" : "text-white/75 hover:text-white"
                   )}
                 >
                   {item.label[locale]}
                   {active && (
-                    <span className="absolute inset-x-3.5 -bottom-0.5 h-0.5 rounded-full bg-brand-blue shadow-[0_0_10px_var(--color-brand-blue)]" />
+                    <span className="absolute inset-x-3.5 -bottom-0.5 h-0.5 rounded-full bg-brand-accent shadow-[0_0_10px_var(--color-brand-accent)]" />
                   )}
                 </Link>
               </li>
@@ -93,7 +93,7 @@ export function Navbar({ locale, navigationItems, brandName, brandCredentials, l
             onClick={() => setOpen(true)}
             aria-label={siteContent.actions.menu[locale]}
             aria-expanded={open}
-            className="glass-panel inline-flex h-10 w-10 items-center justify-center rounded-xl text-brand-ink transition-transform active:scale-95"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-white/10 text-white transition-transform hover:bg-white/15 active:scale-95"
           >
             <Icon name="menu" className="h-5 w-5" />
           </button>

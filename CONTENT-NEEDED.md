@@ -13,7 +13,7 @@ missing facts are visibly marked, so a draft can never be mistaken for a claim.
 | `[Text in brackets]` | Real text needed |
 | `—` on a statistic, certificate or career entry | Real number or year needed |
 | `--:--` on a video | Real video needed |
-| Abstract blue illustration | Real photo needed |
+| Abstract navy-and-terracotta illustration | Real photo needed |
 | Link or button that goes nowhere | Real URL or file needed |
 
 Two places to enter content:

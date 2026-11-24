@@ -1,50 +1,47 @@
 @import "tailwindcss";
 
 /* ------------------------------------------------------------------ */
-/* Design tokens — everything downstream is built from these two      */
-/* brand colors. Do not introduce unrelated colors outside this file. */
+/* Design tokens — the brand identity lives here and only here.       */
 /*                                                                     */
-/* Light is the site's only theme (dark mode was removed). Every      */
-/* other token here is a shade, tint or mix DERIVED from the two      */
-/* source hexes — do not replace them with unrelated colors.          */
+/* The six "official" values are the brand palette. Every other brand */
+/* token is a mix of those six (color-mix), never a new hue, so the   */
+/* whole site follows if one of them changes. Components use these    */
+/* tokens through Tailwind (text-brand-navy, bg-brand-accent, …); do   */
+/* not hardcode colors in components.                                  */
 /* ------------------------------------------------------------------ */
 @theme {
-  --color-brand-purple: #2f2483;
-  --color-brand-purple-dark: #201a5c;
-  --color-brand-purple-soft: #6a5fc4;
-  /* Alias kept so components that reference this token (originally added
-     for a since-removed dark theme, where the deep brand purple would
-     have vanished as foreground text) still resolve to the correct,
-     always-legible color here: literal brand purple. */
-  --color-brand-purple-glow: var(--color-brand-purple);
-  --color-brand-blue: #009ee3;
-  --color-brand-blue-dark: #0077ad;
-  --color-brand-blue-soft: #5cc4ee;
+  /* Official palette */
+  --color-brand-navy: #1c2a54; /* primary identity: header, footer, headings */
+  --color-brand-accent: #de633a; /* terracotta: primary actions, highlights */
+  --color-brand-accent-hover: #ae594a; /* hover / pressed state of the accent */
+  --color-surface: #ffffff; /* main page background */
+  --color-surface-alt: #f7f5f6; /* alternate section background */
+  --color-brand-ink: #34313b; /* main body text */
 
-  --color-brand-lavender: #eeecfb;
-  --color-brand-lavender-strong: #ded9f6;
-  --color-brand-sky: #e5f6fd;
-  --color-brand-sky-strong: #cdeefb;
+  /* Derived from the palette above */
+  --color-brand-ink-soft: color-mix(in srgb, var(--color-brand-ink) 88%, white); /* lead paragraphs */
+  --color-brand-muted: color-mix(in srgb, var(--color-brand-ink) 76%, white); /* secondary text, 5.5:1+ on both surfaces */
+  --color-brand-line: color-mix(in srgb, var(--color-brand-navy) 14%, var(--color-surface-alt)); /* borders, dividers */
+  /* Small accent-colored text: the accent itself is 3.5:1 on white, too low
+     for body-size text, so labels and links use this deeper mix (5.9:1). */
+  --color-brand-accent-strong: color-mix(in srgb, var(--color-brand-accent-hover) 80%, var(--color-brand-ink));
+  /* Accent-colored text on navy surfaces (5.8:1 on navy). */
+  --color-brand-accent-light: color-mix(in srgb, var(--color-brand-accent) 70%, white);
+  /* Tinted fills: chips, soft hovers. */
+  --color-brand-accent-soft: color-mix(in srgb, var(--color-brand-accent) 10%, white);
 
-  --color-brand-ink: #191338;
-  --color-brand-ink-soft: #4a4570;
-  --color-brand-muted: #6b6791;
-  --color-brand-line: #d9d5f2;
-
-  --color-surface: #f6f6fd;
-  --color-surface-strong: #ffffff;
+  /* Semantic states — functional colors, deliberately not brand colors. */
+  --color-danger: #c8452f;
+  --color-danger-ring: #e0574c;
 
   --font-heading: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
   --font-body: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 
-  --shadow-glass: 0 1px 1px rgba(47, 36, 131, 0.04), 0 12px 32px -12px rgba(47, 36, 131, 0.22);
-  --shadow-glass-lg: 0 2px 2px rgba(47, 36, 131, 0.05), 0 32px 64px -20px rgba(47, 36, 131, 0.32);
+  /* Navy-tinted depth (rgb of --color-brand-navy). */
+  --shadow-glass: 0 1px 1px rgba(28, 42, 84, 0.04), 0 12px 32px -12px rgba(28, 42, 84, 0.18);
+  --shadow-glass-lg: 0 2px 2px rgba(28, 42, 84, 0.05), 0 32px 64px -20px rgba(28, 42, 84, 0.28);
 
   --ease-premium: cubic-bezier(0.22, 1, 0.36, 1);
-
-  /* Legibility scrim behind the Hero headline, tinted to match the page
-     background so the photo blends into one continuous surface. */
-  --color-hero-scrim: #f7f7fd;
 }
 
 /* Arabic locale: swap both heading and body to Cairo, a font built for
@@ -55,41 +52,57 @@
 }
 
 /* ------------------------------------------------------------------ */
-/* Base                                                                */
+/* Base — in the base layer, so a utility class on an element (e.g. a */
+/* white heading on a dark card) always wins over these defaults.     */
 /* ------------------------------------------------------------------ */
-html {
-  scroll-behavior: smooth;
-  color-scheme: light;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    color-scheme: light;
+  }
+
+  body {
+    min-height: 100vh;
+    color: var(--color-brand-ink);
+    font-family: var(--font-body);
+    background-color: var(--color-surface);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    color: var(--color-brand-navy);
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--color-brand-accent) 25%, transparent);
+    color: var(--color-brand-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand-accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  /* Section rhythm: page sections alternate between the main and the
+     alternate background, starting with white right after the hero.
+     data-band="alt" / "plain" pins a section when two sections belong to
+     one visual block. --section-bg lets content match its band (e.g. the
+     career timeline's badge rings). */
+  main > section {
+    --section-bg: var(--color-surface);
+  }
+  main > section:nth-of-type(odd):not(:first-of-type):not([data-band]),
+  main > section[data-band="alt"] {
+    --section-bg: var(--color-surface-alt);
+    background-color: var(--section-bg);
+  }
 }
 
-body {
-  min-height: 100vh;
-  color: var(--color-brand-ink);
-  font-family: var(--font-body);
-  background-color: var(--color-surface);
-  background-image:
-    radial-gradient(60rem 34rem at 92% -8%, color-mix(in srgb, var(--color-brand-blue) 16%, transparent), transparent 62%),
-    radial-gradient(50rem 30rem at -8% 8%, color-mix(in srgb, var(--color-brand-purple) 14%, transparent), transparent 60%),
-    radial-gradient(46rem 30rem at 50% 115%, color-mix(in srgb, var(--color-brand-purple-soft) 12%, transparent), transparent 65%),
-    linear-gradient(180deg, #f8f8fe 0%, #f3f3fc 45%, #eef2fb 100%);
-  background-attachment: fixed;
-}
-
+/* Heading typography stays outside the base layer, exactly as before the
+   rebrand: only the heading color above may yield to utility classes. */
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-heading);
-  color: var(--color-brand-ink);
   letter-spacing: -0.01em;
-}
-
-::selection {
-  background: color-mix(in srgb, var(--color-brand-blue) 30%, transparent);
-  color: var(--color-brand-ink);
-}
-
-:focus-visible {
-  outline: 2px solid var(--color-brand-blue);
-  outline-offset: 3px;
-  border-radius: 4px;
 }
 
 ::-webkit-scrollbar {
@@ -100,29 +113,29 @@ h1, h2, h3, h4, h5, h6 {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: color-mix(in srgb, var(--color-brand-purple) 35%, transparent);
+  background: color-mix(in srgb, var(--color-brand-navy) 30%, transparent);
   border-radius: 999px;
   border: 2px solid transparent;
   background-clip: padding-box;
 }
 
 /* ------------------------------------------------------------------ */
-/* Liquid glass / 3D surface system                                    */
+/* Surfaces                                                            */
 /* ------------------------------------------------------------------ */
 @utility glass-panel {
-  background: color-mix(in srgb, white 62%, transparent);
-  backdrop-filter: blur(18px) saturate(160%);
-  -webkit-backdrop-filter: blur(18px) saturate(160%);
-  border: 1px solid color-mix(in srgb, white 60%, var(--color-brand-line) 40%);
+  background: color-mix(in srgb, var(--color-surface) 86%, transparent);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid var(--color-brand-line);
   box-shadow: var(--shadow-glass);
 }
 
 @utility glass-card {
   position: relative;
-  background: linear-gradient(155deg, color-mix(in srgb, white 78%, transparent) 0%, color-mix(in srgb, white 46%, var(--color-brand-sky) 30%) 100%);
-  backdrop-filter: blur(14px) saturate(150%);
-  -webkit-backdrop-filter: blur(14px) saturate(150%);
-  border: 1px solid color-mix(in srgb, white 70%, var(--color-brand-line) 55%);
+  background: linear-gradient(155deg, var(--color-surface) 0%, color-mix(in srgb, var(--color-surface-alt) 65%, var(--color-surface)) 100%);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  border: 1px solid var(--color-brand-line);
   box-shadow: var(--shadow-glass);
   border-radius: var(--radius-3xl, 1.75rem);
   transition:
@@ -135,30 +148,24 @@ h1, h2, h3, h4, h5, h6 {
   &:hover {
     transform: translateY(-6px);
     box-shadow: var(--shadow-glass-lg);
-    border-color: color-mix(in srgb, white 60%, var(--color-brand-blue) 30%);
+    border-color: color-mix(in srgb, var(--color-brand-accent) 45%, var(--color-brand-line));
   }
 }
 
 @utility glass-card-strong {
   position: relative;
-  background: linear-gradient(160deg, color-mix(in srgb, white 88%, transparent) 0%, color-mix(in srgb, white 58%, var(--color-brand-lavender) 55%) 100%);
-  backdrop-filter: blur(22px) saturate(170%);
-  -webkit-backdrop-filter: blur(22px) saturate(170%);
-  border: 1px solid color-mix(in srgb, white 75%, var(--color-brand-blue) 20%);
+  background: linear-gradient(160deg, var(--color-surface) 0%, color-mix(in srgb, var(--color-surface-alt) 80%, var(--color-surface)) 100%);
+  backdrop-filter: blur(22px) saturate(150%);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  border: 1px solid var(--color-brand-line);
   box-shadow: var(--shadow-glass-lg);
 }
 
-/* Small brand-tinted chips (eyebrow labels, badges) — a flat solid
-   lavender pill, part of the same light-glass material as the cards. */
-@utility chip-purple {
-  background: var(--color-brand-lavender);
+/* Small tinted pill: eyebrow labels, categories, check bullets, statuses. */
+@utility chip {
+  background: var(--color-brand-accent-soft);
   border: 1px solid transparent;
-  color: var(--color-brand-purple);
-}
-@utility chip-blue {
-  background: var(--color-brand-lavender);
-  border: 1px solid transparent;
-  color: var(--color-brand-purple);
+  color: var(--color-brand-accent-strong);
 }
 
 /* Inner top highlight — the "reflection" that sells the glass illusion. */
@@ -175,32 +182,63 @@ h1, h2, h3, h4, h5, h6 {
   }
 }
 
+/* Highlighted headline words. Built for dark surfaces (the hero). */
 @utility text-gradient-brand {
-  background: linear-gradient(100deg, var(--color-brand-purple) 10%, var(--color-brand-blue-dark) 90%);
+  background: linear-gradient(100deg, var(--color-brand-accent-light) 0%, var(--color-brand-accent) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
 /*
- * Used both as a decorative gradient AND as a solid background behind
- * white text/icons (primary buttons, the final CTA card). Its blue
- * endpoint is intentionally the deeper `brand-blue-dark`, not the bright
- * `brand-blue` — white text on the bright blue only reaches ~3:1 contrast
- * (fails WCAG AA for normal text); blue-dark reaches ~5:1.
+ * The brand gradient: navy into terracotta. Used as a surface behind white
+ * text and icons (the final CTA card, icon badges, video and research
+ * placeholders). Its warm end stays a navy/terracotta mix rather than pure
+ * terracotta, so white text keeps at least 5.4:1 contrast across the
+ * whole gradient.
  */
 @utility bg-gradient-brand {
-  background: linear-gradient(120deg, var(--color-brand-purple) 0%, var(--color-brand-purple-soft) 45%, var(--color-brand-blue-dark) 100%);
+  background: linear-gradient(
+    120deg,
+    var(--color-brand-navy) 0%,
+    color-mix(in srgb, var(--color-brand-navy) 78%, var(--color-brand-accent)) 55%,
+    color-mix(in srgb, var(--color-brand-navy) 30%, var(--color-brand-accent)) 100%
+  );
 }
 
-@utility surface-dots {
-  background-image: radial-gradient(color-mix(in srgb, var(--color-brand-purple) 22%, transparent) 1px, transparent 1px);
-  background-size: 18px 18px;
+/*
+ * The hero's brand overlay, laid over the hero photo: deep navy where the
+ * text sits, warming into terracotta toward the photo. Small screens stack
+ * text over the whole photo, so it covers evenly there; from lg it runs
+ * across, mirrored in RTL.
+ */
+@utility hero-overlay {
+  --hero-angle: 90deg;
+  background:
+    radial-gradient(42rem 30rem at 100% 0%, color-mix(in srgb, var(--color-brand-accent) 30%, transparent), transparent 65%),
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--color-brand-navy) 92%, transparent) 0%,
+      color-mix(in srgb, var(--color-brand-navy) 82%, transparent) 60%,
+      color-mix(in srgb, var(--color-brand-navy) 74%, transparent) 100%
+    );
+
+  &:where([dir="rtl"], [dir="rtl"] *) {
+    --hero-angle: 270deg;
+  }
+
+  @media (width >= 64rem) {
+    background: linear-gradient(
+      var(--hero-angle),
+      var(--color-brand-navy) 0%,
+      color-mix(in srgb, var(--color-brand-navy) 94%, transparent) 30%,
+      color-mix(in srgb, var(--color-brand-navy) 68%, transparent) 52%,
+      color-mix(in srgb, color-mix(in srgb, var(--color-brand-navy) 55%, var(--color-brand-accent)) 38%, transparent) 78%,
+      color-mix(in srgb, var(--color-brand-accent) 28%, transparent) 100%
+    );
+  }
 }
 
-/* Native scroll (touch swipe, trackpad, keyboard) stays fully functional —
-   this only hides the visible scrollbar track for horizontal galleries
-   (e.g. the Certificates carousel) that already provide their own arrows. */
 /* Minimal article-body typography for the CMS's Tiptap editor (admin-only,
    not used on the public frontend, which renders content_en/content_ar
    itself). Deliberately lightweight rather than pulling in a Tailwind
@@ -209,8 +247,8 @@ h1, h2, h3, h4, h5, h6 {
   & h2 { font-family: var(--font-heading); font-weight: 700; font-size: 1.15rem; margin: 0.9em 0 0.4em; }
   & p { margin: 0.6em 0; line-height: 1.7; }
   & ul { list-style: disc; padding-inline-start: 1.4em; margin: 0.6em 0; }
-  & blockquote { border-inline-start: 3px solid var(--color-brand-blue); padding-inline-start: 0.9em; color: var(--color-brand-muted); margin: 0.6em 0; }
-  & a { color: var(--color-brand-blue); text-decoration: underline; }
+  & blockquote { border-inline-start: 3px solid var(--color-brand-accent); padding-inline-start: 0.9em; color: var(--color-brand-muted); margin: 0.6em 0; }
+  & a { color: var(--color-brand-accent-strong); text-decoration: underline; }
   & p.is-editor-empty:first-child::before {
     content: attr(data-placeholder);
     color: var(--color-brand-muted);
@@ -220,6 +258,9 @@ h1, h2, h3, h4, h5, h6 {
   }
 }
 
+/* Native scroll (touch swipe, trackpad, keyboard) stays fully functional —
+   this only hides the visible scrollbar track for horizontal galleries
+   (e.g. the Certificates carousel) that already provide their own arrows. */
 @utility scrollbar-hide {
   scrollbar-width: none;
   -ms-overflow-style: none;
@@ -240,20 +281,20 @@ h1, h2, h3, h4, h5, h6 {
   background: linear-gradient(
     135deg,
     color-mix(in srgb, white 85%, transparent) 0%,
-    color-mix(in srgb, var(--color-brand-blue) 55%, transparent) 45%,
-    color-mix(in srgb, var(--color-brand-purple) 60%, transparent) 100%
+    color-mix(in srgb, var(--color-brand-accent) 55%, transparent) 45%,
+    color-mix(in srgb, var(--color-brand-navy) 60%, transparent) 100%
   );
   box-shadow:
-    0 20px 45px -14px color-mix(in srgb, var(--color-brand-purple) 40%, transparent),
+    0 20px 45px -14px color-mix(in srgb, var(--color-brand-navy) 35%, transparent),
     0 2px 0 0 color-mix(in srgb, white 70%, transparent) inset;
 }
 @utility glass-frame-3d-inner {
   position: relative;
   height: 100%;
   border-radius: calc(var(--radius-3xl, 1.75rem) - 2px);
-  background: linear-gradient(160deg, color-mix(in srgb, white 92%, transparent) 0%, color-mix(in srgb, white 62%, var(--color-brand-lavender) 55%) 100%);
-  backdrop-filter: blur(22px) saturate(170%);
-  -webkit-backdrop-filter: blur(22px) saturate(170%);
+  background: linear-gradient(160deg, var(--color-surface) 0%, color-mix(in srgb, var(--color-surface-alt) 85%, var(--color-surface)) 100%);
+  backdrop-filter: blur(22px) saturate(150%);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
 }
 
 /* ------------------------------------------------------------------ */

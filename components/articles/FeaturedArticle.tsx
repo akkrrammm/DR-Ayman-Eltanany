@@ -20,7 +20,7 @@ export function FeaturedArticle({ article, locale }: { article: ArticleItem; loc
 
   return (
     <>
-      <GlassCard as="article" className="glass-tint-blue overflow-hidden p-0">
+      <GlassCard as="article" className="overflow-hidden p-0">
         <button
           type="button"
           onClick={() => setOpen(true)}
@@ -36,16 +36,16 @@ export function FeaturedArticle({ article, locale }: { article: ArticleItem; loc
               sizes="(min-width: 1024px) 50vw, 100vw"
               className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
             />
-            <span className="chip-purple absolute start-4 top-4 rounded-full px-3 py-1 text-xs font-semibold">
+            <span className="chip absolute start-4 top-4 rounded-full px-3 py-1 text-xs font-semibold">
               {article.category[locale]}
             </span>
           </div>
           <div className="flex flex-col justify-center p-6 sm:p-10 lg:p-12">
-            <h2 className="text-2xl font-bold leading-tight text-brand-ink sm:text-3xl lg:text-[2rem]">
+            <h2 className="text-2xl font-bold leading-tight text-brand-navy sm:text-3xl lg:text-[2rem]">
               {article.title[locale]}
             </h2>
             <p className="mt-4 text-base leading-relaxed text-brand-muted sm:text-lg">{article.excerpt[locale]}</p>
-            <span className="mt-6 inline-flex w-fit items-center gap-2 text-sm font-semibold text-brand-blue">
+            <span className="mt-6 inline-flex w-fit items-center gap-2 text-sm font-semibold text-brand-accent-strong">
               {readArticleLabel[locale]}
               <Icon
                 name="arrow"

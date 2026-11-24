@@ -42,7 +42,7 @@ export function CertificatesSection({ locale, intro, certificates }: Certificate
               onClick={() => goTo(activeIndex - 1)}
               disabled={activeIndex === 0}
               aria-label={arrowLabels.prev[locale]}
-              className="glass-panel inline-flex h-11 w-11 items-center justify-center rounded-full text-brand-ink transition-all duration-300 hover:-translate-y-0.5 hover:text-brand-blue disabled:pointer-events-none disabled:opacity-40"
+              className="glass-panel inline-flex h-11 w-11 items-center justify-center rounded-full text-brand-navy transition-all duration-300 hover:-translate-y-0.5 hover:text-brand-accent disabled:pointer-events-none disabled:opacity-40"
             >
               <Icon name="arrow" className="h-4 w-4 rotate-180 rtl:rotate-0" />
             </button>
@@ -51,7 +51,7 @@ export function CertificatesSection({ locale, intro, certificates }: Certificate
               onClick={() => goTo(activeIndex + 1)}
               disabled={activeIndex === certificates.length - 1}
               aria-label={arrowLabels.next[locale]}
-              className="glass-panel inline-flex h-11 w-11 items-center justify-center rounded-full text-brand-ink transition-all duration-300 hover:-translate-y-0.5 hover:text-brand-blue disabled:pointer-events-none disabled:opacity-40"
+              className="glass-panel inline-flex h-11 w-11 items-center justify-center rounded-full text-brand-navy transition-all duration-300 hover:-translate-y-0.5 hover:text-brand-accent disabled:pointer-events-none disabled:opacity-40"
             >
               <Icon name="arrow" className="h-4 w-4 rtl:rotate-180" />
             </button>

@@ -20,7 +20,7 @@ interface ServiceCardProps {
 
 export function ServiceCard({ specialty, locale, onSelect }: ServiceCardProps) {
   const className =
-    "glass-card glass-card-hover glass-sheen glass-tint-blue group flex h-full w-full flex-col overflow-hidden rounded-3xl text-start";
+    "glass-card glass-card-hover glass-sheen group flex h-full w-full flex-col overflow-hidden rounded-3xl text-start";
 
   const body = (
     <>
@@ -37,9 +37,9 @@ export function ServiceCard({ specialty, locale, onSelect }: ServiceCardProps) {
         </div>
       </div>
       <div className="flex flex-1 flex-col p-6">
-        <h3 className="text-lg font-bold text-brand-ink">{specialty.title[locale]}</h3>
+        <h3 className="text-lg font-bold text-brand-navy">{specialty.title[locale]}</h3>
         <p className="mt-2 flex-1 text-sm leading-relaxed text-brand-muted">{specialty.description[locale]}</p>
-        <span className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-brand-blue">
+        <span className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-brand-accent-strong">
           {siteContent.actions.learnMore[locale]}
           <Icon
             name="arrow"

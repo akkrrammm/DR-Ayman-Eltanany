@@ -17,7 +17,7 @@ import type { Locale } from "@/lib/i18n/config";
  */
 export function ContactCallCard({ locale, content, contactInfo }: { locale: Locale; content: ContactCtaContent; contactInfo: ContactInfo }) {
   return (
-    <section className="px-4 pt-16 sm:px-6 sm:pt-24 lg:px-8">
+    <section className="px-4 pt-16 sm:px-6 sm:pt-24 lg:px-8" data-band="alt">
       <Reveal scale className="mx-auto max-w-7xl">
         <div className="glass-card-strong shadow-glass-lg grid overflow-hidden rounded-[2.25rem] lg:grid-cols-2 lg:rounded-[2.75rem]">
           <div className="relative aspect-[4/3] w-full lg:aspect-auto lg:min-h-[420px]">
@@ -34,13 +34,13 @@ export function ContactCallCard({ locale, content, contactInfo }: { locale: Loca
           <div className="flex items-center p-6 sm:p-10 lg:p-12">
             <div className="glass-frame-3d w-full">
               <div className="glass-frame-3d-inner flex flex-col gap-5 p-6 sm:p-8">
-                <h2 className="text-2xl font-bold leading-tight text-brand-ink sm:text-3xl">{content.heading[locale]}</h2>
+                <h2 className="text-2xl font-bold leading-tight text-brand-navy sm:text-3xl">{content.heading[locale]}</h2>
 
                 {content.lines[locale].length > 0 && (
                   <ul className="flex flex-col gap-2.5">
                     {content.lines[locale].map((line, index) => (
                       <li key={index} className="flex items-start gap-2.5 text-sm leading-relaxed text-brand-ink-soft sm:text-base">
-                        <span className="chip-blue mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full">
+                        <span className="chip mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full">
                           <Icon name="check" className="h-3 w-3" />
                         </span>
                         {line}

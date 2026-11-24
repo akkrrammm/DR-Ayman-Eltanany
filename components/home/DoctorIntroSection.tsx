@@ -14,7 +14,7 @@ export function DoctorIntroSection({ locale, content }: { locale: Locale; conten
           <div>
             <h2
               id="doctor-intro-heading"
-              className="text-3xl font-bold text-brand-ink sm:text-4xl lg:text-[2.6rem] lg:leading-tight"
+              className="text-3xl font-bold text-brand-navy sm:text-4xl lg:text-[2.6rem] lg:leading-tight"
             >
               {content.title[locale]}
             </h2>
@@ -34,7 +34,7 @@ export function DoctorIntroSection({ locale, content }: { locale: Locale; conten
 
         {/* Video second in DOM: sits at the inline-end (right in LTR, left in RTL). */}
         <Reveal delay={0.15} scale>
-          <GlassCard className="glass-tint-blue p-3 sm:p-4">
+          <GlassCard className="p-3 sm:p-4">
             <VideoThumbnail
               video={content.video}
               title={content.title}

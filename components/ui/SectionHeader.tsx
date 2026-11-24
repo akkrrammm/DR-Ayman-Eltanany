@@ -31,7 +31,7 @@ export function SectionHeader({
     <div className={cn("mx-auto max-w-2xl text-center", className)}>
       <TitleTag
         id={headingId}
-        className="mt-4 text-3xl font-bold text-balance text-brand-ink sm:text-4xl lg:text-[2.75rem] lg:leading-[1.15]"
+        className="mt-4 text-3xl font-bold text-balance text-brand-navy sm:text-4xl lg:text-[2.75rem] lg:leading-[1.15]"
       >
         {title[locale]}
       </TitleTag>

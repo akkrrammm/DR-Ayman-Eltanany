@@ -30,11 +30,11 @@ export function ArticleModal({ article, open, onClose, locale }: ArticleModalPro
           sizes="(min-width: 640px) 42rem, 100vw"
           className="object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/5 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-brand-navy/55 via-brand-navy/5 to-transparent" />
       </div>
       <div className="p-6 sm:p-8">
         <div className="flex flex-wrap items-center gap-3 text-xs font-medium text-brand-muted">
-          <span className="chip-purple rounded-full px-3 py-1 font-semibold">
+          <span className="chip rounded-full px-3 py-1 font-semibold">
             {article.category[locale]}
           </span>
           <time dateTime={article.date}>{date}</time>
@@ -43,7 +43,7 @@ export function ArticleModal({ article, open, onClose, locale }: ArticleModalPro
             {article.readTimeMinutes} {siteContent.actions.minRead[locale]}
           </span>
         </div>
-        <h2 className="mt-4 text-2xl font-bold text-brand-ink sm:text-3xl">{article.title[locale]}</h2>
+        <h2 className="mt-4 text-2xl font-bold text-brand-navy sm:text-3xl">{article.title[locale]}</h2>
         <div className="mt-6 space-y-4 text-base leading-relaxed text-brand-ink-soft">
           {article.content[locale].map((paragraph, index) => (
             <p key={index}>{paragraph}</p>
