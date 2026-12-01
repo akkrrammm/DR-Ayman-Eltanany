@@ -7,7 +7,7 @@ export function VideoCard({ video, locale }: { video: VideoItem; locale: Locale 
   return (
     <GlassCard className="flex h-full flex-col overflow-hidden p-3 sm:p-4">
       <VideoThumbnail
-        video={{ poster: video.thumbnail, src: video.src }}
+        video={{ poster: video.thumbnail, src: video.src, externalUrl: video.externalUrl }}
         title={video.title}
         locale={locale}
         imageSizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"

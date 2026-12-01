@@ -6,13 +6,14 @@ import { EASE_PREMIUM } from "@/lib/motion";
 
 interface CounterProps {
   value: number;
+  prefix?: string;
   suffix?: string;
   duration?: number;
   locale?: string;
 }
 
 /** Animates 0 -> value once the element scrolls into view. */
-export function Counter({ value, suffix = "", duration = 1.8, locale }: CounterProps) {
+export function Counter({ value, prefix = "", suffix = "", duration = 1.8, locale }: CounterProps) {
   const ref = useRef<HTMLSpanElement>(null);
   const isInView = useInView(ref, { once: true, margin: "-80px" });
   const [display, setDisplay] = useState(0);
@@ -30,8 +31,9 @@ export function Counter({ value, suffix = "", duration = 1.8, locale }: CounterP
   const formatted = display.toLocaleString(locale);
 
   return (
-    <span ref={ref} aria-label={`${value.toLocaleString(locale)}${suffix}`}>
+    <span ref={ref} aria-label={`${prefix}${value.toLocaleString(locale)}${suffix}`}>
       <span aria-hidden="true">
+        {prefix}
         {formatted}
         {suffix}
       </span>

@@ -1,5 +1,5 @@
 import type { ConditionItem } from "@/data/conditions";
-import { siteContent } from "@/data/site";
+import { UiText } from "@/components/ui/UiText";
 import type { IntroContent } from "@/lib/cms/publicSections";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Button } from "@/components/ui/Button";
@@ -35,7 +35,7 @@ export function ConditionsSection({ locale, intro, conditions }: ConditionsSecti
 
         <div className="mt-12 flex justify-center">
           <Button href={`/${locale}/services`} variant="secondary" withArrow>
-            {siteContent.actions.exploreAllConditions[locale]}
+            <UiText k="explore_all_conditions" locale={locale} />
           </Button>
         </div>
       </div>

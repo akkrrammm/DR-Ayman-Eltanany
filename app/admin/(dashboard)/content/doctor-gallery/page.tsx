@@ -2,6 +2,7 @@
 
 import { getAdminDoctorGallery } from "@/lib/cms/adminQueries";
 import { useAdminData } from "@/components/admin/useAdminData";
+import { AdminLoading } from "@/components/admin/AdminLoading";
 import { CollectionManager, type FieldConfig } from "@/components/admin/CollectionManager";
 
 const fields: FieldConfig[] = [
@@ -17,7 +18,7 @@ const fields: FieldConfig[] = [
 
 export default function AdminDoctorGalleryPage() {
   const rows = useAdminData(getAdminDoctorGallery);
-  if (rows === undefined) return null;
+  if (rows === undefined) return <AdminLoading />;
   return (
     <CollectionManager
       table="doctor_gallery"

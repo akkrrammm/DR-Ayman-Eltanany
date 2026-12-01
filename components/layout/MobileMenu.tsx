@@ -4,7 +4,9 @@ import { useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
-import { siteContent } from "@/data/site";
+import { useUiLabels } from "@/components/ui/UiLabelsProvider";
+import type { NavbarContent } from "@/lib/cms/publicSettings";
+import { toLocaleHref } from "@/lib/links";
 import type { NavItem } from "@/data/navigation";
 import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/icons/Icon";
@@ -21,10 +23,12 @@ interface MobileMenuProps {
   navigationItems: NavItem[];
   brandName: Localized;
   logo: MediaImage | null;
+  appointment: NavbarContent;
 }
 
-export function MobileMenu({ open, onClose, locale, isActive, navigationItems, brandName, logo }: MobileMenuProps) {
+export function MobileMenu({ open, onClose, locale, isActive, navigationItems, brandName, logo, appointment }: MobileMenuProps) {
   const localeRoot = `/${locale}`;
+  const labels = useUiLabels();
 
   useEffect(() => {
     if (!open) return;
@@ -58,7 +62,7 @@ export function MobileMenu({ open, onClose, locale, isActive, navigationItems, b
             key="panel"
             role="dialog"
             aria-modal="true"
-            aria-label={siteContent.actions.menu[locale]}
+            aria-label={labels.menu[locale]}
             className="fixed inset-x-4 top-4 z-50 max-h-[calc(100vh-2rem)] overflow-y-auto rounded-3xl border border-white/10 bg-brand-navy p-6 shadow-glass-lg lg:hidden"
             initial={{ opacity: 0, y: -18, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -79,7 +83,7 @@ export function MobileMenu({ open, onClose, locale, isActive, navigationItems, b
               <button
                 type="button"
                 onClick={onClose}
-                aria-label={siteContent.actions.close[locale]}
+                aria-label={labels.close[locale]}
                 className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-white/10 text-white transition-transform hover:scale-105 hover:bg-white/15 active:scale-95"
               >
                 <Icon name="close" className="h-5 w-5" />
@@ -110,8 +114,8 @@ export function MobileMenu({ open, onClose, locale, isActive, navigationItems, b
               })}
             </ul>
 
-            <Button href={`${localeRoot}/contact`} size="lg" className="mt-6 w-full" onClick={onClose}>
-              {siteContent.actions.bookAppointment[locale]}
+            <Button href={toLocaleHref(locale, appointment.appointmentUrl)} size="lg" className="mt-6 w-full" onClick={onClose}>
+              {appointment.appointmentLabel[locale]}
             </Button>
           </motion.div>
         </>

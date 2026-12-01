@@ -2,6 +2,7 @@
 
 import { getAdminReviews } from "@/lib/cms/adminQueries";
 import { useAdminData } from "@/components/admin/useAdminData";
+import { AdminLoading } from "@/components/admin/AdminLoading";
 import { CollectionManager, type FieldConfig } from "@/components/admin/CollectionManager";
 
 const fields: FieldConfig[] = [
@@ -18,7 +19,7 @@ const fields: FieldConfig[] = [
 
 export default function AdminReviewsPage() {
   const rows = useAdminData(getAdminReviews);
-  if (rows === undefined) return null;
+  if (rows === undefined) return <AdminLoading />;
   return (
     <CollectionManager
       table="reviews"

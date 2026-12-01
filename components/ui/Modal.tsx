@@ -43,6 +43,7 @@ export function Modal({ open, onClose, closeLabel, className, children }: ModalP
     <AnimatePresence>
       {open && (
         <motion.div
+          data-modal-root
           className="fixed inset-0 z-[70] flex items-center justify-center p-4 sm:p-6"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}

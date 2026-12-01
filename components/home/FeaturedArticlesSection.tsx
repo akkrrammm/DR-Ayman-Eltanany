@@ -1,5 +1,5 @@
 import type { ArticleItem } from "@/data/articles";
-import { siteContent } from "@/data/site";
+import { UiText } from "@/components/ui/UiText";
 import type { IntroContent } from "@/lib/cms/publicSections";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Button } from "@/components/ui/Button";
@@ -35,7 +35,7 @@ export function FeaturedArticlesSection({ locale, intro, articles }: FeaturedArt
 
         <div className="mt-12 flex justify-center">
           <Button href={`/${locale}/articles`} variant="secondary" withArrow>
-            {siteContent.actions.viewAllArticles[locale]}
+            <UiText k="view_all_articles" locale={locale} />
           </Button>
         </div>
       </div>

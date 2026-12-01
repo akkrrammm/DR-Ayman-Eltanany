@@ -2,7 +2,7 @@
 
 import { Modal } from "@/components/ui/Modal";
 import { Icon } from "@/components/icons/Icon";
-import { siteContent } from "@/data/site";
+import { useUiLabels } from "@/components/ui/UiLabelsProvider";
 import type { Locale } from "@/lib/i18n/config";
 import type { Localized, MediaVideo } from "@/lib/types";
 import { cn } from "@/lib/utils";
@@ -19,12 +19,13 @@ interface VideoModalProps {
 
 export function VideoModal({ open, onClose, video, title, locale, aspectRatio = "video" }: VideoModalProps) {
   const isPortrait = aspectRatio === "portrait";
+  const labels = useUiLabels();
 
   return (
     <Modal
       open={open}
       onClose={onClose}
-      closeLabel={siteContent.actions.close[locale]}
+      closeLabel={labels.close[locale]}
       className={isPortrait ? "max-w-sm" : "max-w-3xl"}
     >
       <div
@@ -56,7 +57,7 @@ export function VideoModal({ open, onClose, video, title, locale, aspectRatio = 
         ) : (
           <div className="flex h-full w-full flex-col items-center justify-center gap-3 bg-gradient-brand p-8 text-center text-white">
             <Icon name="play" className="h-10 w-10 opacity-90" />
-            <p className="max-w-sm text-sm font-medium">{siteContent.actions.videoComingSoon[locale]}</p>
+            <p className="max-w-sm text-sm font-medium">{labels.video_coming_soon[locale]}</p>
           </div>
         )}
       </div>

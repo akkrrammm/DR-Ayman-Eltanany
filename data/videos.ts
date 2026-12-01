@@ -21,6 +21,8 @@ export interface VideoItem {
    * swap this one string per video, nothing else changes.
    */
   src: string;
+  /** A YouTube/Vimeo embed URL, played in an iframe instead of `src`. */
+  externalUrl?: string;
   /** mm:ss shown on the card; "--:--" until the real video exists. */
   duration: string;
   category: Localized;

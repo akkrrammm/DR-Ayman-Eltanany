@@ -4,16 +4,12 @@ import type { CertificateItem } from "@/data/certificates";
 import type { IntroContent } from "@/lib/cms/publicSections";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Icon } from "@/components/icons/Icon";
+import { useUiLabels } from "@/components/ui/UiLabelsProvider";
 import { Reveal } from "@/components/motion/Reveal";
 import type { Locale } from "@/lib/i18n/config";
 import { useHorizontalSlider } from "@/lib/useHorizontalSlider";
 import { cn } from "@/lib/utils";
 import { CertificateCard } from "./CertificateCard";
-
-const arrowLabels = {
-  prev: { en: "Previous certificate", ar: "الشهادة السابقة" },
-  next: { en: "Next certificate", ar: "الشهادة التالية" },
-} as const;
 
 /** A premium horizontal certificate gallery — see lib/useHorizontalSlider.ts for the drag/arrow behavior. */
 interface CertificatesSectionProps {
@@ -23,6 +19,7 @@ interface CertificatesSectionProps {
 }
 
 export function CertificatesSection({ locale, intro, certificates }: CertificatesSectionProps) {
+  const labels = useUiLabels();
   const { trackRef, setCardRef, activeIndex, goTo, onPointerDown, onPointerMove, endDrag } = useHorizontalSlider(certificates.length);
 
   return (
@@ -41,7 +38,7 @@ export function CertificatesSection({ locale, intro, certificates }: Certificate
               type="button"
               onClick={() => goTo(activeIndex - 1)}
               disabled={activeIndex === 0}
-              aria-label={arrowLabels.prev[locale]}
+              aria-label={labels.previous_certificate[locale]}
               className="glass-panel inline-flex h-11 w-11 items-center justify-center rounded-full text-brand-navy transition-all duration-300 hover:-translate-y-0.5 hover:text-brand-accent disabled:pointer-events-none disabled:opacity-40"
             >
               <Icon name="arrow" className="h-4 w-4 rotate-180 rtl:rotate-0" />
@@ -50,7 +47,7 @@ export function CertificatesSection({ locale, intro, certificates }: Certificate
               type="button"
               onClick={() => goTo(activeIndex + 1)}
               disabled={activeIndex === certificates.length - 1}
-              aria-label={arrowLabels.next[locale]}
+              aria-label={labels.next_certificate[locale]}
               className="glass-panel inline-flex h-11 w-11 items-center justify-center rounded-full text-brand-navy transition-all duration-300 hover:-translate-y-0.5 hover:text-brand-accent disabled:pointer-events-none disabled:opacity-40"
             >
               <Icon name="arrow" className="h-4 w-4 rtl:rotate-180" />

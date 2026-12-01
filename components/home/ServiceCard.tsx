@@ -2,7 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { Icon } from "@/components/icons/Icon";
 import { IconBadge } from "@/components/ui/IconBadge";
-import { siteContent } from "@/data/site";
+import { UiText } from "@/components/ui/UiText";
 import type { SpecialtyItem } from "@/data/specialties";
 import type { Locale } from "@/lib/i18n/config";
 
@@ -40,7 +40,7 @@ export function ServiceCard({ specialty, locale, onSelect }: ServiceCardProps) {
         <h3 className="text-lg font-bold text-brand-navy">{specialty.title[locale]}</h3>
         <p className="mt-2 flex-1 text-sm leading-relaxed text-brand-muted">{specialty.description[locale]}</p>
         <span className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-brand-accent-strong">
-          {siteContent.actions.learnMore[locale]}
+          <UiText k="learn_more" locale={locale} />
           <Icon
             name="arrow"
             className="h-4 w-4 rtl:rotate-180 transition-transform duration-300 group-hover:translate-x-1 rtl:group-hover:-translate-x-1"
@@ -51,10 +51,21 @@ export function ServiceCard({ specialty, locale, onSelect }: ServiceCardProps) {
   );
 
   if (onSelect) {
+    // A real link to the service's own page (for search engines, new tabs and no-JS);
+    // a plain click opens the pop-up instead, as before.
     return (
-      <button type="button" onClick={onSelect} aria-haspopup="dialog" className={className}>
+      <a
+        href={`/${locale}/services/${specialty.slug}`}
+        onClick={(event) => {
+          if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+          event.preventDefault();
+          onSelect();
+        }}
+        aria-haspopup="dialog"
+        className={className}
+      >
         {body}
-      </button>
+      </a>
     );
   }
 

@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build && node scripts/fix-export-segment-paths.mjs",
+    "build": "node scripts/clear-fetch-cache.mjs && next build && node scripts/fix-export-segment-paths.mjs",
     "start": "next start",
     "lint": "eslint"
   },

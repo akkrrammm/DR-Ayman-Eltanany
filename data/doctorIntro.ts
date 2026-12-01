@@ -29,10 +29,10 @@ export const doctorIntroContent: DoctorIntroContent = {
   },
   video: {
     poster: {
-      src: "/images/video/introduction-video-placeholder.svg",
+      src: "/images/doctor/ayman-eltanany-intro-cover.webp",
       alt: {
-        en: "Introductory video placeholder thumbnail",
-        ar: "صورة مصغرة مؤقتة للفيديو التعريفي",
+        en: "Dr. Ayman El-Tanany, introduction video",
+        ar: "د. أيمن الطناني، فيديو تعريفي",
       },
     },
     // Empty until Dr. Ayman El-Tanany's real introduction video is available:

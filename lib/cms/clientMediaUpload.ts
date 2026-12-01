@@ -74,6 +74,71 @@ function uploadWithProgress(
  * directly, so this is both more robust and simply faster (one hop instead
  * of two).
  */
+/** File extensions accepted per MIME type — a renamed file (e.g. a .exe called photo.png) is rejected. */
+const EXTENSIONS: Record<string, string[]> = {
+  "image/png": ["png"],
+  "image/jpeg": ["jpg", "jpeg"],
+  "image/webp": ["webp"],
+  "image/svg+xml": ["svg"],
+  "image/gif": ["gif"],
+  "video/mp4": ["mp4", "m4v"],
+  "video/webm": ["webm"],
+  "video/quicktime": ["mov"],
+  "application/pdf": ["pdf"],
+};
+
+/** Checks a file against a bucket's type, extension and size limits before any upload starts. */
+export function validateFile(file: File, bucket: MediaBucket): string | null {
+  if (!file || file.size === 0) return "No file selected.";
+  const limits = BUCKET_LIMITS[bucket];
+  if (!limits.mimeTypes.includes(file.type)) {
+    const allowed = limits.mimeTypes.map((m) => EXTENSIONS[m]?.[0]?.toUpperCase() ?? m).join(", ");
+    return `${file.type || "This file type"} can't be used here. Allowed: ${allowed}.`;
+  }
+  const ext = (file.name.split(".").pop() ?? "").toLowerCase();
+  if (!(EXTENSIONS[file.type] ?? []).includes(ext)) return `The file name ends in ".${ext}", which doesn't match its type (${file.type}).`;
+  if (file.size > limits.maxBytes) return `File is too large: ${(file.size / 1024 / 1024).toFixed(1)} MB (max ${(limits.maxBytes / 1024 / 1024).toFixed(0)} MB).`;
+  return null;
+}
+
+function kindFor(bucket: MediaBucket): MediaRow["kind"] {
+  return bucket === "videos" ? "video" : bucket === "documents" ? "document" : "image";
+}
+
+async function sendToStorage(
+  supabase: SupabaseClient<Database>,
+  file: File,
+  bucket: MediaBucket,
+  category: string,
+  onProgress?: (fraction: number) => void
+): Promise<{ ok: true; path: string; userId: string } | { ok: false; error: string }> {
+  const invalid = validateFile(file, bucket);
+  if (invalid) return { ok: false, error: invalid };
+
+  const {
+    data: { session },
+  } = await supabase.auth.getSession();
+  if (!session) return { ok: false, error: "Your session has expired — please sign in again." };
+
+  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  if (!supabaseUrl || !anonKey) return { ok: false, error: "Supabase isn't configured (missing env vars)." };
+
+  const ext = (file.name.split(".").pop() ?? "bin").toLowerCase();
+  const path = `${category}/${crypto.randomUUID()}.${ext}`;
+  try {
+    await uploadWithProgress(
+      `${supabaseUrl}/storage/v1/object/${bucket}/${path}`,
+      file,
+      { apikey: anonKey, Authorization: `Bearer ${session.access_token}`, "x-upsert": "false" },
+      onProgress
+    );
+  } catch (err) {
+    return { ok: false, error: err instanceof Error ? err.message : "Upload failed." };
+  }
+  return { ok: true, path, userId: session.user.id };
+}
+
 export async function uploadMediaFromBrowser(
   supabase: SupabaseClient<Database>,
   options: {
@@ -86,58 +151,22 @@ export async function uploadMediaFromBrowser(
   }
 ): Promise<ClientUploadResult> {
   const { file, bucket, category, altEn, altAr, onProgress } = options;
-
-  if (!file || file.size === 0) return { ok: false, error: "No file selected." };
-
-  const limits = BUCKET_LIMITS[bucket];
-  if (!limits.mimeTypes.includes(file.type)) {
-    return { ok: false, error: `${file.type || "This file type"} isn't allowed in the "${bucket}" bucket.` };
-  }
-  if (file.size > limits.maxBytes) {
-    return { ok: false, error: `File is too large (max ${(limits.maxBytes / 1024 / 1024).toFixed(0)}MB).` };
-  }
-
-  const {
-    data: { session },
-  } = await supabase.auth.getSession();
-  if (!session) return { ok: false, error: "Your session has expired — please sign in again." };
-
-  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-  if (!supabaseUrl || !anonKey) return { ok: false, error: "Supabase isn't configured (missing env vars)." };
-
-  const ext = file.name.split(".").pop() ?? "bin";
-  const path = `${category}/${crypto.randomUUID()}.${ext}`;
-  const uploadUrl = `${supabaseUrl}/storage/v1/object/${bucket}/${path}`;
-
-  try {
-    await uploadWithProgress(
-      uploadUrl,
-      file,
-      {
-        apikey: anonKey,
-        Authorization: `Bearer ${session.access_token}`,
-        "x-upsert": "false",
-      },
-      onProgress
-    );
-  } catch (err) {
-    return { ok: false, error: err instanceof Error ? err.message : "Upload failed." };
-  }
+  const sent = await sendToStorage(supabase, file, bucket, category, onProgress);
+  if (!sent.ok) return { ok: false, error: sent.error };
 
   const { data, error: insertError } = await supabase
     .from("media")
     .insert({
       bucket_id: bucket,
-      storage_path: path,
+      storage_path: sent.path,
       file_name: file.name,
       mime_type: file.type,
       file_size: file.size,
-      kind: bucket === "videos" ? "video" : "image",
+      kind: kindFor(bucket),
       category,
       alt_text_en: altEn || null,
       alt_text_ar: altAr || null,
-      uploaded_by: session.user.id,
+      uploaded_by: sent.userId,
     })
     .select("*")
     .single();
@@ -145,9 +174,39 @@ export async function uploadMediaFromBrowser(
   if (insertError || !data) {
     // Roll back the orphaned Storage object so a failed insert never
     // leaves an unreferenced file behind.
-    await supabase.storage.from(bucket).remove([path]);
+    await supabase.storage.from(bucket).remove([sent.path]);
     return { ok: false, error: insertError?.message ?? "Could not save the uploaded file's record." };
   }
 
+  return { ok: true, data };
+}
+
+/**
+ * Replaces the FILE behind an existing media record and keeps the record
+ * (its id, alt text, category). Every page, card or section that uses this
+ * media updates at once, with nothing to re-link. The old file is removed
+ * from Storage afterwards.
+ */
+export async function replaceMediaFile(
+  supabase: SupabaseClient<Database>,
+  media: MediaRow,
+  file: File,
+  onProgress?: (fraction: number) => void
+): Promise<ClientUploadResult> {
+  const bucket: MediaBucket = media.bucket_id ?? (media.kind === "video" ? "videos" : media.kind === "document" ? "documents" : "media");
+  const sent = await sendToStorage(supabase, file, bucket, media.category, onProgress);
+  if (!sent.ok) return { ok: false, error: sent.error };
+
+  const { data, error } = await supabase
+    .from("media")
+    .update({ bucket_id: bucket, storage_path: sent.path, external_url: null, file_name: file.name, mime_type: file.type, file_size: file.size, uploaded_by: sent.userId })
+    .eq("id", media.id)
+    .select("*")
+    .single();
+  if (error || !data) {
+    await supabase.storage.from(bucket).remove([sent.path]);
+    return { ok: false, error: error?.message ?? "Could not update the file's record." };
+  }
+  if (media.bucket_id && media.storage_path) await supabase.storage.from(media.bucket_id).remove([media.storage_path]);
   return { ok: true, data };
 }

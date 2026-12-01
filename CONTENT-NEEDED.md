@@ -13,7 +13,7 @@ missing facts are visibly marked, so a draft can never be mistaken for a claim.
 | `[Text in brackets]` | Real text needed |
 | `—` on a statistic, certificate or career entry | Real number or year needed |
 | `--:--` on a video | Real video needed |
-| Abstract navy-and-terracotta illustration | Real photo needed |
+| Abstract navy-and-terracotta illustration | Real photo needed (cards, certificates, articles, videos) |
 | Link or button that goes nowhere | Real URL or file needed |
 
 Two places to enter content:
@@ -58,17 +58,20 @@ can be left out if there is nothing real to show for it.
 
 ## 3. Photos, video and branding
 
+**Done:** the doctor's two studio portraits are on the site — every page's hero
+(with a separate composition for the Arabic layout), the About and "Why choose"
+portraits, the Contact call card, the introduction video's cover and the
+social sharing image. The files are in [public/images/doctor/](public/images/doctor/);
+in the CMS they're ordinary Media Library files that can be replaced any time.
+Still needed:
+
 | Needed | Used for | File | CMS screen |
 |---|---|---|---|
-| Wide portrait, roughly 16:9, doctor near the centre and clear space on the text side | Hero on all 6 pages | [data/hero.ts](data/hero.ts) | Pages → each page |
-| Portrait, 3:4 (2 poses if possible) | About section, "Why choose" section | [data/doctor.ts](data/doctor.ts), [data/trustPoints.ts](data/trustPoints.ts) | Pages → About, Pages → Home |
-| Photo, roughly 4:3 | Contact page call card | [lib/cms/publicSections.ts](lib/cms/publicSections.ts) | Pages → Contact Us |
 | Gallery photos, 3:4 | About page slider (6 shown) | [data/doctorGallery.ts](data/doctorGallery.ts) | Content → Doctor Gallery |
-| Introduction video and its cover | Home page | [data/doctorIntro.ts](data/doctorIntro.ts) | Pages → Home |
+| Introduction video (its cover is already set) | Home page | [data/doctorIntro.ts](data/doctorIntro.ts) | Pages → Home |
 | Videos with portrait (9:16) covers and durations | Videos page (11), Home (5), Services (the last 2) | [data/videos.ts](data/videos.ts) | Content → Videos |
 | Images, 4:3 | 6 services, 6 conditions, 7 articles | [data/specialties.ts](data/specialties.ts), [data/conditions.ts](data/conditions.ts), [data/articles.ts](data/articles.ts) | Content → each |
-| Logo | Favicon set in `app/` (`icon.png` 480px, `apple-icon.png` 180px, `favicon.ico` 48px). The current set is a typographic stand-in | `app/` | |
-| Social sharing image, 1200×630 (a photo of the doctor is ideal). The current one is text only | Link previews | `public/og-image-v2.jpg` | SEO → Pages |
+| Logo | Navbar, mobile menu, footer and the browser-tab icon. The bundled icon set in `public/` (`icon.png`, `apple-icon.png`, `favicon.ico`) is a typographic stand-in | `public/` | Website Settings → Logo; SEO → Global SEO → Favicon |
 
 ## 4. Written copy to review and approve
 
@@ -101,7 +104,6 @@ If the doctor confirms it, it is a useful start for sections 1 and 2:
 
 | Needed | Notes |
 |---|---|
-| **The real domain** | The site's links and sharing previews currently use the temporary address `dr-ayman-eltanany.vercel.app`, set in [lib/seo.ts](lib/seo.ts). [public/.htaccess](public/.htaccess) and `website_url` in `supabase/migrations/0004_global_settings.sql` and `0012_seed_data.sql` still say `dr-aymaneltanany.com`, an assumption that has not been checked or registered. Once the real domain is chosen, update all of them |
-| A Supabase project of its own | See [SETUP.md](SETUP.md). The admin area cannot sign in until this exists |
-| A GitHub repository of its own | Needed for deployment, and for the rebuild trigger in `supabase/migrations/0018_rebuild_trigger.sql` |
-| Hostinger site and deploy secrets | See [SETUP.md](SETUP.md), section 8 |
+| **The real domain** | Links, canonicals, the sitemap and sharing previews use the temporary address `dr-ayman-eltanany.vercel.app`. Once the domain is live, change it in the CMS under **SEO → Global SEO → Website Address** (and `DEFAULT_SITE_URL` in [lib/seo.ts](lib/seo.ts), used only before Supabase is connected). For Hostinger, also update [public/.htaccess](public/.htaccess) |
+| A Supabase project of its own | See [SETUP.md](SETUP.md). The CMS at `/admin` cannot sign in until this exists and the Vercel environment variables and deploy hook are set |
+| Hostinger site and deploy secrets (only if moving off Vercel) | See [SETUP.md](SETUP.md), “Optional: Hostinger” |

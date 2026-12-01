@@ -1,18 +1,7 @@
-import type { Localized, MediaImage } from "@/lib/types";
-import type { SpecialtyIcon } from "@/data/specialties";
+import type { Localized } from "@/lib/types";
+import { withCareDefaults, type CareItem, type CareItemSeed } from "@/lib/content";
 
-export interface ConditionItem {
-  id: string;
-  slug: string;
-  icon: SpecialtyIcon | "spine" | "neck";
-  title: Localized;
-  description: Localized;
-  image: MediaImage;
-  /** Longer paragraphs shown inside the Condition detail modal. */
-  details: Localized<string[]>;
-  /** Short, scannable highlights shown inside the Condition detail modal. */
-  benefits: Localized<string[]>;
-}
+export type ConditionItem = CareItem;
 
 export const conditionsIntro = {
   eyebrow: { en: "Find Your Treatment", ar: "ابحث عن علاجك" } satisfies Localized,
@@ -23,7 +12,7 @@ export const conditionsIntro = {
   } satisfies Localized,
 };
 
-export const conditions: ConditionItem[] = [
+const conditionSeeds: CareItemSeed[] = [
   {
     id: "knee-pain",
     slug: "knee-pain",
@@ -241,3 +230,5 @@ export const conditions: ConditionItem[] = [
     },
   },
 ];
+
+export const conditions: ConditionItem[] = conditionSeeds.map(withCareDefaults);

@@ -15,11 +15,14 @@ export async function signIn(_prevState: AuthActionState, formData: FormData): P
     return { error: "Enter both your email and password." };
   }
 
-  const supabase = createClient();
-  const { error } = await supabase.auth.signInWithPassword({ email, password });
-
-  if (error) {
-    return { error: "Incorrect email or password." };
+  try {
+    const supabase = createClient();
+    const { error } = await supabase.auth.signInWithPassword({ email, password });
+    if (error) {
+      return { error: /fetch|network/i.test(error.message) ? "Couldn't reach the server. Check your connection and try again." : "Incorrect email or password." };
+    }
+  } catch {
+    return { error: "The CMS isn't connected to Supabase yet (see SETUP.md), or the server can't be reached." };
   }
 
   return { error: null, redirectTo: next.startsWith("/admin") ? next : "/admin" };

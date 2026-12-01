@@ -1,31 +1,32 @@
 "use client";
 
+import Link from "next/link";
 import { getSiteSettings } from "@/lib/cms/adminSettingsQueries";
 import { useAdminData } from "@/components/admin/useAdminData";
+import { AdminLoading } from "@/components/admin/AdminLoading";
 import { SettingsForm } from "@/components/admin/SettingsForm";
 import type { FieldConfig } from "@/components/admin/CollectionManager";
 
 const fields: FieldConfig[] = [
-  { key: "website_title", label: "Website Title", type: "text" },
-  { key: "website_url", label: "Website URL", type: "url" },
-  { key: "logo_media_id", label: "Logo", type: "media", mediaCategory: "general" },
-  { key: "favicon_media_id", label: "Favicon", type: "media", mediaCategory: "general" },
-  { key: "default_og_image_id", label: "Default OG Image", type: "media", mediaCategory: "seo", help: "Used for social share previews when a page doesn't set its own." },
-  { key: "default_language", label: "Default Language", type: "select", options: [{ value: "en", label: "English" }, { value: "ar", label: "Arabic" }] },
-  { key: "default_robots", label: "Default Robots", type: "text", help: "e.g. index,follow" },
-  { key: "org_name", label: "Organization / Doctor Name", type: "text", bilingual: true },
-  { key: "doctor_credentials", label: "Doctor Credentials", type: "text", bilingual: true },
-  { key: "default_meta_description", label: "Default Meta Description", type: "textarea", bilingual: true },
+  { key: "logo_media_id", label: "Logo", type: "media", mediaCategory: "general", help: "Shown beside the name in the navbar, mobile menu and footer. Square works best. Leave empty for the name only." },
+  { key: "org_name", label: "Doctor Name", type: "text", bilingual: true, required: true, help: "In the navbar, footer and the site's structured data." },
+  { key: "doctor_credentials", label: "Professional Title", type: "text", bilingual: true, required: true, help: "Under the name, e.g. Orthopedic Surgeon." },
 ];
 
 export default function AdminWebsiteSettingsPage() {
   const site = useAdminData(getSiteSettings);
-  if (site === undefined) return null;
+  if (site === undefined) return <AdminLoading />;
   return (
     <SettingsForm
       table="site_settings"
       title="Website Settings"
-      description="Global identity and the SEO defaults used when a page doesn't set its own (see the SEO section for per-page overrides)."
+      description={
+        <>
+          The doctor&apos;s identity, used across the whole site. The website&apos;s title, address, favicon and search
+          defaults are in{" "}
+          <Link href="/admin/seo/global" className="font-semibold text-brand-accent-strong hover:underline">SEO → Global SEO</Link>.
+        </>
+      }
       fields={fields}
       initialValues={site ?? {}}
     />

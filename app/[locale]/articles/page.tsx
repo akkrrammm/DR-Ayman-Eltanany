@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { isLocale, type Locale } from "@/lib/i18n/config";
 import { buildPageMetadata, breadcrumbJsonLd, webPageJsonLd } from "@/lib/seo";
-import { getPageSeo } from "@/lib/cms/publicSeo";
+import { getPageSeo, getSeoConfig } from "@/lib/cms/publicSeo";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { getArticlesHero } from "@/lib/cms/publicSections";
 import { getArticles } from "@/lib/cms/publicContent";
@@ -21,7 +21,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale: rawLocale } = await params;
   const locale: Locale = isLocale(rawLocale) ? rawLocale : "en";
-  return buildPageMetadata(locale, "articles", await getPageSeo("articles"));
+  return buildPageMetadata(await getSeoConfig(), locale, "articles", await getPageSeo("articles"));
 }
 
 export default async function ArticlesPage({ params }: PageProps<"/[locale]/articles">) {
@@ -43,11 +43,11 @@ export default async function ArticlesPage({ params }: PageProps<"/[locale]/arti
   const [mainArticle, ...restArticles] = [...articles].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
   const otherArticles = restArticles.slice(0, 6);
 
-  const seo = await getPageSeo("articles");
+  const [seo, seoConfig] = await Promise.all([getPageSeo("articles"), getSeoConfig()]);
 
   return (
     <>
-      <JsonLd data={[webPageJsonLd(locale, "articles", seo.title[locale], seo.description[locale]), breadcrumbJsonLd(locale, "articles")]} />
+      <JsonLd data={[webPageJsonLd(seoConfig, locale, "articles", seo.title[locale], seo.description[locale]), breadcrumbJsonLd(seoConfig, locale, "articles")]} />
       <Hero
         locale={locale}
         content={hero.content}

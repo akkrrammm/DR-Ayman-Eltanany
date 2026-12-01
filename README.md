@@ -37,33 +37,38 @@ RTL is handled with CSS logical properties (`ms-*`, `me-*`, `start-*`,
 `end-*`, `text-start`, `rtl:` variants) rather than per-locale conditional
 classes, so two-column sections mirror automatically based on DOM order.
 
-## Content architecture (CMS-ready)
+## Content and the CMS
 
-All copy, images and structured content live in `/data/*.ts` — one file per
-logical content group (hero, stats, specialties, conditions, trust points,
-videos, articles, FAQ, CTA, navigation, site-wide chrome, contact/social).
-Every string is `{ en, ar }`. Components receive data via props; nothing
-important is hardcoded in JSX. Swapping to a real CMS later means changing
-these data files' source, not the components.
+Everything on the site is managed in the CMS at `/admin`, backed by Supabase
+(Postgres, Auth, Storage, Row Level Security). The CMS mirrors the site: **Pages**
+lists the six pages with their sections in on-page order, **Content** holds the
+shared records (services, conditions, videos, articles…, each stored once and
+shown wherever it's used), then **Global Settings**, **SEO** and the **Media
+Library**. Every save triggers a rebuild of the pre-rendered site. The full
+reference — what is edited where, the data model, RLS and storage policies — is
+in [docs/CMS.md](docs/CMS.md); setup is in [SETUP.md](SETUP.md).
 
-Selection is data-driven, not duplicated: `featured: true` on a video/article
-determines what the Home page shows, while `/videos` and `/articles` list the
-same underlying array.
+`/data/*.ts` holds the same content as a typed fallback: it's what the site
+renders until Supabase is connected (and what the seed migrations load into
+the database). Every string is `{ en, ar }`. Components only receive data
+through props.
 
-## Media placeholders
+Services, conditions and articles each also get their own page
+(`/services/<slug>`, `/conditions/<slug>`, `/articles/<slug>`) with its own SEO;
+their cards still open the same pop-up. `sitemap.xml` and `robots.txt` are
+generated from the CMS at every build.
 
-Every image referenced from `/data` is a temporary, on-brand SVG under
-`public/images/**` (see `public/images/*/*.svg`), generated to share one
-consistent visual language (brand-gradient line icons on a soft glass
-background). Replace a placeholder by changing its path in the relevant
-`data/*.ts` file — no component or layout changes needed. The doctor's hero
-image and portrait are abstract duotone placeholders, not stock photography;
-swap `data/hero.ts` (`heroContent.image`) and `data/trustPoints.ts`
-(`trustContent.portrait`) once real photography is available, and re-check
-the `objectPosition` value against the new image's framing.
+## Images
 
-Text the doctor still has to supply is shown in `[square brackets]`. Statistics
-stay at `0`, which displays as a dash, until real figures exist. See
+The doctor's photos are in `public/images/doctor/`, prepared for each slot
+(WebP, sized for retina): the hero (2800×1600, with a separate composition for
+the Arabic layout, where the text is on the right), the About and "Why choose"
+portraits (3:4), the Contact card (4:3) and the introduction video cover (16:9).
+The social sharing image is `public/og-image-v3.jpg`.
+
+Other images are temporary on-brand SVGs under `public/images/**`. In the CMS,
+every image is a Media Library file that can be replaced without code. Text the
+doctor still has to supply is shown in `[square brackets]`; see
 [CONTENT-NEEDED.md](CONTENT-NEEDED.md).
 
 ## Design system

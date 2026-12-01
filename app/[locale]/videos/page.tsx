@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { isLocale, type Locale } from "@/lib/i18n/config";
 import { buildPageMetadata, breadcrumbJsonLd, webPageJsonLd } from "@/lib/seo";
-import { getPageSeo } from "@/lib/cms/publicSeo";
+import { getPageSeo, getSeoConfig } from "@/lib/cms/publicSeo";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { getVideosHero } from "@/lib/cms/publicSections";
 import { getVideos } from "@/lib/cms/publicContent";
@@ -20,7 +20,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale: rawLocale } = await params;
   const locale: Locale = isLocale(rawLocale) ? rawLocale : "en";
-  return buildPageMetadata(locale, "videos", await getPageSeo("videos"));
+  return buildPageMetadata(await getSeoConfig(), locale, "videos", await getPageSeo("videos"));
 }
 
 export default async function VideosPage({ params }: PageProps<"/[locale]/videos">) {
@@ -37,11 +37,11 @@ export default async function VideosPage({ params }: PageProps<"/[locale]/videos
     getSocialLinks(),
   ]);
 
-  const seo = await getPageSeo("videos");
+  const [seo, seoConfig] = await Promise.all([getPageSeo("videos"), getSeoConfig()]);
 
   return (
     <>
-      <JsonLd data={[webPageJsonLd(locale, "videos", seo.title[locale], seo.description[locale]), breadcrumbJsonLd(locale, "videos")]} />
+      <JsonLd data={[webPageJsonLd(seoConfig, locale, "videos", seo.title[locale], seo.description[locale]), breadcrumbJsonLd(seoConfig, locale, "videos")]} />
       <Hero
         locale={locale}
         content={hero.content}

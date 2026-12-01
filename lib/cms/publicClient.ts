@@ -46,6 +46,37 @@ async function strictFetch(input: RequestInfo | URL, init?: RequestInit): Promis
   throw lastError;
 }
 
+export type PublicClient = SupabaseClient<Database>;
+
+/**
+ * Runs one public read and returns its rows, or null when the CMS can't
+ * answer (not configured, unreachable, or the query errored) — the caller
+ * then falls back to the bundled /data copy. An empty array is a real
+ * answer: the admin hid or removed everything, so the section shows
+ * nothing rather than resurrecting placeholder content.
+ */
+export async function publicRead<R extends { data: unknown; error: { message: string } | null }>(
+  label: string,
+  run: (supabase: PublicClient) => PromiseLike<R>
+): Promise<NonNullable<R["data"]> | null> {
+  const supabase = await getPublicClient();
+  if (!supabase) return null;
+  try {
+    const { data, error } = await run(supabase);
+    if (error) {
+      console.error(`[cms] ${label} failed: ${error.message}`);
+      if (STRICT_BUILD) recordStrictFailure(`${label}: ${error.message}`);
+      return null;
+    }
+    // null without an error = an optional single row that doesn't exist.
+    return (data ?? null) as NonNullable<R["data"]> | null;
+  } catch (error) {
+    console.error(`[cms] ${label} failed:`, error);
+    if (STRICT_BUILD) recordStrictFailure(`${label}: ${String(error)}`);
+    return null;
+  }
+}
+
 /**
  * Resilient Supabase client getter for public-facing pages ONLY. Public pages
  * are pre-rendered at build time (static export), so this uses the anon key

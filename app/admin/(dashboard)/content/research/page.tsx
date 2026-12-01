@@ -2,6 +2,7 @@
 
 import { getAdminResearchPapers } from "@/lib/cms/adminQueries";
 import { useAdminData } from "@/components/admin/useAdminData";
+import { AdminLoading } from "@/components/admin/AdminLoading";
 import { CollectionManager, type FieldConfig } from "@/components/admin/CollectionManager";
 
 const fields: FieldConfig[] = [
@@ -23,7 +24,7 @@ const fields: FieldConfig[] = [
 
 export default function AdminResearchPapersPage() {
   const rows = useAdminData(getAdminResearchPapers);
-  if (rows === undefined) return null;
+  if (rows === undefined) return <AdminLoading />;
   return (
     <CollectionManager
       table="research_papers"

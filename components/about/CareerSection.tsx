@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { CareerMilestone } from "@/data/career";
 import type { IntroContent } from "@/lib/cms/publicSections";
 import { SectionHeader } from "@/components/ui/SectionHeader";
@@ -67,6 +68,7 @@ export function CareerSection({ locale, intro, careerMilestones }: CareerSection
             <StaggerItem key={milestone.id} className="relative flex items-start gap-5">
               <IconBadge icon={milestone.icon} className="relative z-10 shrink-0 ring-4 ring-[var(--section-bg)]" />
               <GlassCard hover={false} className="flex flex-1 flex-col gap-1.5 p-4">
+                <MilestoneImage milestone={milestone} locale={locale} />
                 <span className="text-xs font-extrabold text-brand-accent-strong">{milestone.year}</span>
                 <h3 className="text-base font-bold leading-snug text-brand-navy">{milestone.title[locale]}</h3>
                 <p className="text-xs font-semibold text-brand-navy">{milestone.institution[locale]}</p>
@@ -77,6 +79,15 @@ export function CareerSection({ locale, intro, careerMilestones }: CareerSection
         </Stagger>
       </div>
     </section>
+  );
+}
+
+function MilestoneImage({ milestone, locale }: { milestone: CareerMilestone; locale: Locale }) {
+  if (!milestone.image) return null;
+  return (
+    <div className="relative mb-2 aspect-[16/10] w-full overflow-hidden rounded-xl">
+      <Image src={milestone.image.src} alt={milestone.image.alt[locale]} fill sizes="(min-width: 1024px) 20vw, 80vw" className="object-cover" />
+    </div>
   );
 }
 
@@ -98,6 +109,7 @@ function CareerRow({ milestones, locale }: { milestones: CareerMilestone[]; loca
           <IconBadge icon={milestone.icon} className="relative z-10 ring-4 ring-[var(--section-bg)]" />
           <span className="mt-4 text-sm font-extrabold text-brand-accent-strong">{milestone.year}</span>
           <GlassCard hover={false} className="mt-3 flex w-full flex-col gap-1.5 p-4 text-start">
+            <MilestoneImage milestone={milestone} locale={locale} />
             <h3 className="text-sm font-bold leading-snug text-brand-navy">{milestone.title[locale]}</h3>
             <p className="text-xs font-semibold text-brand-navy">{milestone.institution[locale]}</p>
             <p className="text-xs leading-relaxed text-brand-muted">{milestone.description[locale]}</p>

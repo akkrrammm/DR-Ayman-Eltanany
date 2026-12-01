@@ -18,7 +18,9 @@ export interface LocalizedJson {
 export interface Database {
   public: {
     Views: Record<string, never>;
-    Functions: Record<string, never>;
+    Functions: {
+      request_rebuild_now: { Args: Record<string, never>; Returns: string[] };
+    };
     Tables: {
       profiles: {
         Row: {
@@ -122,6 +124,8 @@ export interface Database {
           secondary_label_ar: string;
           secondary_url: string;
           background_image_id: string | null;
+          background_image_alt_en: string | null;
+          background_image_alt_ar: string | null;
           is_visible: boolean;
           updated_at: string;
         };
@@ -154,6 +158,9 @@ export interface Database {
           hours_en: string | null;
           hours_ar: string | null;
           map_url: string;
+          image_id: string | null;
+          image_alt_en: string | null;
+          image_alt_ar: string | null;
           display_order: number;
           is_active: boolean;
           created_at: string;
@@ -294,6 +301,10 @@ export interface Database {
           full_description_ar: string[];
           benefits_en: string[];
           benefits_ar: string[];
+          treatment_info_en: string[];
+          treatment_info_ar: string[];
+          additional_info_en: string[];
+          additional_info_ar: string[];
           image_id: string | null;
           image_alt_en: string | null;
           image_alt_ar: string | null;
@@ -347,6 +358,10 @@ export interface Database {
           full_description_ar: string[];
           benefits_en: string[];
           benefits_ar: string[];
+          treatment_info_en: string[];
+          treatment_info_ar: string[];
+          additional_info_en: string[];
+          additional_info_ar: string[];
           image_id: string | null;
           image_alt_en: string | null;
           image_alt_ar: string | null;
@@ -598,6 +613,60 @@ export interface Database {
         };
         Insert: Partial<Database["public"]["Tables"]["article_seo"]["Row"]> & { article_id: string };
         Update: Partial<Database["public"]["Tables"]["article_seo"]["Row"]>;
+        Relationships: never[];
+      };
+      trust_points: {
+        Row: {
+          id: string;
+          icon: string;
+          title_en: string;
+          title_ar: string;
+          description_en: string;
+          description_ar: string;
+          display_order: number;
+          is_active: boolean;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: Partial<Database["public"]["Tables"]["trust_points"]["Row"]> & { title_en: string; title_ar: string };
+        Update: Partial<Database["public"]["Tables"]["trust_points"]["Row"]>;
+        Relationships: never[];
+      };
+      ui_labels: {
+        Row: {
+          key: string;
+          group_name: string;
+          description: string;
+          value_en: string;
+          value_ar: string;
+          display_order: number;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: Partial<Database["public"]["Tables"]["ui_labels"]["Row"]> & { key: string; group_name: string; description: string; value_en: string; value_ar: string };
+        Update: Partial<Database["public"]["Tables"]["ui_labels"]["Row"]>;
+        Relationships: never[];
+      };
+      service_condition_links: {
+        Row: {
+          service_id: string;
+          condition_id: string;
+          created_at: string;
+        };
+        Insert: { service_id: string; condition_id: string; created_at?: string };
+        Update: Partial<Database["public"]["Tables"]["service_condition_links"]["Row"]>;
+        Relationships: never[];
+      };
+      site_rebuild_requests: {
+        Row: {
+          id: number;
+          requested_at: string;
+          source: string;
+          targets: string[];
+          requested_by: string | null;
+        };
+        Insert: never;
+        Update: never;
         Relationships: never[];
       };
       faqs: {

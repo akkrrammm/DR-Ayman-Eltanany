@@ -1,4 +1,5 @@
-import type { Localized, MediaImage } from "@/lib/types";
+import type { Localized } from "@/lib/types";
+import { withCareDefaults, type CareItem, type CareItemSeed } from "@/lib/content";
 
 export type SpecialtyIcon =
   | "knee"
@@ -8,18 +9,7 @@ export type SpecialtyIcon =
   | "sports"
   | "arthroscopy";
 
-export interface SpecialtyItem {
-  id: string;
-  slug: string;
-  icon: SpecialtyIcon;
-  title: Localized;
-  description: Localized;
-  image: MediaImage;
-  /** Longer paragraphs shown inside the Service detail modal. */
-  details: Localized<string[]>;
-  /** Short, scannable highlights shown inside the Service detail modal. */
-  benefits: Localized<string[]>;
-}
+export type SpecialtyItem = CareItem;
 
 export const specialtiesIntro = {
   eyebrow: { en: "Areas of Expertise", ar: "مجالات الخبرة" } satisfies Localized,
@@ -30,7 +20,7 @@ export const specialtiesIntro = {
   } satisfies Localized,
 };
 
-export const specialties: SpecialtyItem[] = [
+const specialtySeeds: CareItemSeed[] = [
   {
     id: "knee-surgery",
     slug: "knee-surgery",
@@ -248,3 +238,5 @@ export const specialties: SpecialtyItem[] = [
     },
   },
 ];
+
+export const specialties: SpecialtyItem[] = specialtySeeds.map(withCareDefaults);

@@ -2,9 +2,9 @@ import type { SocialLink } from "@/data/contact";
 import type { ContactInfo } from "@/lib/cms/publicSettings";
 import { Icon } from "@/components/icons/Icon";
 import { Reveal } from "@/components/motion/Reveal";
+import { UiText } from "@/components/ui/UiText";
 import type { Locale } from "@/lib/i18n/config";
 
-const callLabel = { en: "Call us now", ar: "اتصل بنا الآن" } as const;
 
 interface HeroContactPanelProps {
   locale: Locale;
@@ -27,7 +27,7 @@ export function HeroContactPanel({ locale, contactInfo, socialLinks, className }
             <Icon name="phone" className="h-5 w-5" />
           </span>
           <span className="min-w-0">
-            <span className="block text-xs font-medium text-brand-muted">{callLabel[locale]}</span>
+            <span className="block text-xs font-medium text-brand-muted"><UiText k="call_us_now" locale={locale} /></span>
             <span dir="ltr" className="block truncate text-sm font-bold text-brand-navy">
               {contactInfo.phoneDisplay}
             </span>

@@ -2,72 +2,114 @@
 
 import { useState, type ReactNode } from "react";
 import { updateSettings, type SettingsTable } from "@/app/admin/actions/settings";
-import type { FieldConfig } from "@/components/admin/CollectionManager";
-import { MediaPicker } from "@/components/admin/MediaPicker";
-import { RichTextEditor } from "@/components/admin/RichTextEditor";
+import { FieldInput, type FieldConfig } from "@/components/admin/CollectionManager";
+import { LIVE_SOON, useFeedback, useUnsavedChanges } from "@/components/admin/feedback";
 import type { MediaRow } from "@/lib/cms/media";
 import { cn } from "@/lib/utils";
 
+type Values = Record<string, unknown>;
+
 interface SettingsFormProps {
-  table: SettingsTable;
+  /** The single-row table this form saves to. Ignored when `save` is given. */
+  table?: SettingsTable;
   title: string;
-  description?: string;
+  description?: ReactNode;
   fields: FieldConfig[];
-  initialValues: Record<string, unknown>;
-  /** Extra content rendered below the form — e.g. a CollectionManager for navigation_items on the Navbar settings page. */
+  initialValues: Values;
+  /** Custom save, for screens whose fields live in more than one table. Receives ids, not media rows. */
+  save?: (payload: Values) => Promise<{ ok: boolean; error?: string }>;
+  /** Extra content rendered below the form — e.g. the navigation items list on the Navbar screen. */
   children?: ReactNode;
 }
 
+function toPayload(values: Values, fields: FieldConfig[]): Values {
+  const payload: Values = {};
+  for (const f of fields) {
+    for (const key of f.bilingual ? [`${f.key}_en`, `${f.key}_ar`] : [f.key]) {
+      const value = values[key];
+      payload[key] = f.type === "media" ? (value && typeof value === "object" ? (value as MediaRow).id : (value ?? null)) : value;
+    }
+  }
+  return payload;
+}
+
 /**
- * One reusable "edit the single row" form, used by every Global Settings
- * screen (Navbar, Footer, Final CTA, Contact Information, Contact Form,
- * Website Settings). Same field-config shape and same bilingual English /
- * Arabic tabs as CollectionManager, just without a list — there's only
- * ever one row.
+ * One reusable "edit the single row" form for every Global Settings and
+ * Global SEO screen. Same field types and English / Arabic tabs as the
+ * content editors; only the fields listed are ever sent to the database.
  */
-export function SettingsForm({ table, title, description, fields, initialValues, children }: SettingsFormProps) {
-  const [values, setValues] = useState<Record<string, unknown>>(initialValues);
+export function SettingsForm({ table, title, description, fields, initialValues, save, children }: SettingsFormProps) {
+  const { toast } = useFeedback();
+  const [values, setValues] = useState<Values>(initialValues);
+  const [saved, setSaved] = useState<Values>(initialValues);
   const [lang, setLang] = useState<"en" | "ar">("en");
-  const [saveState, setSaveState] = useState<"idle" | "saving" | "saved" | "error">("idle");
+  const [saving, setSaving] = useState(false);
+  const [errors, setErrors] = useState<Record<string, string>>({});
 
   const generalFields = fields.filter((f) => !f.bilingual);
   const bilingualFields = fields.filter((f) => f.bilingual);
+  const dirty = JSON.stringify(toPayload(values, fields)) !== JSON.stringify(toPayload(saved, fields));
+  useUnsavedChanges(dirty);
 
   function setField(key: string, v: unknown) {
     setValues((prev) => ({ ...prev, [key]: v }));
-    setSaveState("idle");
+    setErrors((prev) => {
+      if (!prev[key]) return prev;
+      const next = { ...prev };
+      delete next[key];
+      return next;
+    });
   }
 
   async function handleSave() {
-    setSaveState("saving");
-    const payload: Record<string, unknown> = { ...values };
-    for (const f of fields) {
-      if (f.type === "media") {
-        const current = payload[f.key];
-        payload[f.key] = current && typeof current === "object" ? (current as MediaRow).id : (current ?? null);
+    const found: Record<string, string> = {};
+    for (const f of fields.filter((x) => x.required)) {
+      for (const key of f.bilingual ? [`${f.key}_en`, `${f.key}_ar`] : [f.key]) {
+        const v = values[key];
+        if (v === null || v === undefined || (typeof v === "string" && !v.trim())) found[key] = "Required.";
       }
     }
-    const result = await updateSettings(table, payload);
-    setSaveState(result.ok ? "saved" : "error");
+    setErrors(found);
+    if (Object.keys(found).length) {
+      if (Object.keys(found).some((k) => k.endsWith("_en"))) setLang("en");
+      else if (Object.keys(found).some((k) => k.endsWith("_ar"))) setLang("ar");
+      toast("error", "Please fill in the required fields.");
+      return;
+    }
+    setSaving(true);
+    const payload = toPayload(values, fields);
+    const result = save ? await save(payload) : table ? await updateSettings(table, payload) : { ok: false, error: "Nothing to save to." };
+    setSaving(false);
+    if (!result.ok) {
+      toast("error", `Couldn't save ${title}`, result.error);
+      return;
+    }
+    setSaved(values);
+    toast("success", `Saved ${title}`, LIVE_SOON);
   }
+
+  const langErrors = (l: "en" | "ar") => Object.keys(errors).filter((k) => k.endsWith(`_${l}`)).length;
 
   return (
     <div>
       <div className="flex flex-wrap items-start justify-between gap-4">
-        <div>
+        <div className="max-w-3xl">
           <h1 className="text-xl font-bold text-brand-navy">{title}</h1>
-          {description && <p className="mt-1 text-sm text-brand-muted">{description}</p>}
+          {description && <div className="mt-1 text-sm text-brand-muted">{description}</div>}
         </div>
         <div className="flex items-center gap-3">
-          {saveState === "saved" && <span className="text-xs font-semibold text-brand-navy">Saved ✓</span>}
-          {saveState === "error" && <span className="text-xs font-semibold text-danger">Could not save</span>}
+          {dirty && (
+            <button type="button" onClick={() => setValues(saved)} className="text-xs font-semibold text-brand-muted hover:text-brand-ink">
+              Discard changes
+            </button>
+          )}
           <button
             type="button"
             onClick={handleSave}
-            disabled={saveState === "saving"}
-            className="bg-brand-accent hover:bg-brand-accent-hover rounded-full px-6 py-2.5 text-sm font-semibold text-white shadow-glass hover:-translate-y-0.5 hover:shadow-glass-lg disabled:opacity-60"
+            disabled={saving || !dirty}
+            className="bg-brand-accent hover:bg-brand-accent-hover rounded-full px-6 py-2.5 text-sm font-semibold text-white shadow-glass hover:-translate-y-0.5 hover:shadow-glass-lg disabled:opacity-50"
           >
-            {saveState === "saving" ? "Saving…" : "Save Changes"}
+            {saving ? "Saving…" : dirty ? "Save Changes" : "Saved"}
           </button>
         </div>
       </div>
@@ -75,86 +117,38 @@ export function SettingsForm({ table, title, description, fields, initialValues,
       {generalFields.length > 0 && (
         <div className="glass-panel mt-6 flex flex-col gap-4 rounded-2xl p-5">
           {generalFields.map((f) => (
-            <SettingsFieldInput key={f.key} field={f} value={values[f.key]} onChange={(v) => setField(f.key, v)} />
+            <FieldInput key={f.key} field={f} value={values[f.key]} error={errors[f.key]} onChange={(v) => setField(f.key, v)} />
           ))}
         </div>
       )}
 
       {bilingualFields.length > 0 && (
         <>
-          <div className="mt-6 inline-flex rounded-full bg-white/60 p-1">
-            <button
-              type="button"
-              onClick={() => setLang("en")}
-              className={cn("rounded-full px-4 py-1.5 text-xs font-bold", lang === "en" ? "bg-brand-navy text-white" : "text-brand-muted")}
-            >
-              English
-            </button>
-            <button
-              type="button"
-              onClick={() => setLang("ar")}
-              className={cn("rounded-full px-4 py-1.5 text-xs font-bold", lang === "ar" ? "bg-brand-navy text-white" : "text-brand-muted")}
-            >
-              العربية
-            </button>
+          <div className="mt-6 inline-flex rounded-full bg-white/60 p-1" role="tablist" aria-label="Language">
+            {(["en", "ar"] as const).map((l) => (
+              <button
+                key={l}
+                type="button"
+                role="tab"
+                aria-selected={lang === l}
+                onClick={() => setLang(l)}
+                className={cn("rounded-full px-4 py-1.5 text-xs font-bold", lang === l ? "bg-brand-navy text-white" : "text-brand-muted")}
+              >
+                {l === "en" ? "English" : "العربية"}
+                {langErrors(l) > 0 && <span className="ms-1.5 rounded-full bg-danger px-1.5 text-[10px] text-white">{langErrors(l)}</span>}
+              </button>
+            ))}
           </div>
-          <div className="glass-panel mt-3 flex flex-col gap-4 rounded-2xl p-5" dir={lang === "ar" ? "rtl" : "ltr"}>
+          <div className="glass-panel mt-3 flex flex-col gap-4 rounded-2xl p-5" dir={lang === "ar" ? "rtl" : "ltr"} lang={lang}>
             {bilingualFields.map((f) => {
               const key = `${f.key}_${lang}`;
-              return <SettingsFieldInput key={key} field={{ ...f, key }} value={values[key]} onChange={(v) => setField(key, v)} />;
+              return <FieldInput key={key} field={{ ...f, key }} value={values[key]} error={errors[key]} dir={lang === "ar" ? "rtl" : "ltr"} onChange={(v) => setField(key, v)} />;
             })}
           </div>
         </>
       )}
 
       {children && <div className="mt-8 border-t border-brand-line/70 pt-8">{children}</div>}
-    </div>
-  );
-}
-
-function SettingsFieldInput({ field, value, onChange }: { field: FieldConfig; value: unknown; onChange: (v: unknown) => void }) {
-  const baseClasses =
-    "glass-panel w-full rounded-xl border-transparent px-4 py-2.5 text-sm text-brand-ink outline-none focus-visible:outline-2 focus-visible:outline-brand-accent";
-
-  if (field.type === "media") {
-    return (
-      <MediaPicker
-        label={field.label}
-        bucket={field.mediaBucket ?? "media"}
-        category={field.mediaCategory ?? "general"}
-        value={(value as MediaRow) ?? null}
-        onChange={(media) => onChange(media)}
-      />
-    );
-  }
-
-  return (
-    <div>
-      <label className="mb-1.5 block text-sm font-semibold text-brand-ink">{field.label}</label>
-      {field.type === "richtext" ? (
-        <RichTextEditor value={value as never} onChange={(doc) => onChange(doc)} />
-      ) : field.type === "textarea" ? (
-        <textarea rows={3} value={(value as string) ?? ""} onChange={(e) => onChange(e.target.value)} className={cn(baseClasses, "resize-y")} />
-      ) : field.type === "select" ? (
-        <select value={(value as string) ?? ""} onChange={(e) => onChange(e.target.value)} className={baseClasses}>
-          {field.options?.map((opt) => (
-            <option key={opt.value} value={opt.value}>
-              {opt.label}
-            </option>
-          ))}
-        </select>
-      ) : field.type === "number" ? (
-        <input type="number" value={(value as number) ?? ""} onChange={(e) => onChange(Number(e.target.value))} className={baseClasses} />
-      ) : (
-        <input
-          type={field.type === "url" ? "url" : "text"}
-          dir={field.type === "url" ? "ltr" : undefined}
-          value={(value as string) ?? ""}
-          onChange={(e) => onChange(e.target.value)}
-          className={baseClasses}
-        />
-      )}
-      {field.help && <p className="mt-1 text-xs text-brand-muted">{field.help}</p>}
     </div>
   );
 }

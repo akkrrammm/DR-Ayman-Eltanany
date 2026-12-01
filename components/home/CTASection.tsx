@@ -1,4 +1,6 @@
+import Image from "next/image";
 import type { FinalCtaSettings } from "@/lib/cms/publicSettings";
+import { toLocaleHref } from "@/lib/links";
 import { Button } from "@/components/ui/Button";
 import { Reveal } from "@/components/motion/Reveal";
 import type { Locale } from "@/lib/i18n/config";
@@ -10,12 +12,23 @@ import type { Locale } from "@/lib/i18n/config";
  */
 export function CTASection({ locale, content }: { locale: Locale; content: FinalCtaSettings }) {
   if (!content.isVisible) return null;
-  const localeRoot = `/${locale}`;
-
   return (
     <section className="px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
       <Reveal scale className="mx-auto max-w-7xl">
         <div className="animate-gradient-pan bg-gradient-brand relative overflow-hidden rounded-[2.25rem] px-6 py-14 text-center shadow-glass-lg sm:px-12 sm:py-20 lg:rounded-[2.75rem]">
+          {/* Optional CMS background photo, tinted with the brand gradient so the white text stays readable. */}
+          {content.backgroundImage && (
+            <>
+              <Image
+                src={content.backgroundImage.src}
+                alt={content.backgroundImage.alt[locale]}
+                fill
+                sizes="(min-width: 1280px) 80rem, 100vw"
+                className="object-cover"
+              />
+              <div aria-hidden="true" className="bg-gradient-brand absolute inset-0 opacity-90" />
+            </>
+          )}
           {/* Floating ambient light + glass reflection for depth. */}
           <div
             aria-hidden="true"
@@ -31,14 +44,14 @@ export function CTASection({ locale, content }: { locale: Locale; content: Final
             <h2 className="text-3xl font-bold text-white sm:text-4xl lg:text-[2.75rem] lg:leading-tight">
               {content.title[locale]}
             </h2>
-            <p className="mt-5 text-pretty text-base leading-relaxed text-white sm:text-lg">
-              {content.description[locale]}
-            </p>
+            {content.description[locale] && (
+              <p className="mt-5 text-pretty text-base leading-relaxed text-white sm:text-lg">{content.description[locale]}</p>
+            )}
             <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-              <Button href={`${localeRoot}${content.primaryUrl}`} size="lg" variant="light" withArrow>
+              <Button href={toLocaleHref(locale, content.primaryUrl)} size="lg" variant="light" withArrow>
                 {content.primaryLabel[locale]}
               </Button>
-              <Button href={`${localeRoot}${content.secondaryUrl}`} size="lg" variant="secondary">
+              <Button href={toLocaleHref(locale, content.secondaryUrl)} size="lg" variant="secondary">
                 {content.secondaryLabel[locale]}
               </Button>
             </div>

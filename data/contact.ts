@@ -1,4 +1,4 @@
-import type { Localized } from "@/lib/types";
+import type { Localized, MediaImage } from "@/lib/types";
 
 /**
  * Single source of truth for every contact + social value used across the
@@ -31,6 +31,8 @@ export interface ContactLocation {
   /** This branch's specific visiting hours (a doctor is only physically present on these days). */
   hours: Localized;
   mapUrl: string;
+  /** Optional photo or map image on the location card (CMS: Content → Clinic Locations). */
+  image?: MediaImage | null;
 }
 
 /** The clinic's branches, in display order — see lib/cms/publicSettings.ts's getContactLocations() for the CMS-editable version. */

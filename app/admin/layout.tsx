@@ -11,6 +11,13 @@ import { fontVariables } from "@/lib/fonts";
 export const metadata: Metadata = {
   title: { template: "%s | Dr. Ayman El-Tanany CMS", default: "Dr. Ayman El-Tanany CMS" },
   robots: { index: false, follow: false },
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "48x48" },
+      { url: "/icon.png", type: "image/png", sizes: "480x480" },
+    ],
+    apple: [{ url: "/apple-icon.png", type: "image/png", sizes: "180x180" }],
+  },
 };
 
 export default function AdminRootLayout({ children }: { children: React.ReactNode }) {

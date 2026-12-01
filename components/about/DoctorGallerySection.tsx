@@ -5,15 +5,11 @@ import type { DoctorGalleryPhoto } from "@/lib/cms/publicContent";
 import type { IntroContent } from "@/lib/cms/publicSections";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Icon } from "@/components/icons/Icon";
+import { useUiLabels } from "@/components/ui/UiLabelsProvider";
 import { Reveal } from "@/components/motion/Reveal";
 import type { Locale } from "@/lib/i18n/config";
 import { useHorizontalSlider } from "@/lib/useHorizontalSlider";
 import { cn } from "@/lib/utils";
-
-const arrowLabels = {
-  prev: { en: "Previous photo", ar: "الصورة السابقة" },
-  next: { en: "Next photo", ar: "الصورة التالية" },
-} as const;
 
 interface DoctorGallerySectionProps {
   locale: Locale;
@@ -23,6 +19,7 @@ interface DoctorGallerySectionProps {
 
 /** A horizontal photo slider — see lib/useHorizontalSlider.ts for the drag/arrow behavior (the same one Certificates uses). */
 export function DoctorGallerySection({ locale, intro, photos }: DoctorGallerySectionProps) {
+  const labels = useUiLabels();
   const { trackRef, setCardRef, activeIndex, goTo, onPointerDown, onPointerMove, endDrag } = useHorizontalSlider(photos.length);
 
   if (photos.length === 0) return null;
@@ -43,7 +40,7 @@ export function DoctorGallerySection({ locale, intro, photos }: DoctorGallerySec
               type="button"
               onClick={() => goTo(activeIndex - 1)}
               disabled={activeIndex === 0}
-              aria-label={arrowLabels.prev[locale]}
+              aria-label={labels.previous_photo[locale]}
               className="glass-panel inline-flex h-11 w-11 items-center justify-center rounded-full text-brand-navy transition-all duration-300 hover:-translate-y-0.5 hover:text-brand-accent disabled:pointer-events-none disabled:opacity-40"
             >
               <Icon name="arrow" className="h-4 w-4 rotate-180 rtl:rotate-0" />
@@ -52,7 +49,7 @@ export function DoctorGallerySection({ locale, intro, photos }: DoctorGallerySec
               type="button"
               onClick={() => goTo(activeIndex + 1)}
               disabled={activeIndex === photos.length - 1}
-              aria-label={arrowLabels.next[locale]}
+              aria-label={labels.next_photo[locale]}
               className="glass-panel inline-flex h-11 w-11 items-center justify-center rounded-full text-brand-navy transition-all duration-300 hover:-translate-y-0.5 hover:text-brand-accent disabled:pointer-events-none disabled:opacity-40"
             >
               <Icon name="arrow" className="h-4 w-4 rtl:rotate-180" />

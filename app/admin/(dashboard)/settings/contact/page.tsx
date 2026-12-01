@@ -1,26 +1,34 @@
 "use client";
 
+import Link from "next/link";
 import { getContactSettings } from "@/lib/cms/adminSettingsQueries";
 import { useAdminData } from "@/components/admin/useAdminData";
+import { AdminLoading } from "@/components/admin/AdminLoading";
 import { SettingsForm } from "@/components/admin/SettingsForm";
 import type { FieldConfig } from "@/components/admin/CollectionManager";
 
 const fields: FieldConfig[] = [
-  { key: "phone_display", label: "Phone (displayed)", type: "text", help: "e.g. 01X XXXX XXXX" },
-  { key: "phone_href", label: "Phone (tel: link)", type: "text", help: "e.g. tel:+20XXXXXXXXXX" },
-  { key: "whatsapp_number", label: "WhatsApp Number", type: "text", help: "Digits only with country code, e.g. 20XXXXXXXXXX — this is the ONE place the WhatsApp destination is configured." },
-  { key: "email", label: "Email", type: "text" },
-  { key: "working_hours", label: "General Booking Hours", type: "text", bilingual: true, help: "Reception/booking-line availability — NOT any one branch's visiting hours. Branch addresses and their own hours live under Content → Clinic Locations." },
+  { key: "phone_display", label: "Phone (as shown)", type: "text", required: true, help: "e.g. 010 1234 5678" },
+  { key: "phone_href", label: "Phone (for calling)", type: "text", required: true, help: "tel: followed by the full international number, e.g. tel:+201012345678" },
+  { key: "whatsapp_number", label: "WhatsApp Number", type: "text", help: "Digits only, with the country code and no + or spaces, e.g. 201012345678. The contact form, the hero panel and the footer all send to this number." },
+  { key: "email", label: "Email", type: "text", required: true },
+  { key: "working_hours", label: "General Booking Hours", type: "text", bilingual: true, help: "When the clinic takes bookings. Each branch's own visiting hours are set in Content → Clinic Locations." },
 ];
 
 export default function AdminContactSettingsPage() {
   const contact = useAdminData(getContactSettings);
-  if (contact === undefined) return null;
+  if (contact === undefined) return <AdminLoading />;
   return (
     <SettingsForm
       table="contact_settings"
       title="Contact Information"
-      description="Phone, WhatsApp, email and general booking hours — used on every page's Hero panel and in the Footer. For clinic branch addresses/maps/visiting hours, see Content → Clinic Locations."
+      description={
+        <>
+          Phone, WhatsApp, email and booking hours — shown in every page&apos;s hero panel, the footer and the Contact page.
+          Clinic addresses, maps and photos are in{" "}
+          <Link href="/admin/content/locations" className="font-semibold text-brand-accent-strong hover:underline">Content → Clinic Locations</Link>.
+        </>
+      }
       fields={fields}
       initialValues={contact ?? {}}
     />

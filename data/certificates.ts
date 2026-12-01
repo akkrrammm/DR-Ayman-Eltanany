@@ -14,6 +14,8 @@ export interface CertificateItem {
   title: Localized;
   institution: Localized;
   year: string;
+  /** Optional line under the institution; hidden while empty. */
+  description: Localized;
   image: MediaImage;
 }
 
@@ -22,6 +24,7 @@ const placeholderCertificate = (id: string, imageNumber: string): CertificateIte
   title: { en: "[Certificate title]", ar: "[اسم الشهادة]" },
   institution: { en: "[Issuing institution]", ar: "[الجهة المانحة]" },
   year: "—",
+  description: { en: "", ar: "" },
   image: {
     src: `/images/certificates/certificate-placeholder-${imageNumber}.svg`,
     alt: { en: "Certificate placeholder", ar: "صورة توضيحية مؤقتة لشهادة" },

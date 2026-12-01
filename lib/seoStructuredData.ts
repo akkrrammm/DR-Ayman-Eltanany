@@ -1,9 +1,10 @@
 import { localeTag, type Locale } from "@/lib/i18n/config";
 import type { Localized } from "@/lib/types";
-import { SITE_URL, absoluteUrl, localizedPath, type JsonLdObject } from "@/lib/seo";
+import { absoluteUrl, localizedPath, type JsonLdObject, type SeoConfig } from "@/lib/seo";
 import type { ContactLocation, SocialLink } from "@/data/contact";
 
 interface SiteEntityInput {
+  config: SeoConfig;
   locale: Locale;
   brandName: Localized;
   credentials: Localized;
@@ -33,8 +34,9 @@ function clinicAddress(location: ContactLocation, locale: Locale): JsonLdObject 
  * times are deliberately NOT emitted as openingHours.
  */
 export function siteEntityJsonLd(input: SiteEntityInput): JsonLdObject[] {
-  const physicianId = `${SITE_URL}/#physician`;
-  const websiteId = `${SITE_URL}/#website`;
+  const { config } = input;
+  const physicianId = `${config.siteUrl}/#physician`;
+  const websiteId = `${config.siteUrl}/#website`;
   const telephone = input.phoneHref.replace(/^tel:/, "");
   const locations = input.locations.filter((location) => isProvided(location.address[input.locale]));
   const sameAs = input.socialLinks.filter((link) => PROFILE_KEYS.has(link.key) && link.href.startsWith("https://")).map((link) => link.href);
@@ -46,7 +48,7 @@ export function siteEntityJsonLd(input: SiteEntityInput): JsonLdObject[] {
     name: input.brandName[input.locale],
     jobTitle: input.credentials[input.locale],
     medicalSpecialty: "Orthopedic",
-    url: absoluteUrl(localizedPath(input.locale, "")),
+    url: absoluteUrl(config, localizedPath(input.locale, "")),
     image: input.imageUrl,
     telephone: isProvided(telephone) ? telephone : undefined,
     email: isProvided(input.email) ? input.email : undefined,
@@ -65,7 +67,7 @@ export function siteEntityJsonLd(input: SiteEntityInput): JsonLdObject[] {
     "@context": "https://schema.org",
     "@type": "WebSite",
     "@id": websiteId,
-    url: `${SITE_URL}/`,
+    url: `${config.siteUrl}/`,
     // Google shows one site name per domain, so both languages declare the
     // same primary name, with the Arabic name as an alternate.
     name: input.brandName.en,

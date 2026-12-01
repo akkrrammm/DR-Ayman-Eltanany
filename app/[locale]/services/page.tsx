@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { isLocale, type Locale } from "@/lib/i18n/config";
 import { buildPageMetadata, breadcrumbJsonLd, webPageJsonLd } from "@/lib/seo";
-import { getPageSeo } from "@/lib/cms/publicSeo";
+import { getPageSeo, getSeoConfig } from "@/lib/cms/publicSeo";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { getServicesSections } from "@/lib/cms/publicSections";
 import { getServices, getConditions } from "@/lib/cms/publicContent";
@@ -22,7 +22,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale: rawLocale } = await params;
   const locale: Locale = isLocale(rawLocale) ? rawLocale : "en";
-  return buildPageMetadata(locale, "services", await getPageSeo("services"));
+  return buildPageMetadata(await getSeoConfig(), locale, "services", await getPageSeo("services"));
 }
 
 export default async function ServicesPage({ params }: PageProps<"/[locale]/services">) {
@@ -40,11 +40,11 @@ export default async function ServicesPage({ params }: PageProps<"/[locale]/serv
     getSocialLinks(),
   ]);
 
-  const seo = await getPageSeo("services");
+  const [seo, seoConfig] = await Promise.all([getPageSeo("services"), getSeoConfig()]);
 
   return (
     <>
-      <JsonLd data={[webPageJsonLd(locale, "services", seo.title[locale], seo.description[locale]), breadcrumbJsonLd(locale, "services")]} />
+      <JsonLd data={[webPageJsonLd(seoConfig, locale, "services", seo.title[locale], seo.description[locale]), breadcrumbJsonLd(seoConfig, locale, "services")]} />
       <Hero
         locale={locale}
         content={sections.hero.content}
@@ -54,6 +54,7 @@ export default async function ServicesPage({ params }: PageProps<"/[locale]/serv
         socialLinks={socialLinks}
       />
 
+      {sections.specialtiesIntro && (
       <section className="px-4 py-16 sm:px-6 sm:py-24 lg:px-8" aria-labelledby="all-services-heading">
         <div className="mx-auto max-w-7xl">
           <SectionHeader
@@ -66,7 +67,9 @@ export default async function ServicesPage({ params }: PageProps<"/[locale]/serv
           <AllServicesGrid locale={locale} specialties={services} />
         </div>
       </section>
+      )}
 
+      {sections.conditionsIntro && (
       <section className="px-4 py-16 sm:px-6 sm:py-24 lg:px-8" aria-labelledby="what-we-treat-heading">
         <div className="mx-auto max-w-7xl">
           <SectionHeader
@@ -79,6 +82,7 @@ export default async function ServicesPage({ params }: PageProps<"/[locale]/serv
           <WhatWeTreatGrid locale={locale} conditions={conditions} />
         </div>
       </section>
+      )}
 
       {sections.servicesVideos && <ServicesVideosSection locale={locale} videos={sections.servicesVideos} />}
 

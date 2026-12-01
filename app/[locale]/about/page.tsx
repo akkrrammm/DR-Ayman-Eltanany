@@ -2,14 +2,14 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { isLocale, type Locale } from "@/lib/i18n/config";
 import { buildPageMetadata, breadcrumbJsonLd, webPageJsonLd } from "@/lib/seo";
-import { getPageSeo } from "@/lib/cms/publicSeo";
+import { getPageSeo, getSeoConfig } from "@/lib/cms/publicSeo";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { getAboutSections } from "@/lib/cms/publicSections";
 import {
   getCertificates,
   getCareerMilestones,
   getStatistics,
-  getServices,
+  getFeaturedServices,
   getDoctorGallery,
   getResearchPapers,
   getReviews,
@@ -34,7 +34,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale: rawLocale } = await params;
   const locale: Locale = isLocale(rawLocale) ? rawLocale : "en";
-  return buildPageMetadata(locale, "about", await getPageSeo("about"));
+  return buildPageMetadata(await getSeoConfig(), locale, "about", await getPageSeo("about"));
 }
 
 export default async function AboutPage({ params }: PageProps<"/[locale]/about">) {
@@ -49,7 +49,7 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
       getCertificates(),
       getCareerMilestones(),
       getStatistics(),
-      getServices(),
+      getFeaturedServices(),
       getReviews(),
       getDoctorGallery(),
       getResearchPapers(),
@@ -58,11 +58,11 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
       getSocialLinks(),
     ]);
 
-  const seo = await getPageSeo("about");
+  const [seo, seoConfig] = await Promise.all([getPageSeo("about"), getSeoConfig()]);
 
   return (
     <>
-      <JsonLd data={[webPageJsonLd(locale, "about", seo.title[locale], seo.description[locale]), breadcrumbJsonLd(locale, "about")]} />
+      <JsonLd data={[webPageJsonLd(seoConfig, locale, "about", seo.title[locale], seo.description[locale]), breadcrumbJsonLd(seoConfig, locale, "about")]} />
       <Hero
         locale={locale}
         content={sections.hero.content}
@@ -71,7 +71,7 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
         contactInfo={contactInfo}
         socialLinks={socialLinks}
       />
-      <AboutDoctorSection locale={locale} content={sections.aboutDoctor} />
+      {sections.aboutDoctor && <AboutDoctorSection locale={locale} content={sections.aboutDoctor} />}
       {sections.certificatesIntro && (
         <CertificatesSection locale={locale} intro={sections.certificatesIntro} certificates={certificates} />
       )}

@@ -34,6 +34,7 @@ export function MediaPicker({ label, bucket, category, value, onChange }: MediaP
   const [uploading, setUploading] = useState(false);
   const [progress, setProgress] = useState(0);
   const [error, setError] = useState<string | null>(null);
+  const [search, setSearch] = useState("");
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   // Fetched from the trigger click (not a useEffect keyed on `open`) so the
@@ -42,11 +43,13 @@ export function MediaPicker({ label, bucket, category, value, onChange }: MediaP
   async function openPicker() {
     setOpen(true);
     setLoading(true);
+    setError(null);
     const supabase = createClient();
     const { data } = await supabase
       .from("media")
       .select("*")
-      .eq("bucket_id", bucket)
+      // Images also include the bundled placeholder images (no bucket), so an admin can switch back to one.
+      .or(bucket === "media" || bucket === "video-covers" ? `bucket_id.eq.${bucket},and(bucket_id.is.null,kind.eq.image)` : `bucket_id.eq.${bucket}`)
       .order("created_at", { ascending: false });
     setItems(data ?? []);
     setLoading(false);
@@ -99,11 +102,12 @@ export function MediaPicker({ label, bucket, category, value, onChange }: MediaP
             <span className="text-xs text-brand-muted">None</span>
           )}
         </div>
-        <div className="flex flex-col gap-2">
+        <div className="flex min-w-0 flex-col gap-2">
+          {value?.file_name && <span className="max-w-[16rem] truncate text-xs text-brand-muted">{value.file_name}</span>}
           <button
             type="button"
             onClick={() => void openPicker()}
-            className="glass-panel rounded-lg px-3 py-1.5 text-xs font-semibold text-brand-ink hover:text-brand-accent-strong"
+            className="glass-panel w-fit rounded-lg px-3 py-1.5 text-xs font-semibold text-brand-ink hover:text-brand-accent-strong"
           >
             {value ? "Replace" : "Choose"}
           </button>
@@ -111,7 +115,7 @@ export function MediaPicker({ label, bucket, category, value, onChange }: MediaP
             <button
               type="button"
               onClick={() => onChange(null)}
-              className="text-xs font-semibold text-brand-muted hover:text-danger"
+              className="w-fit text-xs font-semibold text-brand-muted hover:text-danger"
             >
               Remove
             </button>
@@ -164,18 +168,29 @@ export function MediaPicker({ label, bucket, category, value, onChange }: MediaP
               )}
             </div>
 
+            {items.length > 6 && (
+              <input
+                type="search"
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                placeholder="Search files…"
+                aria-label="Search files"
+                className="glass-panel mt-4 w-full rounded-xl border-transparent px-4 py-2 text-sm text-brand-ink outline-none"
+              />
+            )}
             <div className="mt-5 grid grid-cols-3 gap-3 sm:grid-cols-4">
               {loading && <p className="col-span-full text-sm text-brand-muted">Loading…</p>}
               {!loading && items.length === 0 && (
                 <p className="col-span-full text-sm text-brand-muted">No files in this bucket yet — upload one above.</p>
               )}
-              {items.map((item) => {
+              {items.filter((item) => !search.trim() || item.file_name.toLowerCase().includes(search.trim().toLowerCase())).map((item) => {
                 const url = resolveMediaUrl(item);
                 const selected = value?.id === item.id;
                 return (
                   <button
                     key={item.id}
                     type="button"
+                    title={item.file_name}
                     onClick={() => {
                       onChange(item);
                       setOpen(false);

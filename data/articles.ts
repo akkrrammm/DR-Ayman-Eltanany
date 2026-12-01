@@ -1,4 +1,5 @@
 import type { Localized, MediaImage } from "@/lib/types";
+import { paragraphsToDoc, type RichNode } from "@/lib/content";
 
 export const articlesIntro = {
   eyebrow: { en: "From the Blog", ar: "من المدونة" } satisfies Localized,
@@ -14,20 +15,24 @@ export interface ArticleItem {
   slug: string;
   title: Localized;
   excerpt: Localized;
-  /** Full body, as an array of paragraphs, rendered inside the Article Modal. */
-  content: Localized<string[]>;
+  /** Full body as a rich-text document (headings, lists, links...), rendered by components/ui/RichText.tsx. */
+  body: Localized<RichNode>;
   image: MediaImage;
   category: Localized;
   date: string;
   readTimeMinutes: number;
   featured: boolean;
+  /** Shown in the article page's structured data; bundled copy has none. */
+  author?: string;
 }
 
 /**
  * The single source of truth for all articles. The future /articles page
  * lists everything here; the Home page filters `featured === true`.
  */
-export const articles: ArticleItem[] = [
+type ArticleSeed = Omit<ArticleItem, "body"> & { content: Localized<string[]> };
+
+const articleSeeds: ArticleSeed[] = [
   {
     id: "article-01",
     slug: "5-signs-you-need-a-knee-specialist",
@@ -267,5 +272,10 @@ export const articles: ArticleItem[] = [
     featured: false,
   },
 ];
+
+export const articles: ArticleItem[] = articleSeeds.map(({ content, ...rest }) => ({
+  ...rest,
+  body: { en: paragraphsToDoc(content.en), ar: paragraphsToDoc(content.ar) },
+}));
 
 export const featuredArticles = articles.filter((article) => article.featured);

@@ -1,25 +1,14 @@
+import Image from "next/image";
 import type { ContactLocation } from "@/data/contact";
 import { Icon } from "@/components/icons/Icon";
 import { GlassCard } from "@/components/ui/GlassCard";
+import { UiText } from "@/components/ui/UiText";
 import type { Locale } from "@/lib/i18n/config";
-import type { Localized } from "@/lib/types";
-
-const openInMaps = {
-  en: "Open in Maps",
-  ar: "افتح في الخرائط",
-} as const satisfies Localized;
-
-/** These are appointment slots, not the clinic's general opening hours — spelled out so it isn't mistaken for the latter. */
-const bookingTimesLabel = {
-  en: "Booking times",
-  ar: "مواعيد الحجز",
-} as const satisfies Localized;
 
 /**
- * A stylized, on-brand map visual (a real embed can replace this later by
- * only touching `location.mapUrl` / adding an embed src — the layout stays
- * the same). Clicking it opens that branch's real location. One card per
- * clinic location — see getContactLocations() for the CMS-editable list.
+ * A stylized, on-brand map visual — or the location photo/map image set in
+ * the CMS (Content → Clinic Locations) — and clicking anywhere on the card
+ * opens that branch's map link. One card per clinic location.
  */
 export function LocationCard({ locale, location }: { locale: Locale; location: ContactLocation }) {
   return (
@@ -27,9 +16,16 @@ export function LocationCard({ locale, location }: { locale: Locale; location: C
     <GlassCard
       className="group relative flex flex-col items-center justify-center overflow-hidden p-6 py-10"
     >
+      {location.image && (
+        <>
+          <Image src={location.image.src} alt={location.image.alt[locale]} fill sizes="(min-width: 1024px) 36rem, 100vw" className="object-cover" />
+          {/* Keeps the name, address and button readable over any photo. */}
+          <div aria-hidden="true" className="absolute inset-0 bg-white/80" />
+        </>
+      )}
       <div
         aria-hidden="true"
-        className="absolute inset-0 opacity-[0.35]"
+        className={location.image ? "hidden" : "absolute inset-0 opacity-[0.35]"}
         style={{
           backgroundImage:
             "repeating-linear-gradient(0deg, var(--color-brand-line) 0, var(--color-brand-line) 1px, transparent 1px, transparent 64px)," +
@@ -58,13 +54,13 @@ export function LocationCard({ locale, location }: { locale: Locale; location: C
       {location.hours[locale] && (
         <p className="relative z-10 mt-3 flex items-center gap-1.5 text-xs text-brand-ink-soft">
           <Icon name="clock" className="h-3.5 w-3.5 shrink-0" />
-          <span className="font-semibold text-brand-ink">{bookingTimesLabel[locale]}:</span>
+          <span className="font-semibold text-brand-ink"><UiText k="booking_times" locale={locale} />:</span>
           {location.hours[locale]}
         </p>
       )}
 
       <span className="chip relative z-10 mt-5 inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-bold uppercase tracking-wide">
-        {openInMaps[locale]}
+        <UiText k="open_in_maps" locale={locale} />
         <Icon name="arrow" className="h-3.5 w-3.5 rtl:rotate-180" />
       </span>
     </GlassCard>

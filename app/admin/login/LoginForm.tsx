@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useEffect } from "react";
+import { useActionState, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { signIn, type AuthActionState } from "@/app/admin/actions/auth";
 import { createClient } from "@/lib/supabase/client";
@@ -17,17 +17,34 @@ export function LoginForm() {
     return result;
   }, initialState);
 
+  const [notice, setNotice] = useState<string | null>(null);
+
   useEffect(() => {
-    // Signed-in admins don't need to see the sign-in form again.
+    const reason = new URLSearchParams(window.location.search).get("reason");
+    if (reason === "no-access") {
+      // Read from the URL after mount (static export), so no hydration mismatch.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setNotice("That account isn't a CMS user. Ask the site administrator to give it access.");
+    }
+    if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) {
+      setNotice("The CMS isn't connected to Supabase yet. See SETUP.md to connect it.");
+      return;
+    }
+    // Signed-in CMS users don't need to see the sign-in form again.
     createClient()
       .auth.getUser()
       .then(({ data: { user } }) => {
-        if (user) router.replace("/admin");
+        if (user && reason !== "no-access") router.replace("/admin");
       });
   }, [router]);
 
   return (
     <form action={formAction} className="mt-6 flex flex-col gap-4">
+      {notice && (
+        <p role="alert" className="rounded-xl bg-white/80 px-4 py-3 text-sm font-medium text-danger">
+          {notice}
+        </p>
+      )}
 
       <div>
         <label htmlFor="email" className="mb-1.5 block text-sm font-semibold text-brand-ink">

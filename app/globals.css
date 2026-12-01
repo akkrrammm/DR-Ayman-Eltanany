@@ -246,7 +246,11 @@ h1, h2, h3, h4, h5, h6 {
 @utility prose-admin {
   & h2 { font-family: var(--font-heading); font-weight: 700; font-size: 1.15rem; margin: 0.9em 0 0.4em; }
   & p { margin: 0.6em 0; line-height: 1.7; }
+  & h3 { font-family: var(--font-heading); font-weight: 700; font-size: 1rem; margin: 0.8em 0 0.3em; }
   & ul { list-style: disc; padding-inline-start: 1.4em; margin: 0.6em 0; }
+  & ol { list-style: decimal; padding-inline-start: 1.4em; margin: 0.6em 0; }
+  & img { max-width: 100%; border-radius: 0.75rem; margin: 0.6em 0; }
+  & img.ProseMirror-selectednode { outline: 2px solid var(--color-brand-accent); }
   & blockquote { border-inline-start: 3px solid var(--color-brand-accent); padding-inline-start: 0.9em; color: var(--color-brand-muted); margin: 0.6em 0; }
   & a { color: var(--color-brand-accent-strong); text-decoration: underline; }
   & p.is-editor-empty:first-child::before {
@@ -332,4 +336,9 @@ h1, h2, h3, h4, h5, h6 {
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* CMS previews: the site's own pop-ups (video player, etc.) open above the preview layer. */
+body:has(.cms-preview) [data-modal-root] {
+  z-index: 100;
 }

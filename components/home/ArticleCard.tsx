@@ -4,7 +4,8 @@ import { useState } from "react";
 import Image from "next/image";
 import { Icon } from "@/components/icons/Icon";
 import { GlassCard } from "@/components/ui/GlassCard";
-import { siteContent } from "@/data/site";
+import { UiText } from "@/components/ui/UiText";
+import { PopupLink } from "@/components/ui/PopupLink";
 import type { Locale } from "@/lib/i18n/config";
 import type { ArticleItem } from "@/data/articles";
 import { ArticleModal } from "./ArticleModal";
@@ -15,12 +16,7 @@ export function ArticleCard({ article, locale }: { article: ArticleItem; locale:
   return (
     <>
       <GlassCard as="article" className="flex h-full flex-col overflow-hidden p-0">
-        <button
-          type="button"
-          onClick={() => setOpen(true)}
-          className="group flex h-full flex-col text-start"
-          aria-haspopup="dialog"
-        >
+        <PopupLink href={`/${locale}/articles/${article.slug}`} onOpen={() => setOpen(true)} className="group flex h-full flex-col text-start">
           <div className="relative aspect-[4/3] w-full overflow-hidden">
             <Image
               src={article.image.src}
@@ -38,14 +34,14 @@ export function ArticleCard({ article, locale }: { article: ArticleItem; locale:
             <h3 className="text-lg font-bold text-brand-navy">{article.title[locale]}</h3>
             <p className="mt-2 flex-1 text-sm leading-relaxed text-brand-muted">{article.excerpt[locale]}</p>
             <span className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-brand-accent-strong">
-              {siteContent.actions.readMore[locale]}
+              <UiText k="read_more" locale={locale} />
               <Icon
                 name="arrow"
                 className="h-4 w-4 rtl:rotate-180 transition-transform duration-300 group-hover:translate-x-1 rtl:group-hover:-translate-x-1"
               />
             </span>
           </div>
-        </button>
+        </PopupLink>
       </GlassCard>
 
       <ArticleModal article={article} open={open} onClose={() => setOpen(false)} locale={locale} />

@@ -2,22 +2,22 @@
 
 import { getAdminStatistics } from "@/lib/cms/adminQueries";
 import { useAdminData } from "@/components/admin/useAdminData";
+import { AdminLoading } from "@/components/admin/AdminLoading";
 import { CollectionManager, type FieldConfig } from "@/components/admin/CollectionManager";
-
-const ICONS = ["experience", "procedures", "patients", "cases"];
+import { ICON_SETS } from "@/components/admin/IconPicker";
 
 const fields: FieldConfig[] = [
-  { key: "icon", label: "Icon", type: "select", options: ICONS.map((i) => ({ value: i, label: i })) },
-  { key: "value", label: "Number", type: "number", required: true },
-  { key: "prefix", label: "Prefix (optional)", type: "text" },
+  { key: "icon", label: "Icon", type: "icon", iconOptions: [...ICON_SETS.stats, ...ICON_SETS.trust, ...ICON_SETS.medical], required: true },
+  { key: "value", label: "Number", type: "number", required: true, help: "0 shows a dash (—) until the real figure is known." },
+  { key: "prefix", label: "Prefix (optional)", type: "text", help: "Shown before the number, e.g. ~ or >." },
   { key: "suffix", label: "Suffix", type: "text", help: "e.g. + or %" },
   { key: "label", label: "Label", type: "text", bilingual: true, required: true },
-  { key: "description", label: "Description (optional)", type: "text", bilingual: true },
+  { key: "description", label: "Description (optional)", type: "text", bilingual: true, help: "A small line under the label. Hidden while empty." },
 ];
 
 export default function AdminStatisticsPage() {
   const rows = useAdminData(getAdminStatistics);
-  if (rows === undefined) return null;
+  if (rows === undefined) return <AdminLoading />;
   return (
     <CollectionManager
       table="statistics"

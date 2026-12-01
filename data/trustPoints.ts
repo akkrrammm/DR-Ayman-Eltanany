@@ -1,8 +1,9 @@
 import type { Localized, MediaImage } from "@/lib/types";
+import type { IconName } from "@/components/icons/Icon";
 
 export interface TrustPoint {
   id: string;
-  icon: "experience" | "patient" | "technique" | "plan" | "safety";
+  icon: IconName;
   title: Localized;
   description: Localized;
 }
@@ -15,11 +16,9 @@ export const trustContent = {
     ar: "رعاية جراحية تجمع بين الدقة والوضوح والاهتمام الحقيقي بكل حالة.",
   } satisfies Localized,
   portrait: {
-    src: "/images/trust/doctor-portrait-placeholder.svg",
-    alt: {
-      en: "Portrait placeholder of Dr. Ayman El-Tanany",
-      ar: "صورة توضيحية مؤقتة للدكتور أيمن الطناني",
-    },
+    src: "/images/doctor/ayman-eltanany-portrait.webp",
+    alt: { en: "Dr. Ayman El-Tanany, orthopedic surgeon", ar: "د. أيمن الطناني، جراحة العظام" },
+    position: "center 30%",
   } satisfies MediaImage,
 };
 

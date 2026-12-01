@@ -1,5 +1,5 @@
 import type { SpecialtyItem } from "@/data/specialties";
-import { siteContent } from "@/data/site";
+import { UiText } from "@/components/ui/UiText";
 import type { IntroContent } from "@/lib/cms/publicSections";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Button } from "@/components/ui/Button";
@@ -35,7 +35,7 @@ export function SpecialtiesSection({ locale, intro, specialties }: SpecialtiesSe
 
         <div className="mt-12 flex justify-center">
           <Button href={`/${locale}/services`} variant="secondary" withArrow>
-            {siteContent.actions.viewAllServices[locale]}
+            <UiText k="view_all_services" locale={locale} />
           </Button>
         </div>
       </div>

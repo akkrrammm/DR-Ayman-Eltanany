@@ -2,6 +2,7 @@
 
 import { getAdminFaqs } from "@/lib/cms/adminQueries";
 import { useAdminData } from "@/components/admin/useAdminData";
+import { AdminLoading } from "@/components/admin/AdminLoading";
 import { CollectionManager, type FieldConfig } from "@/components/admin/CollectionManager";
 
 const fields: FieldConfig[] = [
@@ -11,12 +12,12 @@ const fields: FieldConfig[] = [
 
 export default function AdminFaqsPage() {
   const rows = useAdminData(getAdminFaqs);
-  if (rows === undefined) return null;
+  if (rows === undefined) return <AdminLoading />;
   return (
     <CollectionManager
       table="faqs"
       title="FAQs"
-      description="Powers the Home page's FAQ accordion, in this order. All active FAQs are shown (10 in the seed data)."
+      description="The Home page's FAQ, in this order. Every visible FAQ is shown, split into two columns."
       fields={fields}
       rows={rows}
       titleField="question"

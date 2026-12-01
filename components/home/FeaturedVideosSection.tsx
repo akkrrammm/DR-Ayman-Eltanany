@@ -1,5 +1,5 @@
 import type { VideoItem } from "@/data/videos";
-import { siteContent } from "@/data/site";
+import { UiText } from "@/components/ui/UiText";
 import type { IntroContent } from "@/lib/cms/publicSections";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Button } from "@/components/ui/Button";
@@ -35,7 +35,7 @@ export function FeaturedVideosSection({ locale, intro, videos }: FeaturedVideosS
 
         <div className="mt-12 flex justify-center">
           <Button href={`/${locale}/videos`} variant="secondary" withArrow>
-            {siteContent.actions.viewAllVideos[locale]}
+            <UiText k="view_all_videos" locale={locale} />
           </Button>
         </div>
       </div>

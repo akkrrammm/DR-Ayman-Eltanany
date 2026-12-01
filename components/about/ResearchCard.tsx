@@ -2,11 +2,10 @@ import Image from "next/image";
 import { Icon } from "@/components/icons/Icon";
 import { IconBadge } from "@/components/ui/IconBadge";
 import { GlassCard } from "@/components/ui/GlassCard";
+import { UiText } from "@/components/ui/UiText";
 import type { Locale } from "@/lib/i18n/config";
 import type { ResearchPaper } from "@/lib/cms/publicContent";
 
-const downloadLabel = { en: "Download PDF", ar: "تحميل الملف" } as const;
-const viewPublishedLabel = { en: "View Published Paper", ar: "عرض البحث المنشور" } as const;
 
 /**
  * No pop-up — the image and the Download button (for the PDF uploaded via
@@ -47,7 +46,7 @@ export function ResearchCard({ paper, locale }: { paper: ResearchPaper; locale: 
               className="inline-flex items-center gap-2 rounded-full bg-brand-accent px-4 py-2 text-xs font-semibold text-white shadow-glass transition-all duration-300 hover:-translate-y-0.5 hover:bg-brand-accent-hover hover:shadow-glass-lg"
             >
               <Icon name="arrow" className="h-3.5 w-3.5 rotate-90" />
-              {downloadLabel[locale]}
+              <UiText k="download_pdf" locale={locale} />
             </a>
           )}
           {paper.externalUrl && (
@@ -57,7 +56,7 @@ export function ResearchCard({ paper, locale }: { paper: ResearchPaper; locale: 
               rel="noreferrer noopener"
               className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-accent-strong hover:underline"
             >
-              {viewPublishedLabel[locale]}
+              <UiText k="view_published_paper" locale={locale} />
               <Icon name="arrow" className="h-3.5 w-3.5 rtl:rotate-180" />
             </a>
           )}

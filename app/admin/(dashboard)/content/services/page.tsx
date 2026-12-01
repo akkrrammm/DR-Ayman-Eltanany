@@ -1,36 +1,37 @@
 "use client";
 
-import { getAdminServices } from "@/lib/cms/adminQueries";
+import { useCallback } from "react";
+import { getAdminConditions, getAdminServices } from "@/lib/cms/adminQueries";
 import { useAdminData } from "@/components/admin/useAdminData";
-import { CollectionManager, type FieldConfig } from "@/components/admin/CollectionManager";
+import { AdminLoading } from "@/components/admin/AdminLoading";
+import { CollectionManager } from "@/components/admin/CollectionManager";
+import { SelectionNote, careEmptyRow, careFields } from "../careFields";
 
-const ICONS = ["knee", "hip", "shoulder", "joint", "sports", "arthroscopy"];
-
-const fields: FieldConfig[] = [
-  { key: "slug", label: "Slug", type: "text", required: true, help: "Used in the URL and to link cards to this service, e.g. knee-surgery." },
-  { key: "icon", label: "Icon", type: "select", options: ICONS.map((i) => ({ value: i, label: i })) },
-  { key: "image_id", label: "Card Image", type: "media", mediaCategory: "services" },
-  { key: "cta_url", label: "CTA URL", type: "url" },
-  { key: "title", label: "Title", type: "text", bilingual: true, required: true },
-  { key: "short_description", label: "Short Description (card)", type: "textarea", bilingual: true, required: true },
-  { key: "full_description", label: "Full Description (popup, one paragraph per line)", type: "stringArray", bilingual: true },
-  { key: "benefits", label: "Key Benefits (popup, one per line)", type: "stringArray", bilingual: true },
-  { key: "image_alt", label: "Image Alt Text", type: "text", bilingual: true },
-  { key: "cta_label", label: "CTA Label", type: "text", bilingual: true },
-];
+const fields = careFields("service");
 
 export default function AdminServicesPage() {
-  const rows = useAdminData(getAdminServices);
-  if (rows === undefined) return null;
+  const loader = useCallback(() => Promise.all([getAdminServices(), getAdminConditions()]), []);
+  const data = useAdminData(loader);
+  if (data === undefined) return <AdminLoading />;
+  const [rows, conditions] = data;
   return (
     <CollectionManager
       table="services"
       title="Services"
-      description="The full list of surgical specialties. The Services page shows all of them; Home shows the ones marked Featured."
+      description={<SelectionNote kind="service" />}
       fields={fields}
       rows={rows}
       hasFeatured
-      emptyRow={{ slug: "", icon: "knee", is_active: true, is_featured: true, full_description_en: [], full_description_ar: [], benefits_en: [], benefits_ar: [] }}
+      preview="care"
+      seoHref="/admin/seo/services"
+      liveHref={(row) => (row.is_active !== false && row.slug ? `/en/services/${row.slug}` : null)}
+      relation={{
+        config: { junction: "service_condition_links", ownKey: "service_id", otherKey: "condition_id" },
+        label: "Related Conditions",
+        help: "Listed at the end of this service's pop-up and page, and this service appears under “Related Services” on each condition you pick.",
+        options: conditions.map((c) => ({ id: c.id as string, label: `${c.title_en as string}${c.is_active === false ? " (hidden)" : ""}` })),
+      }}
+      emptyRow={careEmptyRow()}
     />
   );
 }

@@ -36,11 +36,8 @@ export const doctorBioContent: DoctorBioContent = {
     ar: "كل خطة تبدأ بفهم حالتك واحتياجاتك، لأن الرعاية الأفضل هي التي تناسبك وتنسجم مع أسلوب حياتك.",
   },
   image: {
-    src: "/images/about/doctor-about-placeholder.svg",
-    alt: {
-      en: "Dr. Ayman El-Tanany, orthopedic surgeon, professional portrait placeholder",
-      ar: "د. أيمن الطناني، جراحة العظام، صورة مهنية توضيحية مؤقتة",
-    },
+    src: "/images/doctor/ayman-eltanany-about.webp",
+    alt: { en: "Dr. Ayman El-Tanany, orthopedic surgeon", ar: "د. أيمن الطناني، جراحة العظام" },
     position: "center 30%",
   },
 };

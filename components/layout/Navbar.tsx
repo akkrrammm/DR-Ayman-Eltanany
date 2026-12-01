@@ -4,7 +4,9 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { siteContent } from "@/data/site";
+import { useUiLabels } from "@/components/ui/UiLabelsProvider";
+import type { NavbarContent } from "@/lib/cms/publicSettings";
+import { toLocaleHref } from "@/lib/links";
 import type { NavItem } from "@/data/navigation";
 import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/icons/Icon";
@@ -20,9 +22,11 @@ interface NavbarProps {
   brandName: Localized;
   brandCredentials: Localized;
   logo: MediaImage | null;
+  appointment: NavbarContent;
 }
 
-export function Navbar({ locale, navigationItems, brandName, brandCredentials, logo }: NavbarProps) {
+export function Navbar({ locale, navigationItems, brandName, brandCredentials, logo, appointment }: NavbarProps) {
+  const labels = useUiLabels();
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const localeRoot = `/${locale}`;
@@ -81,8 +85,8 @@ export function Navbar({ locale, navigationItems, brandName, brandCredentials, l
 
         <div className="hidden items-center gap-3 lg:flex">
           <LanguageSwitcher locale={locale} />
-          <Button href={`${localeRoot}/contact`} size="md">
-            {siteContent.actions.bookAppointment[locale]}
+          <Button href={toLocaleHref(locale, appointment.appointmentUrl)} size="md">
+            {appointment.appointmentLabel[locale]}
           </Button>
         </div>
 
@@ -91,7 +95,7 @@ export function Navbar({ locale, navigationItems, brandName, brandCredentials, l
           <button
             type="button"
             onClick={() => setOpen(true)}
-            aria-label={siteContent.actions.menu[locale]}
+            aria-label={labels.menu[locale]}
             aria-expanded={open}
             className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-white/10 text-white transition-transform hover:bg-white/15 active:scale-95"
           >
@@ -108,6 +112,7 @@ export function Navbar({ locale, navigationItems, brandName, brandCredentials, l
         navigationItems={navigationItems}
         brandName={brandName}
         logo={logo}
+        appointment={appointment}
       />
     </header>
   );

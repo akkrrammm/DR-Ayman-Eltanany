@@ -10,9 +10,10 @@ export function StatCard({ stat, locale }: { stat: StatItem; locale: Locale }) {
       <IconBadge icon={stat.icon} size="lg" />
       <div>
         <p className="text-3xl font-extrabold text-brand-navy sm:text-4xl">
-          {stat.value > 0 ? <Counter value={stat.value} suffix={stat.suffix} locale={localeTag[locale]} /> : "—"}
+          {stat.value > 0 ? <Counter value={stat.value} prefix={stat.prefix} suffix={stat.suffix} locale={localeTag[locale]} /> : "—"}
         </p>
         <p className="mt-1 text-sm font-medium text-brand-muted sm:text-base">{stat.label[locale]}</p>
+        {stat.description[locale] && <p className="mt-2 text-xs leading-relaxed text-brand-muted">{stat.description[locale]}</p>}
       </div>
     </GlassCard>
   );

@@ -1,12 +1,13 @@
+import Image from "next/image";
 import Link from "next/link";
-import { siteContent } from "@/data/site";
 import type { NavItem } from "@/data/navigation";
 import type { ContactInfo } from "@/lib/cms/publicSettings";
 import type { ContactLocation, SocialLink } from "@/data/contact";
 import { Icon } from "@/components/icons/Icon";
 import { AgencyCredit } from "./AgencyCredit";
 import type { Locale } from "@/lib/i18n/config";
-import type { Localized } from "@/lib/types";
+import type { Localized, MediaImage } from "@/lib/types";
+import type { UiLabels } from "@/lib/uiLabels";
 
 interface FooterProps {
   locale: Locale;
@@ -18,13 +19,10 @@ interface FooterProps {
   rights: Localized;
   contactInfo: ContactInfo;
   locations: ContactLocation[];
+  labels: UiLabels;
+  /** Shown beside the name once a logo is uploaded (Global Settings → Navbar). */
+  logo?: MediaImage | null;
 }
-
-/** These are appointment slots, not the clinic's general opening hours — spelled out so it isn't mistaken for the latter. */
-const bookingTimesLabel = {
-  en: "Booking times",
-  ar: "مواعيد الحجز",
-} as const satisfies Localized;
 
 export function Footer({
   locale,
@@ -36,6 +34,8 @@ export function Footer({
   rights,
   contactInfo,
   locations,
+  labels,
+  logo,
 }: FooterProps) {
   const localeRoot = `/${locale}`;
   const year = new Date().getFullYear();
@@ -45,20 +45,25 @@ export function Footer({
       <div className="mx-auto max-w-7xl rounded-3xl border border-white/10 bg-brand-navy px-6 py-10 shadow-glass-lg sm:px-10 sm:py-12">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           <div>
-            <span className="font-heading text-xl font-extrabold text-white">
-              {brandName[locale]}
-            </span>
+            {logo ? (
+              <span className="flex items-center gap-2.5">
+                <span className="relative h-10 w-10 shrink-0 overflow-hidden rounded-xl">
+                  <Image src={logo.src} alt={logo.alt[locale]} fill sizes="40px" className="object-cover" />
+                </span>
+                <span className="font-heading text-xl font-extrabold text-white">{brandName[locale]}</span>
+              </span>
+            ) : (
+              <span className="font-heading text-xl font-extrabold text-white">{brandName[locale]}</span>
+            )}
             <p className="mt-2 text-sm font-semibold text-brand-accent-light">
               {brandCredentials[locale]}
             </p>
-            <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/70">
-              {tagline[locale]}
-            </p>
+            {tagline[locale] && <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/70">{tagline[locale]}</p>}
           </div>
 
           <div>
             <h3 className="text-sm font-bold uppercase tracking-wide text-white">
-              {siteContent.footer.quickLinksTitle[locale]}
+              {labels.footer_quick_links[locale]}
             </h3>
             <ul className="mt-4 space-y-2.5">
               {navigationItems.map((item) => (
@@ -76,7 +81,7 @@ export function Footer({
 
           <div>
             <h3 className="text-sm font-bold uppercase tracking-wide text-white">
-              {siteContent.footer.contactTitle[locale]}
+              {labels.footer_contact[locale]}
             </h3>
             <ul className="mt-4 space-y-3 text-sm text-white/70">
               <li className="flex items-start gap-2.5">
@@ -103,7 +108,7 @@ export function Footer({
               <li className="flex items-start gap-2.5">
                 <Icon name="clock" className="mt-0.5 h-4 w-4 shrink-0 text-brand-accent-light" />
                 <span>
-                  <span className="font-semibold text-white">{bookingTimesLabel[locale]}:</span> {contactInfo.workingHours[locale]}
+                  <span className="font-semibold text-white">{labels.booking_times[locale]}:</span> {contactInfo.workingHours[locale]}
                 </span>
               </li>
             </ul>
@@ -111,12 +116,12 @@ export function Footer({
 
           <div>
             <h3 className="text-sm font-bold uppercase tracking-wide text-white">
-              {siteContent.footer.followTitle[locale]}
+              {labels.footer_follow[locale]}
             </h3>
             <div className="mt-4 flex flex-wrap gap-2.5">
-              {socialLinks.map((social) => (
+              {socialLinks.map((social, index) => (
                 <a
-                  key={social.key}
+                  key={`${social.key}-${index}`}
                   href={social.href}
                   target="_blank"
                   rel="noreferrer noopener"

@@ -1,11 +1,11 @@
 import Image from "next/image";
-import { siteContent } from "@/data/site";
 import type { AboutDoctorContent } from "@/lib/cms/publicSections";
 import { Button } from "@/components/ui/Button";
 import { GlassCard } from "@/components/ui/GlassCard";
 import { Reveal } from "@/components/motion/Reveal";
 import { Stagger, StaggerItem } from "@/components/motion/Stagger";
 import type { Locale } from "@/lib/i18n/config";
+import { toLocaleHref } from "@/lib/links";
 
 export function AboutDoctorSection({ locale, content }: { locale: Locale; content: AboutDoctorContent }) {
   return (
@@ -40,8 +40,8 @@ export function AboutDoctorSection({ locale, content }: { locale: Locale; conten
 
           <Reveal delay={0.25}>
             <div className="mt-8">
-              <Button href={`/${locale}/contact`} withArrow>
-                {siteContent.actions.bookAppointment[locale]}
+              <Button href={toLocaleHref(locale, content.cta.url)} withArrow>
+                {content.cta.label[locale]}
               </Button>
             </div>
           </Reveal>

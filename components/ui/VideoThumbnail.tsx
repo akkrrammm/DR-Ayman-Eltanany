@@ -4,7 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import { Icon } from "@/components/icons/Icon";
 import { VideoModal } from "@/components/ui/VideoModal";
-import { siteContent } from "@/data/site";
+import { useUiLabels } from "@/components/ui/UiLabelsProvider";
 import type { Locale } from "@/lib/i18n/config";
 import type { Localized, MediaVideo } from "@/lib/types";
 import { cn } from "@/lib/utils";
@@ -37,13 +37,14 @@ export function VideoThumbnail({
   aspectRatio = "video",
 }: VideoThumbnailProps) {
   const [open, setOpen] = useState(false);
+  const labels = useUiLabels();
 
   return (
     <>
       <button
         type="button"
         onClick={() => setOpen(true)}
-        aria-label={`${siteContent.actions.play[locale]}: ${title[locale]}`}
+        aria-label={`${labels.play_video[locale]}: ${title[locale]}`}
         className={cn(
           "group relative block w-full overflow-hidden rounded-3xl",
           aspectRatio === "portrait" ? "aspect-[9/16]" : "aspect-video",

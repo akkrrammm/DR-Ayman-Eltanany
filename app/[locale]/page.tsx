@@ -2,14 +2,18 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { isLocale, type Locale } from "@/lib/i18n/config";
 import { buildPageMetadata, webPageJsonLd } from "@/lib/seo";
-import { getPageSeo } from "@/lib/cms/publicSeo";
+import { getPageSeo, getSeoConfig } from "@/lib/cms/publicSeo";
 import { JsonLd } from "@/components/seo/JsonLd";
-// Trust points (the 5 icon+title+description items) have no dedicated CMS
-// collection — they're stable, rarely-changed content, unlike the section's
-// header text and portrait image (why_trust in page_sections, CMS-driven).
-import { trustPoints } from "@/data/trustPoints";
 import { getHomeSections } from "@/lib/cms/publicSections";
-import { getServices, getConditions, getStatistics, getFeaturedVideos, getFaqs, getFeaturedArticles } from "@/lib/cms/publicContent";
+import {
+  getFeaturedServices,
+  getFeaturedConditions,
+  getStatistics,
+  getFeaturedVideos,
+  getFaqs,
+  getFeaturedArticles,
+  getTrustPoints,
+} from "@/lib/cms/publicContent";
 import { getFinalCtaSettings, getContactInfo, getSocialLinks } from "@/lib/cms/publicSettings";
 
 import { Hero } from "@/components/home/Hero";
@@ -31,7 +35,7 @@ export async function generateMetadata({
   const { locale: rawLocale } = await params;
   const locale: Locale = isLocale(rawLocale) ? rawLocale : "en";
 
-  return buildPageMetadata(locale, "", await getPageSeo(""));
+  return buildPageMetadata(await getSeoConfig(), locale, "", await getPageSeo(""));
 }
 
 export default async function HomePage({ params }: PageProps<"/[locale]">) {
@@ -40,11 +44,11 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
   const locale = rawLocale;
   const localeRoot = `/${locale}`;
 
-  const [sections, services, conditions, statistics, featuredVideos, faqItems, featuredArticles, cta, contactInfo, socialLinks] =
+  const [sections, services, conditions, statistics, featuredVideos, faqItems, featuredArticles, cta, contactInfo, socialLinks, trustPoints] =
     await Promise.all([
       getHomeSections(),
-      getServices(),
-      getConditions(),
+      getFeaturedServices(),
+      getFeaturedConditions(),
       getStatistics(),
       getFeaturedVideos(),
       getFaqs(),
@@ -52,13 +56,14 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       getFinalCtaSettings(),
       getContactInfo(),
       getSocialLinks(),
+      getTrustPoints(),
     ]);
 
-  const seo = await getPageSeo("");
+  const [seo, seoConfig] = await Promise.all([getPageSeo(""), getSeoConfig()]);
 
   return (
     <>
-      <JsonLd data={webPageJsonLd(locale, "", seo.title[locale], seo.description[locale])} />
+      <JsonLd data={webPageJsonLd(seoConfig, locale, "", seo.title[locale], seo.description[locale])} />
       <Hero
         locale={locale}
         content={sections.hero.content}

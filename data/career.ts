@@ -1,4 +1,4 @@
-import type { Localized } from "@/lib/types";
+import type { Localized, MediaImage } from "@/lib/types";
 import type { IconName } from "@/components/icons/Icon";
 
 export const careerIntro = {
@@ -17,6 +17,8 @@ export interface CareerMilestone {
   title: Localized;
   institution: Localized;
   description: Localized;
+  /** Optional photo for this milestone (CMS: Content → Career Journey). */
+  image?: MediaImage | null;
 }
 
 const placeholderMilestone = {

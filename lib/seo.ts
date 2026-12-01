@@ -2,36 +2,81 @@ import type { Metadata } from "next";
 import { locales, localeTag, type Locale } from "@/lib/i18n/config";
 import type { Localized } from "@/lib/types";
 
-// Temporary: the Vercel address, until the real domain is chosen. Then update
-// this, public/.htaccess and the website_url in supabase/migrations — see
-// CONTENT-NEEDED.md.
-export const SITE_URL = "https://dr-ayman-eltanany.vercel.app";
+/**
+ * Pure SEO helpers. Every URL and every piece of metadata is built from a
+ * `SeoConfig` — the CMS's Global SEO settings (site_settings), loaded once
+ * per build by getSeoConfig() in lib/cms/publicSeo.ts — so changing the
+ * website URL, default description or share image in the CMS changes every
+ * canonical, hreflang, sitemap entry and social card.
+ */
+
+/** Used only when the CMS has no website URL (or none is connected). */
+export const DEFAULT_SITE_URL = "https://dr-ayman-eltanany.vercel.app";
+export const DEFAULT_SITE_NAME = "Dr. Ayman El-Tanany";
+export const OG_IMAGE_PATH = "/og-image-v3.jpg";
 
 export const PUBLIC_PATHS = ["", "about", "services", "videos", "articles", "contact"] as const;
 export type PublicPath = (typeof PUBLIC_PATHS)[number];
 
-export const OG_IMAGE_PATH = "/og-image-v2.jpg";
-
-export function absoluteUrl(path: string): string {
-  return `${SITE_URL}${path}`;
+export interface SeoConfig {
+  /** Absolute origin, no trailing slash. */
+  siteUrl: string;
+  siteName: string;
+  defaultDescription: Localized;
+  /** Absolute URL of the default social share image. */
+  defaultOgImageUrl: string;
+  /** Whether the CMS's default image is the bundled 1200x630 JPEG (its size and type are then known). */
+  defaultOgImageIsBundled: boolean;
+  defaultLanguage: Locale;
+  /** Global switch: when false, every page is noindex (e.g. before launch). */
+  siteIndexable: boolean;
+  siteFollowable: boolean;
+  faviconUrl: string | null;
 }
 
+export const FALLBACK_SEO_CONFIG: SeoConfig = {
+  siteUrl: DEFAULT_SITE_URL,
+  siteName: DEFAULT_SITE_NAME,
+  defaultDescription: {
+    en: "Dr. Ayman El-Tanany is an orthopedic surgeon providing care for bone and joint conditions, from diagnosis through recovery.",
+    ar: "د. أيمن الطناني، جراحة العظام. رعاية لحالات العظام والمفاصل من التشخيص وحتى التعافي.",
+  },
+  defaultOgImageUrl: `${DEFAULT_SITE_URL}${OG_IMAGE_PATH}`,
+  defaultOgImageIsBundled: true,
+  defaultLanguage: "en",
+  siteIndexable: true,
+  siteFollowable: true,
+  faviconUrl: null,
+};
+
+export function absoluteUrl(config: SeoConfig, path: string): string {
+  if (/^https?:\/\//i.test(path)) return path;
+  return `${config.siteUrl}${path.startsWith("/") ? path : `/${path}`}`;
+}
+
+/** `path` is relative to the locale root: "" (home), "about", "articles/my-slug". */
 export function localizedPath(locale: Locale, path: string): string {
-  return `/${locale}${path ? `/${path}` : ""}`;
+  const clean = path.replace(/^\/+|\/+$/g, "");
+  return `/${locale}${clean ? `/${clean}` : ""}`;
 }
 
 /**
- * Canonical + hreflang for one page. Every URL is absolute on the canonical
- * domain, and each locale's canonical points at itself — Arabic and English
- * are alternates of each other, never canonicals of one another.
+ * Canonical + hreflang for one page. Each locale's canonical points at
+ * itself — Arabic and English are alternates of each other, never
+ * canonicals of one another. A CMS canonical override wins: a site path
+ * ("/about") is localized, a full URL is used as-is.
  */
-export function buildAlternates(locale: Locale, path: string) {
-  const languages = Object.fromEntries(
-    locales.map((loc) => [loc, absoluteUrl(localizedPath(loc, path))])
-  );
+export function buildAlternates(config: SeoConfig, locale: Locale, path: string, canonicalOverride?: string | null) {
+  const languages = Object.fromEntries(locales.map((loc) => [loc, absoluteUrl(config, localizedPath(loc, path))]));
+  const override = canonicalOverride?.trim();
+  const canonical = override
+    ? /^https?:\/\//i.test(override)
+      ? override
+      : absoluteUrl(config, localizedPath(locale, override))
+    : absoluteUrl(config, localizedPath(locale, path));
   return {
-    canonical: absoluteUrl(localizedPath(locale, path)),
-    languages: { ...languages, "x-default": absoluteUrl(localizedPath("en", path)) },
+    canonical,
+    languages: { ...languages, "x-default": absoluteUrl(config, localizedPath(config.defaultLanguage, path)) },
   };
 }
 
@@ -95,61 +140,94 @@ export const PAGE_BREADCRUMB_LABEL: Record<Exclude<PublicPath, "">, Localized> =
 
 export const HOME_BREADCRUMB_LABEL: Localized = { en: "Home", ar: "الرئيسية" };
 
-export interface PageSeoValues {
+/**
+ * Everything the CMS lets an admin set for one page or item. Empty optional
+ * values fall back: OG/Twitter text to the SEO title/description, images to
+ * the page's OG image and then the global default.
+ */
+export interface SeoValues {
   title: Localized;
   description: Localized;
+  ogTitle?: Partial<Localized>;
+  ogDescription?: Partial<Localized>;
+  ogImageUrl: string | null;
+  twitterTitle?: Partial<Localized>;
+  twitterDescription?: Partial<Localized>;
+  twitterImageUrl?: string | null;
+  canonicalUrl?: string | null;
   isIndexed: boolean;
   isFollowed: boolean;
-  ogImageUrl: string | null;
+}
+
+/** @deprecated kept as an alias for older imports */
+export type PageSeoValues = SeoValues;
+
+interface MetadataOptions {
+  /** "website" for pages, "article" for articles. */
+  type?: "website" | "article";
+  publishedTime?: string;
+  modifiedTime?: string;
 }
 
 /**
- * Single place that turns a route's SEO values into Next metadata — used by
- * every public page so titles, canonicals, hreflang, robots and social cards
- * stay consistent. `title.absolute` is deliberate: the layout's title template
- * would otherwise append the brand a second time.
+ * Single place that turns SEO values into Next metadata — used by every
+ * public page and item page so titles, canonicals, hreflang, robots and
+ * social cards stay consistent. `title.absolute` is deliberate: the layout's
+ * title template would otherwise append the brand a second time.
  */
-export function buildPageMetadata(locale: Locale, path: PublicPath, seo: PageSeoValues): Metadata {
-  const canonical = absoluteUrl(localizedPath(locale, path));
+export function buildMetadata(config: SeoConfig, locale: Locale, path: string, seo: SeoValues, options: MetadataOptions = {}): Metadata {
+  const alternates = buildAlternates(config, locale, path, seo.canonicalUrl);
   const title = seo.title[locale];
   const description = seo.description[locale];
-  const image = seo.ogImageUrl ?? absoluteUrl(OG_IMAGE_PATH);
+  const ogTitle = seo.ogTitle?.[locale] || title;
+  const ogDescription = seo.ogDescription?.[locale] || description;
+  const twitterTitle = seo.twitterTitle?.[locale] || ogTitle;
+  const twitterDescription = seo.twitterDescription?.[locale] || ogDescription;
+  const ogImage = seo.ogImageUrl ? absoluteUrl(config, seo.ogImageUrl) : config.defaultOgImageUrl;
+  const twitterImage = seo.twitterImageUrl ? absoluteUrl(config, seo.twitterImageUrl) : ogImage;
+  const knownSize = !seo.ogImageUrl && config.defaultOgImageIsBundled;
 
   return {
     title: { absolute: title },
     description,
-    alternates: buildAlternates(locale, path),
-    robots: { index: seo.isIndexed, follow: seo.isFollowed },
+    alternates,
+    robots: { index: config.siteIndexable && seo.isIndexed, follow: config.siteFollowable && seo.isFollowed },
     openGraph: {
-      type: "website",
-      url: canonical,
-      siteName: "Dr. Ayman El-Tanany",
-      title,
-      description,
+      type: options.type ?? "website",
+      url: alternates.canonical,
+      siteName: config.siteName,
+      title: ogTitle,
+      description: ogDescription,
       locale: localeTag[locale],
       alternateLocale: locales.filter((loc) => loc !== locale).map((loc) => localeTag[loc]),
-      // The type is only known for the bundled default; a CMS upload may be any format.
-      images: [{ url: image, width: 1200, height: 630, type: seo.ogImageUrl ? undefined : "image/jpeg", alt: title }],
+      images: [knownSize ? { url: ogImage, width: 1200, height: 630, type: "image/jpeg", alt: ogTitle } : { url: ogImage, alt: ogTitle }],
+      ...(options.type === "article" ? { publishedTime: options.publishedTime, modifiedTime: options.modifiedTime } : {}),
     },
     twitter: {
       card: "summary_large_image",
-      title,
-      description,
-      images: [image],
+      title: twitterTitle,
+      description: twitterDescription,
+      images: [twitterImage],
     },
   };
 }
 
+export function buildPageMetadata(config: SeoConfig, locale: Locale, path: PublicPath, seo: SeoValues): Metadata {
+  return buildMetadata(config, locale, path, seo);
+}
+
 export type JsonLdObject = Record<string, unknown>;
 
-export function breadcrumbJsonLd(locale: Locale, path: PublicPath): JsonLdObject {
-  const items = [{ name: HOME_BREADCRUMB_LABEL[locale], url: absoluteUrl(localizedPath(locale, "")) }];
-  if (path !== "") {
-    items.push({
-      name: PAGE_BREADCRUMB_LABEL[path][locale],
-      url: absoluteUrl(localizedPath(locale, path)),
-    });
-  }
+export interface Crumb {
+  name: string;
+  path: string;
+}
+
+/** Home is added automatically; pass the rest of the trail. */
+export function breadcrumbJsonLd(config: SeoConfig, locale: Locale, trail: PublicPath | Crumb[]): JsonLdObject {
+  const crumbs: Crumb[] =
+    typeof trail === "string" ? (trail === "" ? [] : [{ name: PAGE_BREADCRUMB_LABEL[trail][locale], path: trail }]) : trail;
+  const items = [{ name: HOME_BREADCRUMB_LABEL[locale], path: "" }, ...crumbs];
   return {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -157,20 +235,71 @@ export function breadcrumbJsonLd(locale: Locale, path: PublicPath): JsonLdObject
       "@type": "ListItem",
       position: index + 1,
       name: item.name,
-      item: item.url,
+      item: absoluteUrl(config, localizedPath(locale, item.path)),
     })),
   };
 }
 
-export function webPageJsonLd(locale: Locale, path: PublicPath, title: string, description: string): JsonLdObject {
+export function webPageJsonLd(config: SeoConfig, locale: Locale, path: string, title: string, description: string): JsonLdObject {
+  const url = absoluteUrl(config, localizedPath(locale, path));
   return {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "@id": `${absoluteUrl(localizedPath(locale, path))}#webpage`,
-    url: absoluteUrl(localizedPath(locale, path)),
+    "@id": `${url}#webpage`,
+    url,
     name: title,
     description,
     inLanguage: localeTag[locale],
-    isPartOf: { "@id": `${SITE_URL}/#website` },
+    isPartOf: { "@id": `${config.siteUrl}/#website` },
+  };
+}
+
+export function articleJsonLd(
+  config: SeoConfig,
+  locale: Locale,
+  path: string,
+  input: { headline: string; description: string; imageUrl: string; datePublished: string; dateModified?: string; author: string; section?: string }
+): JsonLdObject {
+  const url = absoluteUrl(config, localizedPath(locale, path));
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "@id": `${url}#article`,
+    url,
+    mainEntityOfPage: url,
+    headline: input.headline,
+    description: input.description,
+    image: [input.imageUrl],
+    datePublished: input.datePublished,
+    dateModified: input.dateModified ?? input.datePublished,
+    inLanguage: localeTag[locale],
+    articleSection: input.section || undefined,
+    author: { "@type": "Person", name: input.author, url: absoluteUrl(config, localizedPath(locale, "about")) },
+    publisher: { "@id": `${config.siteUrl}/#physician` },
+    isPartOf: { "@id": `${config.siteUrl}/#website` },
+  };
+}
+
+export function medicalItemJsonLd(
+  config: SeoConfig,
+  locale: Locale,
+  path: string,
+  input: { kind: "service" | "condition"; name: string; description: string; imageUrl: string }
+): JsonLdObject {
+  const url = absoluteUrl(config, localizedPath(locale, path));
+  return {
+    "@context": "https://schema.org",
+    "@type": "MedicalWebPage",
+    "@id": `${url}#webpage`,
+    url,
+    name: input.name,
+    description: input.description,
+    inLanguage: localeTag[locale],
+    image: input.imageUrl,
+    about:
+      input.kind === "service"
+        ? { "@type": "MedicalProcedure", name: input.name, description: input.description }
+        : { "@type": "MedicalCondition", name: input.name, description: input.description },
+    isPartOf: { "@id": `${config.siteUrl}/#website` },
   };
 }

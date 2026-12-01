@@ -31,6 +31,8 @@ interface HeroProps {
  */
 export function Hero({ locale, content = heroContent, primaryCta, secondaryCta, contactInfo, socialLinks }: HeroProps) {
   const localeRoot = `/${locale}`;
+  // Arabic mirrors the layout (text on the right), so it uses the photo composed for that side.
+  const image = locale === "ar" && content.imageRtl ? content.imageRtl : content.image;
 
   const primary = primaryCta ?? { label: siteContent.actions.bookAppointment, href: `${localeRoot}/contact` };
   const secondary = secondaryCta ?? { label: siteContent.actions.exploreServices, href: `${localeRoot}/services` };
@@ -39,12 +41,12 @@ export function Hero({ locale, content = heroContent, primaryCta, secondaryCta, 
     <section className="mx-3 mt-3 sm:mx-6 sm:mt-5 lg:mx-8" aria-label="Hero">
       <div className="relative isolate min-h-[640px] overflow-hidden rounded-[2rem] sm:min-h-[700px] lg:min-h-[800px] lg:rounded-[2.5rem]">
         <Image
-          src={content.image.src}
-          alt={content.image.alt[locale]}
+          src={image.src}
+          alt={image.alt[locale]}
           fill
           priority
           sizes="100vw"
-          style={{ objectPosition: content.image.position }}
+          style={{ objectPosition: image.position }}
           className="object-cover"
         />
 
