@@ -18,7 +18,7 @@ export function WhatWeTreatGrid({ locale, conditions }: { locale: Locale; condit
 
   return (
     <>
-      <Stagger className="mt-12 flex flex-wrap justify-center gap-6">
+      <Stagger className="mt-10 flex flex-wrap justify-center gap-4 sm:mt-12 sm:gap-6">
         {conditions.map((condition) => (
           <StaggerItem
             key={condition.id}

@@ -32,9 +32,9 @@ export function ContactCallCard({ locale, content, contactInfo }: { locale: Loca
             />
           </div>
 
-          <div className="flex items-center p-6 sm:p-10 lg:p-12">
+          <div className="flex items-center p-4 sm:p-10 lg:p-12">
             <div className="glass-frame-3d w-full">
-              <div className="glass-frame-3d-inner flex flex-col gap-5 p-6 sm:p-8">
+              <div className="glass-frame-3d-inner flex flex-col gap-5 p-5 sm:p-8">
                 <h2 className="text-2xl font-bold leading-tight text-brand-navy sm:text-3xl">{content.heading[locale]}</h2>
 
                 {content.lines[locale].length > 0 && (
@@ -50,18 +50,19 @@ export function ContactCallCard({ locale, content, contactInfo }: { locale: Loca
                   </ul>
                 )}
 
-                <div className="mt-2 flex flex-wrap items-center gap-3">
-                  <Button href={contactInfo.phoneHref} size="lg" withArrow className="w-fit">
-                    <span className="inline-flex flex-wrap items-center gap-x-2">
+                {/* Phones: two equal full-width buttons with the number; the "Call now" label joins from sm up. */}
+                <div className="mt-2 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+                  <Button href={contactInfo.phoneHref} size="lg" withArrow aria-label={`${content.buttonLabel[locale]} ${contactInfo.phoneDisplay}`} className="w-full sm:w-fit">
+                    <span className="inline-flex items-center gap-x-2">
                       <Icon name="phone" className="h-4 w-4 shrink-0" />
-                      {content.buttonLabel[locale]}
-                      <span dir="ltr" className="font-normal opacity-90">
+                      <span className="hidden sm:inline">{content.buttonLabel[locale]}</span>
+                      <span dir="ltr" className="sm:font-normal sm:opacity-90">
                         {contactInfo.phoneDisplay}
                       </span>
                     </span>
                   </Button>
                   {contactInfo.phone2Display && contactInfo.phone2Href && (
-                    <Button href={contactInfo.phone2Href} size="lg" variant="secondary" className="w-fit">
+                    <Button href={contactInfo.phone2Href} size="lg" variant="secondary" className="w-full sm:w-fit">
                       <span className="inline-flex items-center gap-2">
                         <Icon name="phone" className="h-4 w-4 shrink-0" />
                         <span dir="ltr">{contactInfo.phone2Display}</span>

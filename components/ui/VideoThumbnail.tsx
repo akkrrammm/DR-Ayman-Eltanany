@@ -46,7 +46,7 @@ export function VideoThumbnail({
         onClick={() => setOpen(true)}
         aria-label={`${labels.play_video[locale]}: ${title[locale]}`}
         className={cn(
-          "group relative block w-full overflow-hidden rounded-3xl",
+          "group relative block w-full overflow-hidden rounded-xl sm:rounded-3xl",
           aspectRatio === "portrait" ? "aspect-[9/16]" : "aspect-video",
           className
         )}
@@ -61,8 +61,8 @@ export function VideoThumbnail({
         />
         <div className="absolute inset-0 bg-gradient-to-t from-brand-navy/60 via-brand-navy/5 to-transparent" />
         <span className="absolute inset-0 flex items-center justify-center">
-          <span className="glass-card-strong flex h-16 w-16 items-center justify-center rounded-full text-brand-navy shadow-glass-lg transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-110 sm:h-20 sm:w-20">
-            <Icon name="play" className="h-6 w-6 translate-x-0.5 sm:h-7 sm:w-7" />
+          <span className="glass-card-strong flex h-12 w-12 items-center justify-center rounded-full text-brand-navy shadow-glass-lg transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-110 sm:h-20 sm:w-20">
+            <Icon name="play" className="h-5 w-5 translate-x-0.5 sm:h-7 sm:w-7" />
           </span>
         </span>
         {durationLabel && (

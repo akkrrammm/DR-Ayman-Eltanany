@@ -41,17 +41,18 @@ export function CTASection({ locale, content }: { locale: Locale; content: Final
           <div aria-hidden="true" className="glass-sheen absolute inset-0" />
 
           <div className="relative z-10 mx-auto max-w-2xl">
-            <h2 className="text-3xl font-bold text-white sm:text-4xl lg:text-[2.75rem] lg:leading-tight">
+            <h2 className="text-balance text-3xl font-bold text-white sm:text-4xl lg:text-[2.75rem] lg:leading-tight">
               {content.title[locale]}
             </h2>
             {content.description[locale] && (
               <p className="mt-5 text-pretty text-base leading-relaxed text-white sm:text-lg">{content.description[locale]}</p>
             )}
-            <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-              <Button href={toLocaleHref(locale, content.primaryUrl)} size="lg" variant="light" withArrow>
+            {/* Phones: two equal full-width buttons, stacked. */}
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-center sm:gap-4">
+              <Button href={toLocaleHref(locale, content.primaryUrl)} size="lg" variant="light" withArrow className="w-full sm:w-auto">
                 {content.primaryLabel[locale]}
               </Button>
-              <Button href={toLocaleHref(locale, content.secondaryUrl)} size="lg" variant="secondary">
+              <Button href={toLocaleHref(locale, content.secondaryUrl)} size="lg" variant="secondary" className="w-full sm:w-auto">
                 {content.secondaryLabel[locale]}
               </Button>
             </div>

@@ -25,7 +25,7 @@ export function SpecialtiesSection({ locale, intro, specialties }: SpecialtiesSe
           description={intro.description}
         />
 
-        <Stagger className="mt-12 flex flex-wrap justify-center gap-6">
+        <Stagger className="mt-10 flex flex-wrap justify-center gap-4 sm:mt-12 sm:gap-6">
           {specialties.map((specialty) => (
             <StaggerItem key={specialty.id} className="w-full sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)]">
               <ServiceCard specialty={specialty} locale={locale} />

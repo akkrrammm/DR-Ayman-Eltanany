@@ -25,9 +25,9 @@ export function ServicesVideosSection({ locale, videos }: { locale: Locale; vide
           description={videos.intro.description}
         />
 
-        <Stagger className="mt-12 flex flex-wrap justify-center gap-6">
+        <Stagger className="mt-10 flex flex-wrap justify-center gap-4 sm:mt-12 sm:gap-6">
           {cards.map((video) => (
-            <StaggerItem key={video.id} className="w-full sm:w-[calc(50%-0.75rem)]">
+            <StaggerItem key={video.id} className="w-[calc(50%-0.5rem)] sm:w-[calc(50%-0.75rem)]">
               <VideoCard video={video} locale={locale} />
             </StaggerItem>
           ))}

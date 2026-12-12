@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState, type FormEvent } from "react";
+import { useId, useRef, useState, type FormEvent } from "react";
 import type { ContactFormValues, ContactMethod } from "@/data/contactForm";
 import type { ContactFormFieldLabels } from "@/lib/cms/publicSettings";
 import { buildWhatsAppMessage, buildWhatsAppUrl } from "@/lib/cms/whatsapp";
@@ -11,14 +11,16 @@ import type { Locale } from "@/lib/i18n/config";
 import type { Localized } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
-const CONTACT_METHODS: ContactMethod[] = ["whatsapp", "phone", "email"];
+// No "email" choice: the form has no email field, so the clinic could not reply that way.
+const CONTACT_METHODS: ContactMethod[] = ["whatsapp", "phone"];
 const METHOD_LABEL = { whatsapp: "contact_method_whatsapp", phone: "contact_method_phone", email: "contact_method_email" } as const;
 
 type TextField = "fullName" | "phone" | "preferredDate" | "message";
 type ErrorField = TextField | "preferredClinic";
 
 const inputClasses =
-  "glass-panel w-full rounded-2xl border-transparent px-4 py-3 text-sm text-brand-ink placeholder:text-brand-muted/70 " +
+  // 16px on phones: iOS Safari zooms the page into any field smaller than that.
+  "glass-panel w-full rounded-2xl border-transparent px-4 py-3 text-base text-brand-ink placeholder:text-brand-muted/70 sm:text-sm " +
   "outline-none transition-all duration-300 focus-visible:-translate-y-0.5 focus-visible:shadow-glass-lg " +
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent";
 
@@ -56,6 +58,7 @@ export function ContactForm({ locale, fieldLabels, successMessage, errorMessage,
   const showClinics = clinics.length > 1;
   const [showFixMessage, setShowFixMessage] = useState(false);
   const [sent, setSent] = useState(false);
+  const formRef = useRef<HTMLFormElement>(null);
 
   function update<K extends keyof ContactFormValues>(key: K, value: ContactFormValues[K]) {
     setValues((prev) => ({ ...prev, [key]: value }));
@@ -81,7 +84,15 @@ export function ContactForm({ locale, fieldLabels, successMessage, errorMessage,
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!validate()) return;
+    if (!validate()) {
+      // Bring the first field to fix into view (on phones it is usually above the button).
+      requestAnimationFrame(() => {
+        const first = formRef.current?.querySelector<HTMLElement>("[aria-invalid=\"true\"], fieldset[data-invalid=\"true\"] button");
+        first?.scrollIntoView({ behavior: "smooth", block: "center" });
+        first?.focus({ preventScroll: true });
+      });
+      return;
+    }
 
     const message = buildWhatsAppMessage(whatsappTemplate[locale], {
       name: values.fullName,
@@ -109,7 +120,7 @@ export function ContactForm({ locale, fieldLabels, successMessage, errorMessage,
   const invalid = (field: TextField) => errors[field] && "outline outline-2 outline-danger-ring/70";
 
   return (
-    <form onSubmit={handleSubmit} noValidate>
+    <form ref={formRef} onSubmit={handleSubmit} noValidate>
       <GlassCard hover={false} className="flex flex-col gap-5 p-6 sm:p-8">
         <div>
           <label htmlFor={`${formId}-name`} className="mb-2 block text-sm font-semibold text-brand-ink">
@@ -147,7 +158,7 @@ export function ContactForm({ locale, fieldLabels, successMessage, errorMessage,
         </div>
 
         {showClinics && (
-          <fieldset aria-describedby={errors.preferredClinic ? `${formId}-clinic-error` : undefined}>
+          <fieldset data-invalid={Boolean(errors.preferredClinic)} aria-describedby={errors.preferredClinic ? `${formId}-clinic-error` : undefined}>
             <legend className="mb-2 block text-sm font-semibold text-brand-ink">{fieldLabels.preferredClinic.label[locale]}</legend>
             <div className="grid gap-2 sm:grid-cols-2">
               {clinics.map((clinic) => {
@@ -160,7 +171,7 @@ export function ContactForm({ locale, fieldLabels, successMessage, errorMessage,
                     onClick={() => update("preferredClinic", active ? "" : name)}
                     aria-pressed={active}
                     className={cn(
-                      "flex items-center justify-center gap-2 rounded-xl px-3 py-2.5 text-xs font-semibold transition-all duration-300 sm:text-sm",
+                      "flex min-h-11 items-center justify-center gap-2 rounded-xl px-3 py-2.5 text-sm font-semibold transition-all duration-300",
                       active ? "bg-brand-navy text-white shadow-glass" : "glass-panel text-brand-ink-soft hover:text-brand-accent-strong"
                     )}
                   >
@@ -180,7 +191,7 @@ export function ContactForm({ locale, fieldLabels, successMessage, errorMessage,
 
         <fieldset>
           <legend className="mb-2 block text-sm font-semibold text-brand-ink">{fieldLabels.preferredContact.label[locale]}</legend>
-          <div className="grid grid-cols-3 gap-2">
+          <div className="grid grid-cols-2 gap-2">
             {CONTACT_METHODS.map((method) => {
               const active = values.preferredContact === method;
               return (
@@ -190,7 +201,7 @@ export function ContactForm({ locale, fieldLabels, successMessage, errorMessage,
                   onClick={() => update("preferredContact", method)}
                   aria-pressed={active}
                   className={cn(
-                    "rounded-xl px-3 py-2.5 text-xs font-semibold transition-all duration-300 sm:text-sm",
+                    "min-h-11 rounded-xl px-3 py-2.5 text-sm font-semibold leading-tight transition-all duration-300",
                     active ? "bg-brand-navy text-white shadow-glass" : "glass-panel text-brand-ink-soft hover:text-brand-accent-strong"
                   )}
                 >

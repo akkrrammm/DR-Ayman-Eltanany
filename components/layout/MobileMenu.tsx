@@ -63,7 +63,7 @@ export function MobileMenu({ open, onClose, locale, isActive, navigationItems, b
             role="dialog"
             aria-modal="true"
             aria-label={labels.menu[locale]}
-            className="fixed inset-x-4 top-4 z-50 max-h-[calc(100vh-2rem)] overflow-y-auto rounded-3xl border border-white/10 bg-brand-navy p-6 shadow-glass-lg lg:hidden"
+            className="fixed inset-x-4 top-4 z-50 max-h-[calc(100dvh-2rem)] overflow-y-auto overscroll-contain rounded-3xl border border-white/10 bg-brand-navy p-6 shadow-glass-lg lg:hidden"
             initial={{ opacity: 0, y: -18, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -18, scale: 0.97 }}

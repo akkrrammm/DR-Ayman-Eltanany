@@ -63,7 +63,7 @@ export function Modal({ open, onClose, closeLabel, className, children }: ModalP
             aria-modal="true"
             tabIndex={-1}
             className={cn(
-              "glass-card-strong relative z-10 max-h-[88vh] w-full overflow-y-auto rounded-3xl outline-none",
+              "glass-card-strong relative z-10 max-h-[88dvh] w-full overflow-y-auto overscroll-contain rounded-3xl outline-none",
               className
             )}
             initial={{ opacity: 0, y: 28, scale: 0.96 }}
@@ -71,14 +71,17 @@ export function Modal({ open, onClose, closeLabel, className, children }: ModalP
             exit={{ opacity: 0, y: 28, scale: 0.96 }}
             transition={{ duration: 0.4, ease: EASE_PREMIUM }}
           >
-            <button
-              type="button"
-              onClick={onClose}
-              aria-label={closeLabel}
-              className="glass-panel absolute end-4 top-4 z-20 inline-flex h-10 w-10 items-center justify-center rounded-full text-brand-navy transition-transform duration-300 hover:scale-105 active:scale-95"
-            >
-              <Icon name="close" className="h-5 w-5" />
-            </button>
+            {/* Zero-height sticky rail: the close button stays in reach while long content scrolls. */}
+            <div className="pointer-events-none sticky top-0 z-20 flex h-0 justify-end">
+              <button
+                type="button"
+                onClick={onClose}
+                aria-label={closeLabel}
+                className="glass-panel pointer-events-auto me-3 mt-3 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-brand-navy shadow-glass transition-transform duration-300 hover:scale-105 active:scale-95 sm:me-4 sm:mt-4"
+              >
+                <Icon name="close" className="h-5 w-5" />
+              </button>
+            </div>
             {children}
           </motion.div>
         </motion.div>

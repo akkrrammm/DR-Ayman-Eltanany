@@ -15,7 +15,7 @@ export function TrustPointItem({
     <div className="group flex items-start gap-4 rounded-2xl border border-transparent p-4 transition-all duration-500 hover:border-brand-accent/25 hover:bg-surface">
       <div className="relative shrink-0">
         <IconBadge icon={point.icon} />
-        <span className="absolute -end-1.5 -top-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-white/95 text-[0.65rem] font-bold text-brand-navy shadow-glass">
+        <span className="absolute -end-1.5 -top-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-white/95 text-xs font-bold text-brand-navy shadow-glass">
           {index + 1}
         </span>
       </div>

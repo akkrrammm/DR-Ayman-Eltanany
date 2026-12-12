@@ -18,7 +18,7 @@ export function HeroContactPanel({ locale, contactInfo, socialLinks, className }
 
   return (
     <Reveal delay={0.5} y={22} className={className}>
-      <div className="glass-card-strong glass-sheen animate-float-slow flex w-full max-w-sm flex-col gap-4 overflow-hidden rounded-3xl p-5 sm:p-6 lg:w-72">
+      <div className="glass-card-strong glass-sheen animate-float-slow flex w-full flex-col gap-4 overflow-hidden rounded-3xl p-4 sm:max-w-sm sm:p-6 lg:w-72">
         <a
           href={contactInfo.phoneHref}
           className="flex items-center gap-3 rounded-2xl p-3 transition-colors duration-300 hover:bg-brand-accent-soft"
@@ -48,13 +48,28 @@ export function HeroContactPanel({ locale, contactInfo, socialLinks, className }
           </a>
         )}
 
+        {/* One or two channels (e.g. just WhatsApp) get labelled buttons; more become an icon row. */}
+        {socials.length > 0 && socials.length <= 2 ? (
+          <div className="flex gap-2.5">
+            {socials.map((social) => (
+              <a
+                key={social.key}
+                href={social.href}
+                {...(/^https?:/.test(social.href) ? { target: "_blank", rel: "noreferrer noopener" } : {})}
+                className="glass-panel flex h-11 flex-1 items-center justify-center gap-2 rounded-xl px-4 text-sm font-semibold text-brand-navy transition-all duration-300 hover:-translate-y-0.5 hover:text-brand-accent"
+              >
+                <Icon name={social.key} className="h-4 w-4 shrink-0" />
+                {social.label[locale]}
+              </a>
+            ))}
+          </div>
+        ) : (
         <div className={socials.length > 3 ? "flex items-center justify-between gap-2" : "flex items-center gap-2.5"}>
           {socials.map((social) => (
             <a
               key={social.key}
               href={social.href}
-              target="_blank"
-              rel="noreferrer noopener"
+              {...(/^https?:/.test(social.href) ? { target: "_blank", rel: "noreferrer noopener" } : {})}
               aria-label={social.label[locale]}
               className="glass-panel flex h-11 w-11 items-center justify-center rounded-xl text-brand-navy transition-all duration-300 hover:-translate-y-0.5 hover:text-brand-accent"
             >
@@ -62,6 +77,7 @@ export function HeroContactPanel({ locale, contactInfo, socialLinks, className }
             </a>
           ))}
         </div>
+        )}
       </div>
     </Reveal>
   );

@@ -86,7 +86,7 @@ export function CareItemBody({ item, locale }: { item: CareItem; locale: Locale 
               <li key={`${related.kind}-${related.slug}`}>
                 <Link
                   href={`/${locale}/${related.kind === "service" ? "services" : "conditions"}/${related.slug}`}
-                  className="chip inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-sm font-semibold transition-colors hover:text-brand-navy"
+                  className="chip inline-flex min-h-10 items-center gap-1.5 rounded-full px-4 py-2 text-sm font-semibold transition-colors hover:text-brand-navy"
                 >
                   {related.title[locale]}
                   <Icon name="arrow" className="h-3.5 w-3.5 rtl:rotate-180" />

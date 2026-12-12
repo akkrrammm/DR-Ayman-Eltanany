@@ -43,7 +43,7 @@ export function Navbar({ locale, navigationItems, brandName, brandCredentials, l
         aria-label="Primary"
         className="mx-auto flex max-w-7xl items-center justify-between gap-3 rounded-2xl border border-white/10 bg-brand-navy px-4 py-2.5 shadow-glass-lg sm:px-6 sm:py-3"
       >
-        <Link href={localeRoot} className="flex items-center gap-2.5">
+        <Link href={localeRoot} className="-my-2 flex min-w-0 items-center gap-2.5 py-2">
           {logo && (
             <span className="relative h-9 w-9 shrink-0 overflow-hidden rounded-xl sm:h-10 sm:w-10">
               <Image src={logo.src} alt={logo.alt[locale]} fill sizes="40px" className="object-cover" />

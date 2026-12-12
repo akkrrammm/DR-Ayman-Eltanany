@@ -73,7 +73,7 @@ export function LocationCard({ locale, location, phones = [] }: { locale: Locale
               <a
                 key={phone.href}
                 href={phone.href}
-                className="chip inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-bold transition-colors hover:text-brand-navy"
+                className="chip inline-flex min-h-10 items-center gap-2 rounded-full px-4 py-2 text-sm font-bold transition-colors hover:text-brand-navy"
               >
                 <Icon name="phone" className="h-3.5 w-3.5" />
                 <span dir="ltr">{phone.display}</span>

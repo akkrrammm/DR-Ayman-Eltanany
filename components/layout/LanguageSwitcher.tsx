@@ -26,7 +26,7 @@ export function LanguageSwitcher({ locale, className }: { locale: Locale; classN
             href={switchLocalePath(pathname, loc)}
             aria-current={active ? "true" : undefined}
             className={cn(
-              "rounded-full px-3.5 py-1.5 text-xs font-bold tracking-wide transition-all duration-300",
+              "inline-flex min-h-9 min-w-11 items-center justify-center rounded-full px-3.5 py-1.5 text-xs font-bold tracking-wide transition-all duration-300",
               active
                 ? "bg-white text-brand-navy shadow-glass"
                 : "text-white/80 hover:text-white"

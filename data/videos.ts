@@ -32,7 +32,8 @@ export interface VideoItem {
 }
 
 const NO_FILE_YET = "";
-const NO_DURATION_YET = "--:--";
+/** Empty until the real video exists: the duration chip is hidden rather than showing a placeholder. */
+const NO_DURATION_YET = "";
 
 const CATEGORY = {
   knee: { en: "Knee Health", ar: "صحة الركبة" },

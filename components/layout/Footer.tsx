@@ -66,12 +66,13 @@ export function Footer({
             <h3 className="text-sm font-bold uppercase tracking-wide text-white">
               {labels.footer_quick_links[locale]}
             </h3>
-            <ul className="mt-4 space-y-2.5">
+            {/* Two columns on phones keep the footer short; roomy rows keep every link easy to tap. */}
+            <ul className="mt-3 grid grid-cols-2 gap-x-6 sm:mt-4 sm:grid-cols-1">
               {navigationItems.map((item) => (
                 <li key={item.key}>
                   <Link
                     href={item.path ? `${localeRoot}/${item.path}` : localeRoot}
-                    className="text-sm text-white/70 transition-colors hover:text-brand-accent-light"
+                    className="inline-block py-2 text-sm text-white/70 transition-colors hover:text-brand-accent-light sm:py-1.5"
                   >
                     {item.label[locale]}
                   </Link>
@@ -89,7 +90,7 @@ export function Footer({
                 <Icon name="phone" className="mt-0.5 h-4 w-4 shrink-0 text-brand-accent-light" />
                 <span className="flex flex-col gap-1">
                   {contactPhones(contactInfo).map((phone) => (
-                    <a key={phone.href} href={phone.href} dir="ltr" className="w-fit hover:text-brand-accent-light">
+                    <a key={phone.href} href={phone.href} dir="ltr" className="-my-1.5 w-fit py-2 hover:text-brand-accent-light">
                       {phone.display}
                     </a>
                   ))}
@@ -132,10 +133,9 @@ export function Footer({
                 <a
                   key={`${social.key}-${index}`}
                   href={social.href}
-                  target="_blank"
-                  rel="noreferrer noopener"
+                  {...(/^https?:/.test(social.href) ? { target: "_blank", rel: "noreferrer noopener" } : {})}
                   aria-label={social.label[locale]}
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-white/10 text-white transition-all hover:-translate-y-0.5 hover:bg-brand-accent"
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-white/15 bg-white/10 text-white transition-all hover:-translate-y-0.5 hover:bg-brand-accent"
                 >
                   <Icon name={social.key} className="h-4 w-4" />
                 </a>

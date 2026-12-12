@@ -112,10 +112,10 @@ export default async function ContactPage({ params }: PageProps<"/[locale]/conta
                       href={contactInfo.whatsappHref}
                       target="_blank"
                       rel="noreferrer noopener"
-                      aria-label="WhatsApp"
-                      className="glass-panel flex h-11 w-11 items-center justify-center rounded-xl text-brand-navy transition-all duration-300 hover:-translate-y-0.5 hover:text-brand-accent"
+                      className="glass-panel flex h-11 items-center gap-2 rounded-xl px-3.5 text-sm font-semibold text-brand-navy transition-all duration-300 hover:-translate-y-0.5 hover:text-brand-accent"
                     >
                       <Icon name="whatsapp" className="h-4 w-4" />
+                      {labels.contact_method_whatsapp[locale]}
                     </a>
                     )}
                   </div>

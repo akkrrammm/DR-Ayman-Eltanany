@@ -26,7 +26,8 @@ export function VideoModal({ open, onClose, video, title, locale, aspectRatio = 
       open={open}
       onClose={onClose}
       closeLabel={labels.close[locale]}
-      className={isPortrait ? "max-w-sm" : "max-w-3xl"}
+      // Portrait: the panel is capped by height too, so the whole 9:16 frame and its title fit on short phones.
+      className={isPortrait ? "max-w-[min(24rem,calc(70dvh*9/16))]" : "max-w-3xl"}
     >
       <div
         className={cn(

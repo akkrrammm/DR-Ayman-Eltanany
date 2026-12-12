@@ -40,7 +40,7 @@ Two places to enter content:
 | Google Maps link of each clinic | Cards show the phone numbers instead of "Open in Maps" | [data/contact.ts](data/contact.ts) | Content → Clinic Locations |
 | Visiting days and hours of each clinic, and general booking hours | Hidden | [data/contact.ts](data/contact.ts) | Content → Clinic Locations; Settings → Contact |
 | Which number belongs to which clinic, if they differ | Both numbers are shown for both clinics | [data/contact.ts](data/contact.ts) | Content → Clinic Locations |
-| Email address | Hidden; the form's "Email" contact option still works as a preference | [data/contact.ts](data/contact.ts) | Settings → Contact |
+| Email address | Hidden. The booking form offers WhatsApp or a phone call as the reply method (it has no email field) | [data/contact.ts](data/contact.ts) | Settings → Contact |
 | Facebook, Instagram or YouTube accounts | Not shown (only phone and WhatsApp) | [data/contact.ts](data/contact.ts) | Settings → Social |
 | Confirm the Arabic name spelling **د. أيمن الطناني** | Used everywhere | [data/site.ts](data/site.ts) | Settings → Website |
 | Career details: his post and years at each of the four hospitals, and whether he still works at any of them | The timeline uses stage labels ("Kasr Al Ainy", "Hospitals", "30 Years", "Today") instead of years, and the hospitals are described as past experience only | [data/career.ts](data/career.ts) | Content → Career Journey |

@@ -39,7 +39,7 @@ export function Hero({ locale, content = heroContent, primaryCta, secondaryCta, 
 
   return (
     <section className="mx-3 mt-3 sm:mx-6 sm:mt-5 lg:mx-8" aria-label="Hero">
-      <div className="relative isolate min-h-[640px] overflow-hidden rounded-[2rem] sm:min-h-[700px] lg:min-h-[800px] lg:rounded-[2.5rem]">
+      <div className="relative isolate overflow-hidden rounded-[2rem] sm:min-h-[700px] lg:min-h-[800px] lg:rounded-[2.5rem]">
         <Image
           src={image.src}
           alt={image.alt[locale]}
@@ -69,7 +69,7 @@ export function Hero({ locale, content = heroContent, primaryCta, secondaryCta, 
           className="animate-float-slow absolute bottom-10 start-[-4rem] h-64 w-64 rounded-full bg-brand-accent/15 blur-3xl [animation-delay:-3s]"
         />
 
-        <div className="relative z-10 flex h-full flex-col justify-center px-6 py-16 sm:px-10 lg:max-w-2xl lg:px-16 lg:py-24">
+        <div className="relative z-10 flex h-full flex-col justify-center px-6 pb-10 pt-14 sm:px-10 sm:py-16 lg:max-w-2xl lg:px-16 lg:py-24">
           <Reveal delay={0.1}>
             <h1 className="text-balance text-4xl font-extrabold leading-[1.12] text-white sm:text-5xl lg:text-6xl">
               {content.headline[locale]}{" "}
@@ -84,11 +84,12 @@ export function Hero({ locale, content = heroContent, primaryCta, secondaryCta, 
           </Reveal>
 
           <Reveal delay={0.3}>
-            <div className="mt-8 flex flex-wrap items-center gap-3 sm:gap-4">
-              <Button href={primary.href} size="lg" withArrow>
+            {/* Phones: two equal full-width buttons, stacked. */}
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
+              <Button href={primary.href} size="lg" withArrow className="w-full sm:w-auto">
                 {primary.label[locale]}
               </Button>
-              <Button href={secondary.href} size="lg" variant="secondary">
+              <Button href={secondary.href} size="lg" variant="secondary" className="w-full sm:w-auto">
                 {secondary.label[locale]}
               </Button>
             </div>
@@ -99,7 +100,7 @@ export function Hero({ locale, content = heroContent, primaryCta, secondaryCta, 
           locale={locale}
           contactInfo={contactInfo}
           socialLinks={socialLinks}
-          className="relative z-10 mx-6 mb-8 sm:mx-10 lg:absolute lg:bottom-12 lg:end-12 lg:mx-0 lg:mb-0"
+          className="relative z-10 mx-4 mb-4 sm:mx-10 sm:mb-8 lg:absolute lg:bottom-12 lg:end-12 lg:mx-0 lg:mb-0"
         />
       </div>
     </section>

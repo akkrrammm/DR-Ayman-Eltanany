@@ -25,9 +25,9 @@ export function FeaturedVideosSection({ locale, intro, videos }: FeaturedVideosS
           description={intro.description}
         />
 
-        <Stagger className="mt-12 flex flex-wrap justify-center gap-6">
+        <Stagger className="mt-10 flex flex-wrap justify-center gap-4 sm:mt-12 sm:gap-6">
           {videos.map((video) => (
-            <StaggerItem key={video.id} className="w-full sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)]">
+            <StaggerItem key={video.id} className="w-[calc(50%-0.5rem)] sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)]">
               <VideoCard video={video} locale={locale} />
             </StaggerItem>
           ))}

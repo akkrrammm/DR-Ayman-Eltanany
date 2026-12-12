@@ -38,7 +38,7 @@ export function DetailShell({ locale, trail, title, image, imageBadge, meta, bac
           <ol className="flex flex-wrap items-center gap-1.5 text-xs font-medium text-brand-muted">
             {crumbs.map((crumb) => (
               <li key={crumb.href} className="flex items-center gap-1.5">
-                <Link href={crumb.href} className="hover:text-brand-accent-strong">
+                <Link href={crumb.href} className="-my-2 inline-block py-2 hover:text-brand-accent-strong">
                   {crumb.name}
                 </Link>
                 <Icon name="chevron-down" className="h-3 w-3 -rotate-90 rtl:rotate-90" aria-hidden="true" />
@@ -65,7 +65,7 @@ export function DetailShell({ locale, trail, title, image, imageBadge, meta, bac
           </GlassCard>
         </Reveal>
 
-        <Link href={back.href} className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-brand-accent-strong hover:text-brand-navy">
+        <Link href={back.href} className="mt-6 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-brand-accent-strong hover:text-brand-navy">
           <Icon name="arrow" className="h-4 w-4 rotate-180 rtl:rotate-0" />
           <UiText k={back.label} locale={locale} />
         </Link>

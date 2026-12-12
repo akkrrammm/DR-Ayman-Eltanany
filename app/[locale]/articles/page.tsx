@@ -67,7 +67,7 @@ export default async function ArticlesPage({ params }: PageProps<"/[locale]/arti
 
       <section className="px-4 py-12 sm:px-6 sm:py-16 lg:px-8" aria-label="More articles">
         <div className="mx-auto max-w-7xl">
-          <Stagger className="flex flex-wrap justify-center gap-6">
+          <Stagger className="flex flex-wrap justify-center gap-4 sm:gap-6">
             {otherArticles.map((article) => (
               <StaggerItem key={article.id} className="w-full sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)]">
                 <ArticleCard article={article} locale={locale} />

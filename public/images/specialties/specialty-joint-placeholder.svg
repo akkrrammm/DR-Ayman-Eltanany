@@ -23,6 +23,4 @@
   <circle cx="400" cy="300.8" r="192" fill="#ffffff" opacity="0.55" />
   <circle cx="400" cy="300.8" r="192" fill="none" stroke="url(#specialty-joint-placeholder-l-brand)" stroke-width="2" opacity="0.5" />
   <g transform="translate(299.2 200) scale(8.4)" fill="url(#specialty-joint-placeholder-l-brand)" stroke="url(#specialty-joint-placeholder-l-brand)" stroke-linecap="round" stroke-linejoin="round" opacity="1"><circle cx="9.5" cy="9.5" r="5" fill="none" stroke-width="1.5"/><circle cx="14.5" cy="14.5" r="5" fill="none" stroke-width="1.5"/></g>
-  <circle cx="688" cy="102.4" r="40" fill="#e89275" opacity="0.35" />
-  <circle cx="80" cy="563.2" r="28.000000000000004" fill="#1c2a54" opacity="0.18" />
 </svg>
