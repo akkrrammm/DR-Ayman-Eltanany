@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { locales, localeTag, type Locale } from "@/lib/i18n/config";
 import type { Localized } from "@/lib/types";
+import { siteContent } from "@/data/site";
 
 /**
  * Pure SEO helpers. Every URL and every piece of metadata is built from a
@@ -37,10 +38,7 @@ export interface SeoConfig {
 export const FALLBACK_SEO_CONFIG: SeoConfig = {
   siteUrl: DEFAULT_SITE_URL,
   siteName: DEFAULT_SITE_NAME,
-  defaultDescription: {
-    en: "Dr. Ayman El-Tanany is an orthopedic surgeon providing care for bone and joint conditions, from diagnosis through recovery.",
-    ar: "د. أيمن الطناني، جراحة العظام. رعاية لحالات العظام والمفاصل من التشخيص وحتى التعافي.",
-  },
+  defaultDescription: siteContent.seo.defaultDescription,
   defaultOgImageUrl: `${DEFAULT_SITE_URL}${OG_IMAGE_PATH}`,
   defaultOgImageIsBundled: true,
   defaultLanguage: "en",
@@ -84,47 +82,44 @@ export function buildAlternates(config: SeoConfig, locale: Locale, path: string,
 export const PAGE_SEO_FALLBACK: Record<PublicPath, { title: Localized; description: Localized }> = {
   "": {
     title: {
-      en: "Dr. Ayman El-Tanany | Orthopedic Surgeon",
-      ar: "د. أيمن الطناني | جراحة العظام",
+      en: "Dr. Ayman El-Tanany | Consultant Orthopedic Surgeon",
+      ar: "د. أيمن الطناني | استشاري جراحة العظام في مدينتي وشبين القناطر",
     },
-    description: {
-      en: "Dr. Ayman El-Tanany is an orthopedic surgeon providing care for bone and joint conditions, from diagnosis through recovery.",
-      ar: "د. أيمن الطناني، جراحة العظام. رعاية لحالات العظام والمفاصل من التشخيص وحتى التعافي.",
-    },
+    description: siteContent.seo.defaultDescription,
   },
   about: {
-    title: { en: "About Dr. Ayman El-Tanany | Orthopedic Surgeon", ar: "عن د. أيمن الطناني | جراحة العظام" },
+    title: { en: "About Dr. Ayman El-Tanany | Consultant Orthopedic Surgeon", ar: "عن د. أيمن الطناني | استشاري جراحة العظام" },
     description: {
-      en: "Learn about Dr. Ayman El-Tanany, orthopedic surgeon: professional background, certificates and approach to patient care.",
-      ar: "تعرف على د. أيمن الطناني، جراحة العظام: الخلفية المهنية والشهادات وأسلوب رعاية المرضى.",
+      en: "Consultant orthopedic surgeon, Kasr Al Ainy graduate: 30 years, about 6,500 operations, and work at Nasser Institute, Red Crescent, Agouza and Al Haram hospitals.",
+      ar: "استشاري جراحة العظام خريج قصر العيني، بخبرة ٣٠ عامًا وحوالي ٦٥٠٠ عملية، وعمل في مستشفيات معهد ناصر والهلال الأحمر والعجوزة والهرم.",
     },
   },
   services: {
-    title: { en: "Services & Conditions | Dr. Ayman El-Tanany", ar: "الخدمات والحالات | د. أيمن الطناني" },
+    title: { en: "Orthopedic Specialties & Conditions | Dr. Ayman El-Tanany", ar: "تخصصات جراحة العظام والحالات | د. أيمن الطناني" },
     description: {
-      en: "From surgical services to the everyday conditions that bring patients in, explore orthopedic care with Dr. Ayman El-Tanany.",
-      ar: "من الخدمات الجراحية إلى الحالات اليومية، تعرف على رعاية العظام مع د. أيمن الطناني.",
+      en: "Orthopedic, joint and spine surgery, sports injuries, knee pain, back pain, slipped disc and arthritis — diagnosis and treatment with Dr. Ayman El-Tanany.",
+      ar: "جراحة العظام والمفاصل والعمود الفقري وإصابات الملاعب، وعلاج خشونة الركبة وآلام الظهر والانزلاق الغضروفي مع د. أيمن الطناني.",
     },
   },
   videos: {
-    title: { en: "Video Library | Dr. Ayman El-Tanany", ar: "مكتبة الفيديو | د. أيمن الطناني" },
+    title: { en: "Orthopedic Health Videos | Dr. Ayman El-Tanany", ar: "فيديوهات عن صحة العظام | د. أيمن الطناني" },
     description: {
-      en: "Short, practical explanations of common orthopedic conditions, treatments and recovery from Dr. Ayman El-Tanany.",
-      ar: "شروحات قصيرة وعملية لأشهر حالات العظام وعلاجاتها من د. أيمن الطناني.",
+      en: "Short, clear videos on knee pain, back and disc problems, sports injuries, joint health and recovery from Dr. Ayman El-Tanany's clinic.",
+      ar: "فيديوهات قصيرة وواضحة عن ألم الركبة ومشكلات الظهر والغضروف وإصابات الملاعب وصحة المفاصل والتعافي من عيادة د. أيمن الطناني.",
     },
   },
   articles: {
-    title: { en: "Articles | Dr. Ayman El-Tanany", ar: "مقالات | د. أيمن الطناني" },
+    title: { en: "Orthopedic Articles & Patient Guides | Dr. Ayman El-Tanany", ar: "مقالات العظام ودليل المريض | د. أيمن الطناني" },
     description: {
-      en: "Easy-to-understand articles on orthopedic health from Dr. Ayman El-Tanany's clinic.",
-      ar: "مقالات سهلة الفهم حول صحة العظام والمفاصل من عيادة د. أيمن الطناني.",
+      en: "Practical guides on knee pain, back pain, slipped disc, sports injuries and joint health — and when it is time to see an orthopedic specialist.",
+      ar: "مقالات عملية وواضحة عن ألم الركبة وآلام الظهر والانزلاق الغضروفي وإصابات الملاعب وصحة المفاصل، وإمتى تكشف عند متخصص.",
     },
   },
   contact: {
-    title: { en: "Contact Us | Dr. Ayman El-Tanany", ar: "تواصل معنا | د. أيمن الطناني" },
+    title: { en: "Book an Appointment | Dr. Ayman El-Tanany", ar: "احجز موعد | د. أيمن الطناني، دكتور عظام في مدينتي وشبين القناطر" },
     description: {
-      en: "Call, message on WhatsApp, or send a quick note — Dr. Ayman El-Tanany's clinic is ready to help you take the next step.",
-      ar: "اتصل بنا، أو راسلنا عبر واتساب، أو أرسل رسالة سريعة، فعيادة د. أيمن الطناني جاهزة لمساعدتك.",
+      en: "Book with consultant orthopedic surgeon Dr. Ayman El-Tanany in Madinaty or Shibin El Qanater, Qalyubia. Call 0100 300 6307 or 0122 340 6728.",
+      ar: "احجز مع استشاري جراحة العظام د. أيمن الطناني في مدينتي أو شبين القناطر بالقليوبية. اتصل على 01003006307 أو 01223406728.",
     },
   },
 };

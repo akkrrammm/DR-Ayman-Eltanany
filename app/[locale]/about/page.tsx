@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { isLocale, type Locale } from "@/lib/i18n/config";
+import { toLocaleHref } from "@/lib/links";
 import { buildPageMetadata, breadcrumbJsonLd, webPageJsonLd } from "@/lib/seo";
 import { getPageSeo, getSeoConfig } from "@/lib/cms/publicSeo";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -41,7 +42,6 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
   const { locale: rawLocale } = await params;
   if (!isLocale(rawLocale)) notFound();
   const locale = rawLocale;
-  const localeRoot = `/${locale}`;
 
   const [sections, certificates, careerMilestones, statistics, services, reviews, doctorGallery, researchPapers, cta, contactInfo, socialLinks] =
     await Promise.all([
@@ -66,13 +66,13 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
       <Hero
         locale={locale}
         content={sections.hero.content}
-        primaryCta={{ label: sections.hero.primaryCta.label, href: `${localeRoot}${sections.hero.primaryCta.url}` }}
-        secondaryCta={{ label: sections.hero.secondaryCta.label, href: `${localeRoot}${sections.hero.secondaryCta.url}` }}
+        primaryCta={{ label: sections.hero.primaryCta.label, href: toLocaleHref(locale, sections.hero.primaryCta.url) }}
+        secondaryCta={{ label: sections.hero.secondaryCta.label, href: toLocaleHref(locale, sections.hero.secondaryCta.url) }}
         contactInfo={contactInfo}
         socialLinks={socialLinks}
       />
       {sections.aboutDoctor && <AboutDoctorSection locale={locale} content={sections.aboutDoctor} />}
-      {sections.certificatesIntro && (
+      {sections.certificatesIntro && certificates.length > 0 && (
         <CertificatesSection locale={locale} intro={sections.certificatesIntro} certificates={certificates} />
       )}
       {sections.showStatistics && <StatsSection locale={locale} statistics={statistics} />}

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { isLocale, type Locale } from "@/lib/i18n/config";
+import { toLocaleHref } from "@/lib/links";
 import { buildPageMetadata, webPageJsonLd } from "@/lib/seo";
 import { getPageSeo, getSeoConfig } from "@/lib/cms/publicSeo";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -14,7 +15,7 @@ import {
   getFeaturedArticles,
   getTrustPoints,
 } from "@/lib/cms/publicContent";
-import { getFinalCtaSettings, getContactInfo, getSocialLinks } from "@/lib/cms/publicSettings";
+import { contactPhones, getContactInfo, getContactLocations, getFinalCtaSettings, getSocialLinks } from "@/lib/cms/publicSettings";
 
 import { Hero } from "@/components/home/Hero";
 import { StatsSection } from "@/components/home/StatsSection";
@@ -25,6 +26,7 @@ import { TrustSection } from "@/components/home/TrustSection";
 import { FeaturedVideosSection } from "@/components/home/FeaturedVideosSection";
 import { FAQSection } from "@/components/home/FAQSection";
 import { FeaturedArticlesSection } from "@/components/home/FeaturedArticlesSection";
+import { ClinicsSection } from "@/components/home/ClinicsSection";
 import { CTASection } from "@/components/home/CTASection";
 
 export async function generateMetadata({
@@ -42,9 +44,8 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
   const { locale: rawLocale } = await params;
   if (!isLocale(rawLocale)) notFound();
   const locale = rawLocale;
-  const localeRoot = `/${locale}`;
 
-  const [sections, services, conditions, statistics, featuredVideos, faqItems, featuredArticles, cta, contactInfo, socialLinks, trustPoints] =
+  const [sections, services, conditions, statistics, featuredVideos, faqItems, featuredArticles, cta, contactInfo, socialLinks, trustPoints, locations] =
     await Promise.all([
       getHomeSections(),
       getFeaturedServices(),
@@ -57,6 +58,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       getContactInfo(),
       getSocialLinks(),
       getTrustPoints(),
+      getContactLocations(),
     ]);
 
   const [seo, seoConfig] = await Promise.all([getPageSeo(""), getSeoConfig()]);
@@ -67,8 +69,8 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       <Hero
         locale={locale}
         content={sections.hero.content}
-        primaryCta={{ label: sections.hero.primaryCta.label, href: `${localeRoot}${sections.hero.primaryCta.url}` }}
-        secondaryCta={{ label: sections.hero.secondaryCta.label, href: `${localeRoot}${sections.hero.secondaryCta.url}` }}
+        primaryCta={{ label: sections.hero.primaryCta.label, href: toLocaleHref(locale, sections.hero.primaryCta.url) }}
+        secondaryCta={{ label: sections.hero.secondaryCta.label, href: toLocaleHref(locale, sections.hero.secondaryCta.url) }}
         contactInfo={contactInfo}
         socialLinks={socialLinks}
       />
@@ -83,6 +85,15 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       {sections.faqIntro && <FAQSection locale={locale} intro={sections.faqIntro} faqItems={faqItems} />}
       {sections.featuredArticlesIntro && (
         <FeaturedArticlesSection locale={locale} intro={sections.featuredArticlesIntro} articles={featuredArticles} />
+      )}
+      {sections.clinicsIntro && (
+        <ClinicsSection
+          locale={locale}
+          intro={sections.clinicsIntro}
+          locations={locations}
+          phones={contactPhones(contactInfo)}
+          cta={{ label: sections.hero.primaryCta.label, href: toLocaleHref(locale, sections.hero.primaryCta.url) }}
+        />
       )}
       <CTASection locale={locale} content={cta} />
     </>

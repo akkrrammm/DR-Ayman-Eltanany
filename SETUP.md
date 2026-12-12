@@ -23,14 +23,14 @@ How the CMS is organized, and the full database and security design, are in
 ## 2. Run the migrations, in order
 
 The whole schema — tables, Row Level Security, storage buckets, triggers and
-seed data matching the current site — is in `supabase/migrations/`, 20
+seed data matching the current site — is in `supabase/migrations/`, 21
 numbered files.
 
 1. In the Supabase Dashboard, open **SQL Editor** → **New query**.
 2. Open `supabase/migrations/0001_extensions_and_helpers.sql`, copy all of it,
    paste it into the SQL Editor and click **Run**.
 3. Repeat for every file **in numeric order**, one at a time, through
-   `0020_doctor_photos.sql`. Later files build on earlier ones.
+   `0021_content.sql`. Later files build on earlier ones.
 
    (`0018_rebuild_trigger.sql` contains a `REPLACE_WITH_OWNER/REPLACE_WITH_REPO`
    placeholder. Leave it: `0019` replaces that function with one configured
@@ -45,7 +45,7 @@ With the Supabase CLI instead: `supabase init`, `supabase link --project-ref
 When they finish, the database holds the CMS user system, the media library
 (including the doctor's photos), global settings, the six pages and their
 sections, every content collection pre-filled with the site's current content
-(including its `[bracketed]` placeholders — see CONTENT-NEEDED.md), the shared
+(the facts still missing are listed in CONTENT-NEEDED.md), the shared
 Buttons & Labels, and all SEO rows. Reviews, the photo gallery and research
 papers start empty on purpose.
 

@@ -69,7 +69,7 @@ export function CareerSection({ locale, intro, careerMilestones }: CareerSection
               <IconBadge icon={milestone.icon} className="relative z-10 shrink-0 ring-4 ring-[var(--section-bg)]" />
               <GlassCard hover={false} className="flex flex-1 flex-col gap-1.5 p-4">
                 <MilestoneImage milestone={milestone} locale={locale} />
-                <span className="text-xs font-extrabold text-brand-accent-strong">{milestone.year}</span>
+                <span className="text-xs font-extrabold text-brand-accent-strong">{milestone.year[locale]}</span>
                 <h3 className="text-base font-bold leading-snug text-brand-navy">{milestone.title[locale]}</h3>
                 <p className="text-xs font-semibold text-brand-navy">{milestone.institution[locale]}</p>
                 <p className="text-sm leading-relaxed text-brand-muted">{milestone.description[locale]}</p>
@@ -107,7 +107,7 @@ function CareerRow({ milestones, locale }: { milestones: CareerMilestone[]; loca
       {milestones.map((milestone) => (
         <StaggerItem key={milestone.id} className="relative flex flex-col items-center text-center">
           <IconBadge icon={milestone.icon} className="relative z-10 ring-4 ring-[var(--section-bg)]" />
-          <span className="mt-4 text-sm font-extrabold text-brand-accent-strong">{milestone.year}</span>
+          <span className="mt-4 text-sm font-extrabold text-brand-accent-strong">{milestone.year[locale]}</span>
           <GlassCard hover={false} className="mt-3 flex w-full flex-col gap-1.5 p-4 text-start">
             <MilestoneImage milestone={milestone} locale={locale} />
             <h3 className="text-sm font-bold leading-snug text-brand-navy">{milestone.title[locale]}</h3>

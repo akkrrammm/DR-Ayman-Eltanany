@@ -101,6 +101,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
                 brandName: branding.name,
                 credentials: branding.credentials,
                 phoneHref: contactInfo.phoneHref,
+                phone2Href: contactInfo.phone2Href,
                 email: contactInfo.email,
                 locations,
                 socialLinks,

@@ -10,8 +10,9 @@ import type { Locale } from "@/lib/i18n/config";
  * The wide promotional card right after the Contact page's Hero — same
  * outer dimensions as the site's one Final CTA card (CTASection.tsx), but a
  * photo + glass-framed text layout instead of a solid gradient. The call
- * button's phone number always comes from Global Settings → Contact
- * Information (contactInfo.phoneHref/phoneDisplay) — this card only
+ * buttons' phone numbers always come from Global Settings → Contact
+ * Information (contactInfo.phoneHref/phoneDisplay and the optional second
+ * number) — this card only
  * controls the button's label text, never the number itself, so there's
  * exactly one place the real destination can ever be wrong.
  */
@@ -49,13 +50,25 @@ export function ContactCallCard({ locale, content, contactInfo }: { locale: Loca
                   </ul>
                 )}
 
-                <Button href={contactInfo.phoneHref} size="lg" withArrow className="mt-2 w-fit">
-                  <Icon name="phone" className="h-4 w-4" />
-                  {content.buttonLabel[locale]}
-                  <span dir="ltr" className="font-normal opacity-90">
-                    {contactInfo.phoneDisplay}
-                  </span>
-                </Button>
+                <div className="mt-2 flex flex-wrap items-center gap-3">
+                  <Button href={contactInfo.phoneHref} size="lg" withArrow className="w-fit">
+                    <span className="inline-flex flex-wrap items-center gap-x-2">
+                      <Icon name="phone" className="h-4 w-4 shrink-0" />
+                      {content.buttonLabel[locale]}
+                      <span dir="ltr" className="font-normal opacity-90">
+                        {contactInfo.phoneDisplay}
+                      </span>
+                    </span>
+                  </Button>
+                  {contactInfo.phone2Display && contactInfo.phone2Href && (
+                    <Button href={contactInfo.phone2Href} size="lg" variant="secondary" className="w-fit">
+                      <span className="inline-flex items-center gap-2">
+                        <Icon name="phone" className="h-4 w-4 shrink-0" />
+                        <span dir="ltr">{contactInfo.phone2Display}</span>
+                      </span>
+                    </Button>
+                  )}
+                </div>
               </div>
             </div>
           </div>

@@ -15,6 +15,7 @@ const CONTACT_METHODS: ContactMethod[] = ["whatsapp", "phone", "email"];
 const METHOD_LABEL = { whatsapp: "contact_method_whatsapp", phone: "contact_method_phone", email: "contact_method_email" } as const;
 
 type TextField = "fullName" | "phone" | "preferredDate" | "message";
+type ErrorField = TextField | "preferredClinic";
 
 const inputClasses =
   "glass-panel w-full rounded-2xl border-transparent px-4 py-3 text-sm text-brand-ink placeholder:text-brand-muted/70 " +
@@ -27,10 +28,12 @@ interface ContactFormProps {
   fieldLabels: ContactFormFieldLabels;
   successMessage: Localized;
   errorMessage: Localized;
-  /** The WhatsApp message, with {{name}} {{phone}} {{contactMethod}} {{date}} {{message}} placeholders. */
+  /** The WhatsApp message, with {{name}} {{phone}} {{clinic}} {{contactMethod}} {{date}} {{message}} placeholders. */
   whatsappTemplate: Localized;
   /** wa.me link built from the WhatsApp number in Global Settings → Contact Information. */
   whatsappHref: string;
+  /** Clinic names (Content → Clinic Locations); the choice is shown when there is more than one. */
+  clinics?: Localized[];
 }
 
 /**
@@ -38,17 +41,19 @@ interface ContactFormProps {
  * the answers, fills in the CMS's WhatsApp template and opens WhatsApp with
  * the message ready, so the patient decides what to send.
  */
-export function ContactForm({ locale, fieldLabels, successMessage, errorMessage, whatsappTemplate, whatsappHref }: ContactFormProps) {
+export function ContactForm({ locale, fieldLabels, successMessage, errorMessage, whatsappTemplate, whatsappHref, clinics = [] }: ContactFormProps) {
   const formId = useId();
   const labels = useUiLabels();
   const [values, setValues] = useState<ContactFormValues>({
     fullName: "",
     phone: "",
+    preferredClinic: "",
     preferredContact: "whatsapp",
     preferredDate: "",
     message: "",
   });
-  const [errors, setErrors] = useState<Partial<Record<TextField, string>>>({});
+  const [errors, setErrors] = useState<Partial<Record<ErrorField, string>>>({});
+  const showClinics = clinics.length > 1;
   const [showFixMessage, setShowFixMessage] = useState(false);
   const [sent, setSent] = useState(false);
 
@@ -62,6 +67,7 @@ export function ContactForm({ locale, fieldLabels, successMessage, errorMessage,
     for (const field of ["fullName", "phone", "preferredDate", "message"] as const) {
       if (fieldLabels[field].required && !values[field].trim()) nextErrors[field] = labels.form_required[locale];
     }
+    if (showClinics && fieldLabels.preferredClinic.required && !values.preferredClinic) nextErrors.preferredClinic = labels.form_required[locale];
     // A phone number, when given, must be long enough to call back.
     if (!nextErrors.phone && values.phone.trim() && values.phone.replace(/[^\d]/g, "").length < 8) {
       nextErrors.phone = labels.form_invalid_phone[locale];
@@ -80,6 +86,7 @@ export function ContactForm({ locale, fieldLabels, successMessage, errorMessage,
     const message = buildWhatsAppMessage(whatsappTemplate[locale], {
       name: values.fullName,
       phone: values.phone,
+      clinic: values.preferredClinic,
       contactMethod: labels[METHOD_LABEL[values.preferredContact]][locale],
       date: values.preferredDate,
       message: values.message,
@@ -138,6 +145,38 @@ export function ContactForm({ locale, fieldLabels, successMessage, errorMessage,
           />
           {errorText("phone", "phone")}
         </div>
+
+        {showClinics && (
+          <fieldset aria-describedby={errors.preferredClinic ? `${formId}-clinic-error` : undefined}>
+            <legend className="mb-2 block text-sm font-semibold text-brand-ink">{fieldLabels.preferredClinic.label[locale]}</legend>
+            <div className="grid gap-2 sm:grid-cols-2">
+              {clinics.map((clinic) => {
+                const name = clinic[locale];
+                const active = values.preferredClinic === name;
+                return (
+                  <button
+                    key={clinic.en}
+                    type="button"
+                    onClick={() => update("preferredClinic", active ? "" : name)}
+                    aria-pressed={active}
+                    className={cn(
+                      "flex items-center justify-center gap-2 rounded-xl px-3 py-2.5 text-xs font-semibold transition-all duration-300 sm:text-sm",
+                      active ? "bg-brand-navy text-white shadow-glass" : "glass-panel text-brand-ink-soft hover:text-brand-accent-strong"
+                    )}
+                  >
+                    <Icon name="map-pin" className="h-4 w-4 shrink-0" />
+                    {name}
+                  </button>
+                );
+              })}
+            </div>
+            {errors.preferredClinic && (
+              <p id={`${formId}-clinic-error`} className="mt-1.5 text-xs font-medium text-danger">
+                {errors.preferredClinic}
+              </p>
+            )}
+          </fieldset>
+        )}
 
         <fieldset>
           <legend className="mb-2 block text-sm font-semibold text-brand-ink">{fieldLabels.preferredContact.label[locale]}</legend>

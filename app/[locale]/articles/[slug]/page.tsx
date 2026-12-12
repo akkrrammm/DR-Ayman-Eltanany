@@ -28,7 +28,7 @@ async function findArticle(slug: string) {
 }
 
 function seoFor(article: ArticleItem) {
-  return getArticleSeo(article.id, { title: article.title, description: article.excerpt, imageUrl: article.image.src });
+  return getArticleSeo(article.id, { title: article.seo?.title ?? article.title, description: article.seo?.description ?? article.excerpt, imageUrl: article.image.src });
 }
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/articles/[slug]">): Promise<Metadata> {

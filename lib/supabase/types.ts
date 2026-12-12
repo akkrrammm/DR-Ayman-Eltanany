@@ -138,6 +138,8 @@ export interface Database {
           id: true;
           phone_display: string;
           phone_href: string;
+          phone_2_display: string | null;
+          phone_2_href: string | null;
           whatsapp_number: string;
           email: string;
           working_hours_en: string | null;
@@ -454,6 +456,7 @@ export interface Database {
         Row: {
           id: string;
           year: string;
+          year_ar: string | null;
           icon: string;
           position_en: string;
           position_ar: string;

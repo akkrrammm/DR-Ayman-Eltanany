@@ -2,7 +2,6 @@ import "server-only";
 import { getPublicClient } from "./publicClient";
 import { toMediaImage, resolveMediaUrl, type MediaRow } from "./media";
 import { asRecord, optionalStr, localized, localizedArray, nestedCta, type JsonRecord } from "./jsonContent";
-import { siteContent } from "@/data/site";
 import { heroContent as fallbackHomeHero, type HeroContent } from "@/data/hero";
 import { doctorIntroContent as fallbackDoctorIntro, type DoctorIntroContent } from "@/data/doctorIntro";
 import { specialtiesIntro as fallbackSpecialtiesIntro } from "@/data/specialties";
@@ -14,6 +13,7 @@ import { articlesIntro as fallbackFeaturedArticlesIntro } from "@/data/articles"
 import { doctorBioContent as fallbackAboutDoctor, type DoctorBioContent } from "@/data/doctor";
 import { certificatesIntro as fallbackCertificatesIntro } from "@/data/certificates";
 import { careerIntro as fallbackCareerIntro } from "@/data/career";
+import { contactCallCard, heroCtas, pageHeroes, sectionIntros } from "@/data/pages";
 import { getVideos } from "./publicContent";
 import { toEmbedUrl } from "@/lib/video";
 import type { VideoItem } from "@/data/videos";
@@ -56,7 +56,7 @@ export interface AboutDoctorContent {
 
 export interface CtaRef {
   label: Localized;
-  /** Relative to the locale root, with a leading slash, e.g. "/contact". */
+  /** A site path relative to the locale root ("/contact"), a full URL, a tel: link or an #anchor — see toLocaleHref. */
   url: string;
 }
 
@@ -87,163 +87,52 @@ const fallbackWhyTrust: WhyTrustContent = {
   portrait: fallbackTrustContent.portrait,
 };
 
-const BOOK_APPOINTMENT: CtaRef = { label: siteContent.actions.bookAppointment, url: "/contact" };
-const EXPLORE_SERVICES: CtaRef = { label: siteContent.actions.exploreServices, url: "/services" };
-const CONTACT_US: CtaRef = { label: siteContent.actions.contactUs, url: "/contact" };
-
 // ---------------------------------------------------------------------------
-// Per-page fallback Hero copy — used when Supabase is unavailable, or when a
-// page's `hero` row is (unexpectedly) absent. Matches the live site's
-// current text exactly; kept here instead of inline in each page.tsx now
-// that Supabase is the primary source.
+// Fallback copy — used when Supabase is unavailable, or when a page's `hero`
+// row is (unexpectedly) absent. All of it lives in /data (data/pages.ts and
+// the per-section files), the same values migration 0021 seeds the CMS with.
 // ---------------------------------------------------------------------------
 
-const fallbackAboutHero: HeroContent = {
-  ...fallbackHomeHero,
-  eyebrow: { en: "About the Surgeon", ar: "عن الجراح" },
-  headline: { en: "Specialized Expertise in Orthopedic Surgery", ar: "خبرة متخصصة في جراحة العظام" },
-  headlineAccent: { en: "Precision That Makes a Difference", ar: "ودقة تُحدث فرقًا" },
-  description: {
-    en: "Dr. Ayman El-Tanany combines surgical precision, modern techniques and personalized care, focused on accurate diagnosis and a tailored approach for every case.",
-    ar: "رعاية د. أيمن الطناني تجمع بين الدقة الجراحية والتقنيات الحديثة والاهتمام بكل مريض، مع الحرص على الوصول إلى تشخيص دقيق وخطة مناسبة لكل حالة.",
-  },
-};
+const HERO_CTAS: Record<keyof typeof heroCtas, { primary: CtaRef; secondary: CtaRef }> = heroCtas;
+const BOOK_APPOINTMENT: CtaRef = heroCtas.home.primary;
 
-const fallbackServicesHero: HeroContent = {
-  ...fallbackHomeHero,
-  eyebrow: { en: "Services & Conditions", ar: "الخدمات والحالات" },
-  headline: { en: "Precise Surgery", ar: "جراحة دقيقة" },
-  headlineAccent: { en: "That Starts with Understanding Your Condition and Needs", ar: "تبدأ من فهم حالتك" },
-  description: {
-    en: "From specialized surgeries to common orthopedic conditions, explore the key services and procedures offered by Dr. Ayman El-Tanany in orthopedic surgery.",
-    ar: "من الجراحات المتخصصة إلى الحالات الشائعة، تعرّف على أبرز الخدمات والإجراءات في عيادة د. أيمن الطناني لجراحة العظام.",
-  },
-};
+const pageHero = (page: keyof typeof pageHeroes): HeroContent => ({ ...fallbackHomeHero, ...pageHeroes[page] });
 
-const fallbackVideosHero: HeroContent = {
-  ...fallbackHomeHero,
-  eyebrow: { en: "Video Library", ar: "مكتبة الفيديو" },
-  headline: { en: "Selected Videos for Your Bone Health", ar: "فيديوهات مختارة لصحة عظامك" },
-  headlineAccent: { en: "With Dr. Ayman El-Tanany", ar: "مع د. أيمن الطناني" },
-  description: {
-    en: "Simple, informative videos explaining common bone and joint conditions, treatment options and recovery steps to help you better understand your condition.",
-    ar: "فيديوهات مبسطة تشرح أهم مشكلات العظام والمفاصل، وطرق العلاج وخطوات التعافي، بمعلومات طبية واضحة تساعدك تفهم حالتك بشكل أفضل.",
-  },
-};
-
-const fallbackArticlesHero: HeroContent = {
-  ...fallbackHomeHero,
-  eyebrow: { en: "From the Blog", ar: "من المدونة" },
-  headline: { en: "Everything You Need to Know About Bone & Joint Health", ar: "كل ما يهمك عن صحة العظام والمفاصل" },
-  headlineAccent: { en: "", ar: "" },
-  description: {
-    en: "Specialized information on bone and joint conditions and fractures, covering symptoms, diagnosis and treatment options with Dr. Ayman El-Tanany.",
-    ar: "معلومات متخصصة حول أمراض العظام والمفاصل والكسور، لفهم الأعراض وطرق التشخيص وخيارات العلاج مع د. أيمن الطناني.",
-  },
-};
-
-const fallbackContactHero: HeroContent = {
-  ...fallbackHomeHero,
-  eyebrow: { en: "Get in Touch", ar: "تواصل معنا" },
-  headline: { en: "With You at Every Step", ar: "معك في كل خطوة" },
-  headlineAccent: { en: "of Recovery", ar: "نحو التعافي" },
-  description: {
-    en: "Contact Dr. Ayman El-Tanany's clinic by phone or WhatsApp. Our team will answer your questions and help you schedule a suitable appointment.",
-    ar: "تواصل مع عيادة د. أيمن الطناني عبر الهاتف أو واتساب، وسيجيب فريقنا عن استفساراتك ويساعدك في حجز الموعد المناسب.",
-  },
-};
+const fallbackAboutHero = pageHero("about");
+const fallbackServicesHero = pageHero("services");
+const fallbackVideosHero = pageHero("videos");
+const fallbackArticlesHero = pageHero("articles");
+const fallbackContactHero = pageHero("contact");
 
 // The same collections read differently per page, so each page keeps its own heading.
-const fallbackAboutSpecialtiesIntro: IntroContent = {
-  eyebrow: fallbackSpecialtiesIntro.eyebrow,
-  title: { en: "Specialized Expertise in Orthopedic Surgery", ar: "خبرات متخصصة في جراحة العظام" },
-  description: {
-    en: "Orthopedic care covering a wide range of conditions and injuries, from sports injuries to joint problems that need surgical attention.",
-    ar: "رعاية في جراحة العظام تشمل مختلف الحالات والإصابات، من إصابات الملاعب إلى مشكلات المفاصل التي تحتاج إلى تدخل جراحي.",
-  },
-};
-
-const fallbackServicesSpecialtiesIntro: IntroContent = {
-  eyebrow: fallbackSpecialtiesIntro.eyebrow,
-  title: { en: "Specialized Areas of Orthopedic Surgery", ar: "تخصصات دقيقة في جراحة العظام" },
-  description: {
-    en: "Orthopedic surgery services, ranging from sports injury management to joint procedures and complex surgical cases.",
-    ar: "خدمات جراحة العظام، من التعامل مع الإصابات الرياضية إلى جراحات المفاصل والحالات الجراحية المعقدة.",
-  },
-};
-
-const fallbackServicesConditionsIntro: IntroContent = {
-  eyebrow: fallbackConditionsIntro.eyebrow,
-  title: { en: "Understand Your Condition Better", ar: "تعرّف على حالتك بشكل أوضح" },
-  description: {
-    en: "Start by understanding your condition and explore the right steps, from accurate diagnosis to choosing the most suitable plan for each case.",
-    ar: "ابدأ بفهم حالتك، وتعرّف على الخطوات المناسبة من التشخيص الدقيق إلى اختيار الخطة الأنسب لكل حالة.",
-  },
-};
-
-const fallbackContactIntro: IntroContent = {
-  eyebrow: { en: "Visit or Reach Out", ar: "زُرنا أو تواصل معنا" },
-  title: { en: "Find Us & Send a Message", ar: "موقعنا وإرسال رسالة" },
-  description: {
-    en: "The clinic is easy to reach, and the fastest way to book is a quick WhatsApp message.",
-    ar: "يسهل الوصول إلى العيادة، وأسرع طريقة للحجز هي رسالة سريعة عبر واتساب.",
-  },
-};
+const fallbackAboutSpecialtiesIntro: IntroContent = sectionIntros.aboutSpecialties;
+const fallbackServicesSpecialtiesIntro: IntroContent = sectionIntros.servicesSpecialties;
+const fallbackServicesConditionsIntro: IntroContent = sectionIntros.servicesConditions;
+const fallbackContactIntro: IntroContent = sectionIntros.contactForm;
+const fallbackHomeClinicsIntro: IntroContent = sectionIntros.homeClinics;
 
 const fallbackContactCta: ContactCtaContent = {
   image: {
     src: "/images/doctor/ayman-eltanany-contact.webp",
-    alt: { en: "Dr. Ayman El-Tanany, orthopedic surgeon", ar: "د. أيمن الطناني، جراحة العظام" },
+    alt: { en: "Dr. Ayman El-Tanany, consultant orthopedic surgeon", ar: "د. أيمن الطناني، استشاري جراحة العظام" },
     position: "center 35%",
   },
-  eyebrow: { en: "Get in Touch", ar: "تواصل معنا" },
-  heading: { en: "Speak with Dr. Ayman El-Tanany Directly", ar: "تحدث مباشرة مع د. أيمن الطناني" },
-  lines: {
-    en: ["Orthopedic Surgeon", "[Credentials summary to be provided]"],
-    ar: ["جراحة العظام", "[ملخص المؤهلات قيد الإضافة]"],
-  },
-  buttonLabel: { en: "Call Now", ar: "اتصل الآن" },
-};
-
-const fallbackServicesVideosIntro: IntroContent = {
-  eyebrow: { en: "Watch & Learn", ar: "شاهد وتعرف" },
-  title: { en: "Meet Dr. Ayman El-Tanany", ar: "تعرف على د. أيمن الطناني" },
-  description: {
-    en: "A closer look at the care and expertise behind every treatment.",
-    ar: "لمحة عن الرعاية والخبرة وراء كل علاج.",
-  },
+  eyebrow: contactCallCard.eyebrow,
+  heading: contactCallCard.heading,
+  lines: contactCallCard.lines,
+  buttonLabel: contactCallCard.buttonLabel,
 };
 
 // The library's last two entries are the doctor's own films (see data/videos.ts).
 const fallbackServicesVideos: ServicesVideos = {
-  intro: fallbackServicesVideosIntro,
+  intro: sectionIntros.servicesVideos,
   video1: fallbackVideos.at(-2) ?? null,
   video2: fallbackVideos.at(-1) ?? null,
 };
 
-const fallbackDoctorGalleryIntro: IntroContent = {
-  eyebrow: { en: "In Pictures", ar: "بالصور" },
-  title: { en: "Moments from Dr. Ayman El-Tanany's Journey", ar: "لحظات من رحلة د. أيمن الطناني" },
-  description: { en: "Highlights from Dr. Ayman El-Tanany's Medical Career", ar: "لقطات من مسيرة د. أيمن الطناني المهنية" },
-};
-
-const fallbackResearchIntro: IntroContent = {
-  eyebrow: { en: "Academic Contributions", ar: "الإسهامات العلمية" },
-  title: { en: "Scientific Studies & Research", ar: "الدراسات والأبحاث العلمية" },
-  description: {
-    en: "Published research advancing clinical practice in orthopedic surgery.",
-    ar: "أبحاث منشورة تدعم تطوّر الممارسات الطبية في جراحة العظام.",
-  },
-};
-
-const fallbackReviewsIntro: IntroContent = {
-  eyebrow: { en: "Patient Stories", ar: "آراء المرضى" },
-  title: { en: "What Our Patients Say", ar: "ماذا يقول مرضانا" },
-  description: {
-    en: "Real experiences from patients treated by Dr. Ayman El-Tanany.",
-    ar: "تجارب حقيقية لمرضى تمت معالجتهم على يد د. أيمن الطناني.",
-  },
-};
+const fallbackDoctorGalleryIntro: IntroContent = sectionIntros.gallery;
+const fallbackResearchIntro: IntroContent = sectionIntros.research;
+const fallbackReviewsIntro: IntroContent = sectionIntros.reviews;
 
 /** "69% 30%" -> "31% 30%": the same framing from the other side, for the right-to-left layout. */
 export function mirrorPosition(position: string | undefined): string | undefined {
@@ -366,7 +255,7 @@ function toContactCtaContent(content: JsonRecord, fallback: ContactCtaContent, m
  * too, automatically.
  */
 async function toServicesVideos(content: JsonRecord): Promise<ServicesVideos> {
-  const intro = toIntroContent(content, fallbackServicesVideosIntro);
+  const intro = toIntroContent(content, sectionIntros.servicesVideos);
   const video1Id = optionalStr(content, "video_1_id");
   const video2Id = optionalStr(content, "video_2_id");
   if (!video1Id && !video2Id) return { intro, video1: null, video2: null };
@@ -436,13 +325,15 @@ export interface HomeSections {
   featuredVideosIntro: IntroContent | null;
   faqIntro: IntroContent | null;
   featuredArticlesIntro: IntroContent | null;
+  /** "Two Clinics Near You" — the clinic locations, after Featured Articles. */
+  clinicsIntro: IntroContent | null;
 }
 
 export async function getHomeSections(): Promise<HomeSections> {
   const result = await loadPageSections("");
   if (result === "unavailable") {
     return {
-      hero: { content: fallbackHomeHero, primaryCta: BOOK_APPOINTMENT, secondaryCta: EXPLORE_SERVICES },
+      hero: { content: fallbackHomeHero, primaryCta: HERO_CTAS.home.primary, secondaryCta: HERO_CTAS.home.secondary },
       showStatistics: true,
       doctorIntro: fallbackDoctorIntro,
       specialtiesIntro: fallbackSpecialtiesIntro,
@@ -451,13 +342,14 @@ export async function getHomeSections(): Promise<HomeSections> {
       featuredVideosIntro: fallbackFeaturedVideosIntro,
       faqIntro: fallbackFaqIntro,
       featuredArticlesIntro: fallbackFeaturedArticlesIntro,
+      clinicsIntro: fallbackHomeClinicsIntro,
     };
   }
   const { supabase, sections } = result;
   const media = await loadSectionMedia(supabase, sections);
 
   return {
-    hero: buildHero(sections, media, fallbackHomeHero, { primary: BOOK_APPOINTMENT, secondary: EXPLORE_SERVICES }),
+    hero: buildHero(sections, media, fallbackHomeHero, HERO_CTAS.home),
     showStatistics: sections.has("statistics_intro"),
     doctorIntro: sections.has("doctor_intro") ? toDoctorIntroContent(sections.get("doctor_intro")!, fallbackDoctorIntro, media) : null,
     specialtiesIntro: sections.has("specialties_intro") ? toIntroContent(sections.get("specialties_intro")!, fallbackSpecialtiesIntro) : null,
@@ -470,6 +362,7 @@ export async function getHomeSections(): Promise<HomeSections> {
     featuredArticlesIntro: sections.has("featured_articles_intro")
       ? toIntroContent(sections.get("featured_articles_intro")!, fallbackFeaturedArticlesIntro)
       : null,
+    clinicsIntro: sections.has("clinics_intro") ? toIntroContent(sections.get("clinics_intro")!, fallbackHomeClinicsIntro) : null,
   };
 }
 
@@ -495,7 +388,7 @@ export async function getAboutSections(): Promise<AboutSections> {
   const result = await loadPageSections("about");
   if (result === "unavailable") {
     return {
-      hero: { content: fallbackAboutHero, primaryCta: BOOK_APPOINTMENT, secondaryCta: CONTACT_US },
+      hero: { content: fallbackAboutHero, primaryCta: HERO_CTAS.about.primary, secondaryCta: HERO_CTAS.about.secondary },
       aboutDoctor: fallbackAboutDoctorContent,
       certificatesIntro: fallbackCertificatesIntro,
       showStatistics: true,
@@ -510,7 +403,7 @@ export async function getAboutSections(): Promise<AboutSections> {
   const media = await loadSectionMedia(supabase, sections);
 
   return {
-    hero: buildHero(sections, media, fallbackAboutHero, { primary: BOOK_APPOINTMENT, secondary: CONTACT_US }),
+    hero: buildHero(sections, media, fallbackAboutHero, HERO_CTAS.about),
     aboutDoctor: sections.has("about_doctor") ? toAboutDoctorContent(sections.get("about_doctor")!, fallbackAboutDoctor, media) : null,
     certificatesIntro: sections.has("certificates_intro") ? toIntroContent(sections.get("certificates_intro")!, fallbackCertificatesIntro) : null,
     showStatistics: sections.has("statistics_intro"),
@@ -539,7 +432,7 @@ export async function getServicesSections(): Promise<ServicesSections> {
   const result = await loadPageSections("services");
   if (result === "unavailable") {
     return {
-      hero: { content: fallbackServicesHero, primaryCta: BOOK_APPOINTMENT, secondaryCta: EXPLORE_SERVICES },
+      hero: { content: fallbackServicesHero, primaryCta: HERO_CTAS.services.primary, secondaryCta: HERO_CTAS.services.secondary },
       specialtiesIntro: fallbackServicesSpecialtiesIntro,
       conditionsIntro: fallbackServicesConditionsIntro,
       servicesVideos: fallbackServicesVideos,
@@ -550,7 +443,7 @@ export async function getServicesSections(): Promise<ServicesSections> {
   const videosSection = sections.get("services_videos");
 
   return {
-    hero: buildHero(sections, media, fallbackServicesHero, { primary: BOOK_APPOINTMENT, secondary: EXPLORE_SERVICES }),
+    hero: buildHero(sections, media, fallbackServicesHero, HERO_CTAS.services),
     specialtiesIntro: sections.has("specialties_intro") ? toIntroContent(sections.get("specialties_intro")!, fallbackServicesSpecialtiesIntro) : null,
     conditionsIntro: sections.has("conditions_intro") ? toIntroContent(sections.get("conditions_intro")!, fallbackServicesConditionsIntro) : null,
     servicesVideos: videosSection ? await toServicesVideos(videosSection) : null,
@@ -563,18 +456,18 @@ export async function getServicesSections(): Promise<ServicesSections> {
 
 export async function getVideosHero(): Promise<PageHero> {
   const result = await loadPageSections("videos");
-  if (result === "unavailable") return { content: fallbackVideosHero, primaryCta: BOOK_APPOINTMENT, secondaryCta: EXPLORE_SERVICES };
+  if (result === "unavailable") return { content: fallbackVideosHero, primaryCta: HERO_CTAS.videos.primary, secondaryCta: HERO_CTAS.videos.secondary };
   const { supabase, sections } = result;
   const media = await loadSectionMedia(supabase, sections);
-  return buildHero(sections, media, fallbackVideosHero, { primary: BOOK_APPOINTMENT, secondary: EXPLORE_SERVICES });
+  return buildHero(sections, media, fallbackVideosHero, HERO_CTAS.videos);
 }
 
 export async function getArticlesHero(): Promise<PageHero> {
   const result = await loadPageSections("articles");
-  if (result === "unavailable") return { content: fallbackArticlesHero, primaryCta: BOOK_APPOINTMENT, secondaryCta: EXPLORE_SERVICES };
+  if (result === "unavailable") return { content: fallbackArticlesHero, primaryCta: HERO_CTAS.articles.primary, secondaryCta: HERO_CTAS.articles.secondary };
   const { supabase, sections } = result;
   const media = await loadSectionMedia(supabase, sections);
-  return buildHero(sections, media, fallbackArticlesHero, { primary: BOOK_APPOINTMENT, secondary: EXPLORE_SERVICES });
+  return buildHero(sections, media, fallbackArticlesHero, HERO_CTAS.articles);
 }
 
 // ---------------------------------------------------------------------------
@@ -591,7 +484,7 @@ export async function getContactSections(): Promise<ContactSections> {
   const result = await loadPageSections("contact");
   if (result === "unavailable") {
     return {
-      hero: { content: fallbackContactHero, primaryCta: BOOK_APPOINTMENT, secondaryCta: EXPLORE_SERVICES },
+      hero: { content: fallbackContactHero, primaryCta: HERO_CTAS.contact.primary, secondaryCta: HERO_CTAS.contact.secondary },
       contactIntro: fallbackContactIntro,
       contactCta: fallbackContactCta,
     };
@@ -600,7 +493,7 @@ export async function getContactSections(): Promise<ContactSections> {
   const media = await loadSectionMedia(supabase, sections);
 
   return {
-    hero: buildHero(sections, media, fallbackContactHero, { primary: BOOK_APPOINTMENT, secondary: EXPLORE_SERVICES }),
+    hero: buildHero(sections, media, fallbackContactHero, HERO_CTAS.contact),
     contactIntro: sections.has("contact_intro") ? toIntroContent(sections.get("contact_intro")!, fallbackContactIntro) : null,
     contactCta: sections.has("contact_cta") ? toContactCtaContent(sections.get("contact_cta")!, fallbackContactCta, media) : null,
   };

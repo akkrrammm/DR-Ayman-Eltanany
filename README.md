@@ -67,8 +67,8 @@ portraits (3:4), the Contact card (4:3) and the introduction video cover (16:9).
 The social sharing image is `public/og-image-v3.jpg`.
 
 Other images are temporary on-brand SVGs under `public/images/**`. In the CMS,
-every image is a Media Library file that can be replaced without code. Text the
-doctor still has to supply is shown in `[square brackets]`; see
+every image is a Media Library file that can be replaced without code. Facts
+the doctor still has to supply are left empty and hidden, never guessed; see
 [CONTENT-NEEDED.md](CONTENT-NEEDED.md).
 
 ## Design system

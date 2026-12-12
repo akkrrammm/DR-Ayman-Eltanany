@@ -14,44 +14,48 @@ export interface StatItem {
 }
 
 /**
- * NOT PROVIDED YET: these figures are the doctor's own achievements, so they
- * stay at 0 until real numbers are supplied — see CONTENT-NEEDED.md.
+ * Verified figures only: 30 years of experience and approximately 6,500
+ * successful operations (shown with "≈", since the figure is approximate),
+ * plus two plain facts — the five verified areas of expertise and two clinics.
  */
 export const statsContent: StatItem[] = [
   {
     id: "experience",
-    value: 0,
+    value: 30,
     prefix: "",
-    suffix: "+",
-    label: { en: "Years of Experience", ar: "سنوات الخبرة" },
+    suffix: "",
+    label: { en: "Years of Experience", ar: "عامًا من الخبرة" },
     icon: "experience",
-    description: { en: "", ar: "" },
+    description: { en: "In orthopedic surgery", ar: "في جراحة العظام" },
   },
   {
-    id: "procedures",
-    value: 0,
-    prefix: "",
-    suffix: "+",
-    label: { en: "Successful Procedures", ar: "عملية جراحية ناجحة" },
+    id: "operations",
+    value: 6500,
+    prefix: "≈",
+    suffix: "",
+    label: { en: "Successful Operations", ar: "عملية جراحية ناجحة" },
     icon: "procedures",
-    description: { en: "", ar: "" },
+    description: { en: "Approximately, across his career", ar: "تقريبًا على مدار مسيرته" },
   },
   {
-    id: "patients",
-    value: 0,
+    id: "specialties",
+    value: 5,
     prefix: "",
-    suffix: "+",
-    label: { en: "Patients Treated", ar: "حالات تم علاجها" },
-    icon: "patients",
-    description: { en: "", ar: "" },
+    suffix: "",
+    label: { en: "Areas of Expertise", ar: "مجالات تخصص" },
+    icon: "joint",
+    description: {
+      en: "Orthopedics, joints, spine, sports injuries and musculoskeletal conditions",
+      ar: "العظام، والمفاصل، والعمود الفقري، وإصابات الملاعب، والجهاز العضلي الهيكلي",
+    },
   },
   {
-    id: "cases",
-    value: 0,
+    id: "clinics",
+    value: 2,
     prefix: "",
-    suffix: "+",
-    label: { en: "Complex Medical Cases", ar: "حالة طبية معقدة" },
-    icon: "cases",
-    description: { en: "", ar: "" },
+    suffix: "",
+    label: { en: "Clinic Locations", ar: "عيادتان لاستقبالك" },
+    icon: "map-pin",
+    description: { en: "Madinaty and Shibin El Qanater", ar: "في مدينتي وشبين القناطر" },
   },
 ];

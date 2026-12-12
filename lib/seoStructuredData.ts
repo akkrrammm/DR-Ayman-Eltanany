@@ -9,6 +9,8 @@ interface SiteEntityInput {
   brandName: Localized;
   credentials: Localized;
   phoneHref: string;
+  /** The second booking number's tel: link — empty when there is none. */
+  phone2Href?: string;
   email: string;
   locations: ContactLocation[];
   socialLinks: SocialLink[];
@@ -22,9 +24,26 @@ function isProvided(value: string): boolean {
   return value !== "" && !value.startsWith("[");
 }
 
+/**
+ * Only the town is verified so far (no street addresses), so the address is
+ * published as a locality. Once a full street address is entered in the CMS
+ * it is published as given.
+ */
 function clinicAddress(location: ContactLocation, locale: Locale): JsonLdObject {
-  return { "@type": "PostalAddress", streetAddress: location.address[locale], addressCountry: "EG" };
+  const address = location.address[locale];
+  const hasStreet = /\d/.test(address);
+  return { "@type": "PostalAddress", ...(hasStreet ? { streetAddress: address } : { addressLocality: address }), addressCountry: "EG" };
 }
+
+/** Verified facts about the doctor (see CONTENT-NEEDED.md → Verified). */
+const ALUMNI_OF: Localized = {
+  en: "Kasr Al Ainy Faculty of Medicine, Cairo University",
+  ar: "كلية طب قصر العيني، جامعة القاهرة",
+};
+const KNOWS_ABOUT: Localized<string[]> = {
+  en: ["Orthopedic surgery", "Joint surgery", "Spine surgery", "Sports injuries", "Musculoskeletal conditions"],
+  ar: ["جراحة العظام", "جراحة المفاصل", "جراحة العمود الفقري", "إصابات الملاعب", "أمراض الجهاز العضلي الهيكلي"],
+};
 
 /**
  * Site-wide entities, emitted once per locale from the root layout: the
@@ -38,6 +57,7 @@ export function siteEntityJsonLd(input: SiteEntityInput): JsonLdObject[] {
   const physicianId = `${config.siteUrl}/#physician`;
   const websiteId = `${config.siteUrl}/#website`;
   const telephone = input.phoneHref.replace(/^tel:/, "");
+  const telephones = [telephone, (input.phone2Href ?? "").replace(/^tel:/, "")].filter(isProvided);
   const locations = input.locations.filter((location) => isProvided(location.address[input.locale]));
   const sameAs = input.socialLinks.filter((link) => PROFILE_KEYS.has(link.key) && link.href.startsWith("https://")).map((link) => link.href);
 
@@ -48,18 +68,25 @@ export function siteEntityJsonLd(input: SiteEntityInput): JsonLdObject[] {
     name: input.brandName[input.locale],
     jobTitle: input.credentials[input.locale],
     medicalSpecialty: "Orthopedic",
+    alumniOf: { "@type": "CollegeOrUniversity", name: ALUMNI_OF[input.locale] },
+    knowsAbout: KNOWS_ABOUT[input.locale],
     url: absoluteUrl(config, localizedPath(input.locale, "")),
     image: input.imageUrl,
     telephone: isProvided(telephone) ? telephone : undefined,
+    contactPoint: telephones.length
+      ? telephones.map((number) => ({ "@type": "ContactPoint", telephone: number, contactType: "appointments", areaServed: "EG" }))
+      : undefined,
     email: isProvided(input.email) ? input.email : undefined,
     sameAs,
     // The first clinic is also the physician's own address, which Google
     // requires to read the entity as a local business.
     address: locations[0] ? clinicAddress(locations[0], input.locale) : undefined,
+    areaServed: locations.map((location) => location.address[input.locale]),
     location: locations.map((location) => ({
       "@type": "MedicalClinic",
       name: location.name[input.locale],
       address: clinicAddress(location, input.locale),
+      ...(location.mapUrl ? { hasMap: location.mapUrl } : {}),
     })),
   };
 

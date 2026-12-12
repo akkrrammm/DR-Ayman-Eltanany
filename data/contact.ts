@@ -1,27 +1,29 @@
 import type { Localized, MediaImage } from "@/lib/types";
+import { clinicPhones } from "@/data/site";
 
 /**
- * Single source of truth for every contact + social value used across the
- * site (Hero panel, Footer, and the Contact page) when Supabase is
- * unavailable — see lib/cms/publicSettings.ts, which reads the real,
- * CMS-editable values these mirror.
+ * Contact details used across the site (Hero panel, Footer, Contact page)
+ * when Supabase is unavailable — the same values the CMS is seeded with
+ * (Global Settings → Contact Information, Content → Clinic Locations).
  *
- * NOT PROVIDED YET: every value below is a placeholder until the clinic
- * supplies the real one (see CONTENT-NEEDED.md). Bracketed text is shown as
- * is; the links are deliberately inert, so no patient can reach a wrong
- * number by mistake.
+ * Verified: the two phone numbers and the two clinic towns. Not provided yet
+ * (left empty, so nothing is shown rather than something invented): an email
+ * address, booking hours, street addresses and map links.
+ *
+ * TO CONFIRM: the WhatsApp destination is set to the first number. Confirm it
+ * receives WhatsApp messages (CONTENT-NEEDED.md).
  */
 export const contactInfo = {
-  phoneDisplay: "[Phone number]",
-  phoneHref: "tel:",
-  whatsappHref: "https://wa.me/",
-  email: "[Email address]",
-  emailHref: "mailto:",
-  /** General reception/booking-line hours — not any one branch's visiting hours, see contactLocations. */
-  workingHours: {
-    en: "[Booking hours]",
-    ar: "[مواعيد الحجز]",
-  } satisfies Localized,
+  phoneDisplay: clinicPhones[0].display,
+  phoneHref: clinicPhones[0].href,
+  /** The second booking number, shown beside the first wherever both fit. */
+  phone2Display: clinicPhones[1].display as string,
+  phone2Href: clinicPhones[1].href as string,
+  whatsappHref: "https://wa.me/201003006307",
+  email: "",
+  emailHref: "",
+  /** General booking hours — empty until confirmed, which hides the line. */
+  workingHours: { en: "", ar: "" } satisfies Localized,
 };
 
 export interface ContactLocation {
@@ -30,6 +32,7 @@ export interface ContactLocation {
   address: Localized;
   /** This branch's specific visiting hours (a doctor is only physically present on these days). */
   hours: Localized;
+  /** A Google Maps link. Empty until provided: the card then offers the phone numbers instead. */
   mapUrl: string;
   /** Optional photo or map image on the location card (CMS: Content → Clinic Locations). */
   image?: MediaImage | null;
@@ -38,30 +41,18 @@ export interface ContactLocation {
 /** The clinic's branches, in display order — see lib/cms/publicSettings.ts's getContactLocations() for the CMS-editable version. */
 export const contactLocations: ContactLocation[] = [
   {
-    id: "clinic-1",
-    name: { en: "[Clinic branch 1]", ar: "[فرع العيادة ١]" },
-    address: {
-      en: "[Clinic address to be provided]",
-      ar: "[عنوان العيادة قيد الإضافة]",
-    },
-    hours: {
-      en: "[Booking times]",
-      ar: "[مواعيد الحجز]",
-    },
-    mapUrl: "#",
+    id: "clinic-madinaty",
+    name: { en: "Madinaty Clinic", ar: "عيادة مدينتي" },
+    address: { en: "Madinaty, Egypt", ar: "مدينتي، مصر" },
+    hours: { en: "", ar: "" },
+    mapUrl: "",
   },
   {
-    id: "clinic-2",
-    name: { en: "[Clinic branch 2]", ar: "[فرع العيادة ٢]" },
-    address: {
-      en: "[Clinic address to be provided]",
-      ar: "[عنوان العيادة قيد الإضافة]",
-    },
-    hours: {
-      en: "[Booking times]",
-      ar: "[مواعيد الحجز]",
-    },
-    mapUrl: "#",
+    id: "clinic-shibin-el-qanater",
+    name: { en: "Shibin El Qanater Clinic", ar: "عيادة شبين القناطر" },
+    address: { en: "Shibin El Qanater, Qalyubia, Egypt", ar: "شبين القناطر، القليوبية، مصر" },
+    hours: { en: "", ar: "" },
+    mapUrl: "",
   },
 ];
 
@@ -71,9 +62,8 @@ export interface SocialLink {
   href: string;
 }
 
+/** Only real channels: the clinic's phone and WhatsApp. Social accounts are added in the CMS once they exist. */
 export const socialLinks: SocialLink[] = [
-  { key: "phone", label: { en: "Call", ar: "اتصال" }, href: contactInfo.phoneHref },
+  { key: "phone", label: { en: "Call the clinic", ar: "اتصل بالعيادة" }, href: contactInfo.phoneHref },
   { key: "whatsapp", label: { en: "WhatsApp", ar: "واتساب" }, href: contactInfo.whatsappHref },
-  { key: "facebook", label: { en: "Facebook", ar: "فيسبوك" }, href: "#" },
-  { key: "instagram", label: { en: "Instagram", ar: "إنستغرام" }, href: "#" },
 ];

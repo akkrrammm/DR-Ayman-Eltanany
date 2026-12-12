@@ -5,9 +5,9 @@ import { cn } from "@/lib/utils";
 
 /** The site's own icon set, grouped by what each group is meant for. */
 export const ICON_SETS = {
-  medical: ["knee", "hip", "shoulder", "joint", "sports", "arthroscopy", "spine", "neck"],
+  medical: ["knee", "hip", "shoulder", "joint", "sports", "arthroscopy", "spine", "neck", "bone", "fracture"],
   stats: ["experience", "procedures", "patients", "cases"],
-  trust: ["experience", "patient", "technique", "plan", "safety"],
+  trust: ["experience", "patient", "technique", "plan", "safety", "graduation", "hospital", "procedures"],
   general: ["check", "user", "quote", "clock", "map-pin", "phone", "mail"],
 } satisfies Record<string, IconName[]>;
 
@@ -22,6 +22,10 @@ const ICON_LABELS: Partial<Record<IconName, string>> = {
   technique: "Technique",
   plan: "Plan",
   safety: "Safety",
+  bone: "Bone",
+  fracture: "Fracture",
+  graduation: "Education",
+  hospital: "Hospital",
 };
 
 const nameOf = (icon: IconName) => ICON_LABELS[icon] ?? icon.charAt(0).toUpperCase() + icon.slice(1);

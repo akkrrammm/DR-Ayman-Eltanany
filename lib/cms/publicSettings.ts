@@ -10,9 +10,10 @@ import {
   type ContactLocation,
   type SocialLink,
 } from "@/data/contact";
-import { finalCtaContent } from "@/data/cta";
-import { contactFormContent } from "@/data/contactForm";
+import { finalCtaButtons, finalCtaContent } from "@/data/cta";
+import { contactFormContent, whatsappTemplate as fallbackWhatsappTemplate } from "@/data/contactForm";
 import { toMediaImage, type MediaRow } from "./media";
+export { contactPhones } from "@/lib/phones";
 import { UI_LABEL_DEFAULTS, isUiLabelKey, type UiLabels } from "@/lib/uiLabels";
 import type { Localized, MediaImage } from "@/lib/types";
 
@@ -95,7 +96,11 @@ export const getSocialLinks = cache(async (): Promise<SocialLink[]> => {
 export interface ContactInfo {
   phoneDisplay: string;
   phoneHref: string;
+  /** A second booking number — empty when there is only one. */
+  phone2Display: string;
+  phone2Href: string;
   whatsappHref: string;
+  /** Empty until the clinic provides one; every email link is hidden while it is. */
   email: string;
   emailHref: string;
   /** General reception/booking-line hours — NOT any one branch's visiting hours, see getContactLocations(). */
@@ -104,16 +109,20 @@ export interface ContactInfo {
 
 export const getContactInfo = cache(async (): Promise<ContactInfo> => {
   const data = await publicRead("getContactInfo", (s) => s.from("contact_settings").select("*").eq("id", true).maybeSingle());
-  // Empty strings are the column defaults on an unseeded row — treat that
-  // the same as "not configured yet" rather than showing blanks.
-  if (!data || !data.phone_display || !data.email) return fallbackContactInfo;
+  // An empty phone is the column default on an unseeded row — treat that the
+  // same as "not configured yet" rather than showing blanks. Email, the
+  // second number and hours are optional: empty values hide their lines.
+  if (!data || !data.phone_display) return fallbackContactInfo;
   const digits = data.whatsapp_number.replace(/\D/g, "");
+  const email = data.email.trim();
   return {
     phoneDisplay: data.phone_display,
     phoneHref: data.phone_href,
-    whatsappHref: `https://wa.me/${digits}`,
-    email: data.email,
-    emailHref: `mailto:${data.email}`,
+    phone2Display: data.phone_2_display ?? "",
+    phone2Href: data.phone_2_href ?? "",
+    whatsappHref: digits ? `https://wa.me/${digits}` : "",
+    email,
+    emailHref: email ? `mailto:${email}` : "",
     workingHours: { en: data.working_hours_en ?? "", ar: data.working_hours_ar ?? "" },
   };
 });
@@ -176,10 +185,10 @@ export const getFinalCtaSettings = cache(async (): Promise<FinalCtaSettings> => 
     return {
       title: finalCtaContent.title,
       description: finalCtaContent.description,
-      primaryLabel: siteContent.actions.bookAppointment,
-      primaryUrl: "/contact",
-      secondaryLabel: siteContent.actions.contactUs,
-      secondaryUrl: "/contact",
+      primaryLabel: finalCtaButtons.primary.label,
+      primaryUrl: finalCtaButtons.primary.url,
+      secondaryLabel: finalCtaButtons.secondary.label,
+      secondaryUrl: finalCtaButtons.secondary.url,
       backgroundImage: null,
       isVisible: true,
     };
@@ -211,6 +220,8 @@ export interface ContactFormField {
 export interface ContactFormFieldLabels {
   fullName: ContactFormField & { placeholder: Localized };
   phone: ContactFormField & { placeholder: Localized };
+  /** Shown only when there is more than one clinic location. */
+  preferredClinic: ContactFormField;
   preferredContact: ContactFormField;
   preferredDate: ContactFormField;
   message: ContactFormField & { placeholder: Localized };
@@ -226,6 +237,7 @@ export interface ContactFormSettings {
 const FALLBACK_FIELDS: ContactFormFieldLabels = {
   fullName: { ...contactFormContent.fields.fullName, required: true },
   phone: { ...contactFormContent.fields.phone, required: true },
+  preferredClinic: { label: contactFormContent.fields.preferredClinic.label, required: false },
   preferredContact: { label: contactFormContent.fields.preferredContact.label, required: false },
   preferredDate: { ...contactFormContent.fields.preferredDate, required: false },
   message: { ...contactFormContent.fields.message, required: false },
@@ -252,10 +264,8 @@ function readFieldLabels(raw: unknown): ContactFormFieldLabels {
   return out as ContactFormFieldLabels;
 }
 
-export const DEFAULT_WHATSAPP_TEMPLATE: Localized = {
-  en: "Hello Dr. Ayman El-Tanany,\n\nI would like to request an appointment.\n\nName: {{name}}\nPhone: {{phone}}\nPreferred Contact Method: {{contactMethod}}\nPreferred Date: {{date}}\nMessage: {{message}}",
-  ar: "مرحبًا د. أيمن الطناني،\n\nأرغب في حجز موعد.\n\nالاسم: {{name}}\nرقم الهاتف: {{phone}}\nطريقة التواصل المفضلة: {{contactMethod}}\nالتاريخ المفضل: {{date}}\nالرسالة: {{message}}",
-};
+/** The bundled WhatsApp message template (data/contactForm.ts), used until the CMS has one. */
+export const DEFAULT_WHATSAPP_TEMPLATE: Localized = fallbackWhatsappTemplate;
 
 export const getContactFormSettings = cache(async (): Promise<ContactFormSettings> => {
   const data = await publicRead("getContactFormSettings", (s) => s.from("contact_form_settings").select("*").eq("id", true).maybeSingle());

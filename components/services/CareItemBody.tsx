@@ -46,7 +46,7 @@ export function CareItemBody({ item, locale }: { item: CareItem; locale: Locale 
 
       {item.benefits[locale].length > 0 && (
         <div className="mt-8">
-          <BlockHeading k="key_benefits" locale={locale} />
+          <BlockHeading k={item.kind === "condition" ? "symptoms_heading" : "key_benefits"} locale={locale} />
           <ul className="mt-4 space-y-3">
             {item.benefits[locale].map((benefit, index) => (
               <li key={index} className="flex items-start gap-3 text-sm leading-relaxed text-brand-ink-soft">

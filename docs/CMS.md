@@ -40,11 +40,11 @@ CMS (/admin, in the browser) ──writes──▶ Supabase (Postgres + Storage)
 
 | Page | Sections |
 |---|---|
-| Home | Hero · Statistics · Doctor Introduction · Top Medical Specialties · What Are You Suffering From? · Why Choose (with its points) · Featured Videos · FAQ · Featured Articles · Final CTA (shared) |
+| Home | Hero · Statistics · Doctor Introduction · Top Medical Specialties · What Are You Suffering From? · Why Choose (with its points) · Featured Videos · FAQ · Featured Articles · Our Clinics · Final CTA (shared) |
 | About | Hero · About the Doctor · Certificates · Statistics · Career Journey · Top Medical Specialties · Patient Reviews · Doctor Photo Gallery · Research Papers · Final CTA (shared) |
 | Services | Hero · All Services · Conditions We Treat · Doctor Videos (2) · Final CTA (shared) |
 | Videos | Hero · the Video Library · Final CTA (shared) |
-| Articles | Hero · newest article + 6 more · Final CTA (shared) |
+| Articles | Hero · newest article + all others · Final CTA (shared) |
 | Contact Us | Hero · Call-to-Action Card · Location & Contact Form |
 
 Each section editor has English and Arabic tabs (the Arabic tab edits
@@ -57,16 +57,16 @@ link to where those records are edited.
 
 | Collection | Shown on | Notes |
 |---|---|---|
-| Services | Services page (all visible), Home + About (★ Featured), own page `/services/<slug>` | Card + pop-up: description, benefits, treatment, additional info, button, related conditions. Preview. |
-| Conditions | Services page (all), Home (★ Featured), own page `/conditions/<slug>` | Same shape as services, related services. |
+| Services | Services page (all visible), Home + About (★ Featured), own page `/services/<slug>` | Card + pop-up: description, "What It Covers" list, diagnosis & treatment, when to see a specialist, button, related conditions. Preview. |
+| Conditions | Services page (all), Home (★ Featured), own page `/conditions/<slug>` | Same shape as services; the list block is headed "Common Symptoms". Related services. |
 | Certificates | About slider | Image, title, institution, year, optional description. |
-| Career Journey | About timeline | Year, position, institution, description, icon, optional image. |
+| Career Journey | About timeline | Year (or a short stage label) in English and Arabic, position, institution, description, icon, optional image. |
 | Statistics | Home + About | Number, prefix, suffix, label, optional description, icon. 0 shows "—". |
 | FAQs | Home | Question, answer. |
 | Videos | Videos page (all), Home (★ Featured), 2 picked on Services | Cover image and video file are separate; or a YouTube/Vimeo link. |
-| Articles | Articles page (newest + 6), Home (★ Featured), own page `/articles/<slug>` | Draft / Published / Archived. Rich text editor (headings, lists, bold, italic, links, quotes, images). |
+| Articles | Articles page (newest first, then all others), Home (★ Featured), own page `/articles/<slug>` | Draft / Published / Archived. Rich text editor (headings, lists, bold, italic, links, quotes, images). |
 | Why Choose Us Points | Home | Also editable inside Pages → Home → Why Choose. |
-| Clinic Locations | Contact page, footer | Address, hours, map link, optional image (the card opens the map). |
+| Clinic Locations | Home ("Two Clinics Near You"), Contact page, footer | Address, hours, map link, optional image. With a map link the card opens the map; without one it shows the phone numbers. With two or more clinics the booking form asks which one. |
 | Doctor Photo Gallery, Research Papers, Patient Reviews | About | Start empty; their sections stay hidden until they have visible items. |
 
 Every collection: add, edit, delete, reorder (▲▼), hide/show, search and
@@ -79,8 +79,8 @@ filters (status, visibility, featured, category where relevant).
 | Navbar | Appointment button label + link, navigation links (also used by the mobile menu and footer). |
 | Footer | Description, copyright line. |
 | Final CTA | Heading, description, two buttons, optional background image + alt text, show/hide. |
-| Contact Information | Phone (shown + tel: link), WhatsApp number, email, booking hours. |
-| Contact Form | Each field's label, placeholder and required/optional; error and success messages; WhatsApp message template with a live example. |
+| Contact Information | Main phone and an optional second phone (shown + tel: link), WhatsApp number, optional email, optional booking hours. Empty optional fields are hidden on the site. |
+| Contact Form | Each field's label, placeholder and required/optional (including Preferred Clinic); error and success messages; WhatsApp message template with a live example (`{{clinic}}` inserts the chosen clinic). |
 | Social Media | Platform, link, accessible name, order, visibility. |
 | Buttons & Labels | All small shared text: Learn More, View All…, Booking times, form messages, footer headings, accessible names. |
 | Website Settings | Doctor name, professional title, logo. |
@@ -109,7 +109,12 @@ file updates), delete (warns when the file is still used).
 
 ## Database
 
-Migrations live in `supabase/migrations/` (0001–0020), numbered and run in order. Every
+Migrations live in `supabase/migrations/` (0001–0021), numbered and run in order.
+`0021_content.sql` loads the site's written content (it adds two optional
+columns, `contact_settings.phone_2_display/phone_2_href` and
+`career_items.year_ar`). It is generated from `/data` by
+`npx tsx scripts/generate-content-migration.ts`; rerun that after changing
+`/data` so a fresh database matches the fallback site. Every
 table has `created_at`/`updated_at` (auto-stamped by `set_updated_at()`),
 UUID primary keys (singletons use `id boolean = true`), and RLS enabled.
 

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { isLocale, type Locale } from "@/lib/i18n/config";
+import { toLocaleHref } from "@/lib/links";
 import { buildPageMetadata, breadcrumbJsonLd, webPageJsonLd } from "@/lib/seo";
 import { getPageSeo, getSeoConfig } from "@/lib/cms/publicSeo";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -27,7 +28,6 @@ export default async function VideosPage({ params }: PageProps<"/[locale]/videos
   const { locale: rawLocale } = await params;
   if (!isLocale(rawLocale)) notFound();
   const locale = rawLocale;
-  const localeRoot = `/${locale}`;
 
   const [hero, videos, cta, contactInfo, socialLinks] = await Promise.all([
     getVideosHero(),
@@ -45,8 +45,8 @@ export default async function VideosPage({ params }: PageProps<"/[locale]/videos
       <Hero
         locale={locale}
         content={hero.content}
-        primaryCta={{ label: hero.primaryCta.label, href: `${localeRoot}${hero.primaryCta.url}` }}
-        secondaryCta={{ label: hero.secondaryCta.label, href: `${localeRoot}${hero.secondaryCta.url}` }}
+        primaryCta={{ label: hero.primaryCta.label, href: toLocaleHref(locale, hero.primaryCta.url) }}
+        secondaryCta={{ label: hero.secondaryCta.label, href: toLocaleHref(locale, hero.secondaryCta.url) }}
         contactInfo={contactInfo}
         socialLinks={socialLinks}
       />

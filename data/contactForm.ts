@@ -5,99 +5,63 @@ export type ContactMethod = "phone" | "whatsapp" | "email";
 export interface ContactFormValues {
   fullName: string;
   phone: string;
+  /** The clinic the patient would like to visit (its name, in the page's language). */
+  preferredClinic: string;
   preferredContact: ContactMethod;
   preferredDate: string;
   message: string;
 }
 
-/** One logical content group for the entire patient contact form. */
+/**
+ * The booking form's copy when the CMS is unavailable — the same values the
+ * CMS is seeded with (Global Settings → Contact Form). The form sends nothing
+ * itself: it opens WhatsApp with the request ready, and the patient sends it.
+ */
 export const contactFormContent = {
   fields: {
     fullName: {
-      label: { en: "Full Name", ar: "الاسم الكامل" } satisfies Localized,
+      label: { en: "Full Name", ar: "الاسم بالكامل" } satisfies Localized,
       placeholder: { en: "e.g. Ahmed Hassan", ar: "مثال: أحمد حسن" } satisfies Localized,
     },
     phone: {
-      label: { en: "Phone Number", ar: "رقم الهاتف" } satisfies Localized,
-      placeholder: { en: "e.g. +20 100 123 4567", ar: "مثال: ٠١٠٠١٢٣٤٥٦٧+٢٠" } satisfies Localized,
+      label: { en: "Mobile Number", ar: "رقم الموبايل" } satisfies Localized,
+      placeholder: { en: "e.g. 0100 123 4567", ar: "مثال: 01001234567" } satisfies Localized,
+    },
+    preferredClinic: {
+      label: { en: "Preferred Clinic", ar: "العيادة المناسبة لك" } satisfies Localized,
     },
     preferredContact: {
-      label: { en: "Preferred Contact Method", ar: "طريقة التواصل المفضلة" } satisfies Localized,
-      options: {
-        phone: { en: "Phone Call", ar: "مكالمة هاتفية" } satisfies Localized,
-        whatsapp: { en: "WhatsApp", ar: "واتساب" } satisfies Localized,
-        email: { en: "Email", ar: "البريد الإلكتروني" } satisfies Localized,
-      },
+      label: { en: "How Should We Contact You?", ar: "نتواصل معاك إزاي؟" } satisfies Localized,
     },
     preferredDate: {
-      label: { en: "Preferred Appointment Date", ar: "تاريخ الموعد المفضل" } satisfies Localized,
+      label: { en: "Preferred Date", ar: "اليوم المناسب لك" } satisfies Localized,
     },
     message: {
-      label: { en: "Message / Reason for Visit", ar: "الرسالة / سبب الزيارة" } satisfies Localized,
+      label: { en: "Reason for Your Visit", ar: "سبب الزيارة" } satisfies Localized,
       placeholder: {
-        en: "Briefly describe what you would like to discuss.",
-        ar: "صف باختصار ما تود مناقشته.",
+        en: "Briefly, e.g. knee pain for two weeks. No need to send medical reports here.",
+        ar: "باختصار، مثلًا: ألم في الركبة من أسبوعين. مش محتاج تبعت تقارير طبية هنا.",
       } satisfies Localized,
     },
   },
 
   validation: {
-    required: { en: "This field is required.", ar: "هذا الحقل مطلوب." } satisfies Localized,
-    invalidPhone: {
-      en: "Please enter a valid phone number.",
-      ar: "يرجى إدخال رقم هاتف صحيح.",
-    } satisfies Localized,
     fixErrors: {
-      en: "Please fill in the required fields before continuing.",
-      ar: "يرجى تعبئة الحقول المطلوبة قبل المتابعة.",
+      en: "Please fill in the required fields so we can reach you.",
+      ar: "من فضلك املأ الحقول المطلوبة علشان نقدر نتواصل معاك.",
     } satisfies Localized,
   },
 
   success: {
-    title: { en: "Ready to Send", ar: "جاهز للإرسال" } satisfies Localized,
     description: {
-      en: "Your message is ready — press \"Send via WhatsApp\" to deliver it to Dr. Ayman El-Tanany's clinic.",
-      ar: "رسالتك جاهزة، اضغط \"إرسال عبر واتساب\" لإرسالها إلى عيادة د. أيمن الطناني.",
+      en: "WhatsApp has opened with your request ready. Press send, and the clinic will reply to confirm your appointment.",
+      ar: "اتفتح واتساب ورسالة الحجز جاهزة. اضغط إرسال، وهترد عليك العيادة لتأكيد الموعد.",
     } satisfies Localized,
   },
+};
 
-  submit: {
-    whatsapp: { en: "Send via WhatsApp", ar: "إرسال عبر واتساب" } satisfies Localized,
-  },
-
-  /** Builds the pre-filled WhatsApp message text from the form's values. */
-  buildWhatsAppMessage(values: ContactFormValues, locale: "en" | "ar"): string {
-    const methodLabels = contactFormContent.fields.preferredContact.options;
-    const contactMethodLabel = methodLabels[values.preferredContact][locale];
-
-    if (locale === "ar") {
-      return [
-        "مرحبًا د. أيمن الطناني،",
-        "",
-        "أرغب في حجز موعد.",
-        "",
-        `الاسم: ${values.fullName}`,
-        `رقم الهاتف: ${values.phone}`,
-        `طريقة التواصل المفضلة: ${contactMethodLabel}`,
-        values.preferredDate ? `التاريخ المفضل: ${values.preferredDate}` : null,
-        values.message ? `الرسالة: ${values.message}` : null,
-      ]
-        .filter((line): line is string => line !== null)
-        .join("\n");
-    }
-
-    return [
-      "Hello Dr. Ayman El-Tanany,",
-      "",
-      "I would like to request an appointment.",
-      "",
-      `Name: ${values.fullName}`,
-      `Phone: ${values.phone}`,
-      `Preferred Contact Method: ${contactMethodLabel}`,
-      values.preferredDate ? `Preferred Date: ${values.preferredDate}` : null,
-      values.message ? `Message: ${values.message}` : null,
-    ]
-      .filter((line): line is string => line !== null)
-      .join("\n");
-  },
+/** The WhatsApp message the form fills in; {{placeholders}} are replaced with the patient's answers. */
+export const whatsappTemplate: Localized = {
+  en: "Hello, I would like to book an appointment with Dr. Ayman El-Tanany.\n\nName: {{name}}\nMobile: {{phone}}\nPreferred clinic: {{clinic}}\nContact me by: {{contactMethod}}\nPreferred date: {{date}}\nReason for visit: {{message}}",
+  ar: "مرحبًا، أرغب في حجز موعد مع د. أيمن الطناني.\n\nالاسم: {{name}}\nرقم الموبايل: {{phone}}\nالعيادة: {{clinic}}\nالتواصل عن طريق: {{contactMethod}}\nاليوم المناسب: {{date}}\nسبب الزيارة: {{message}}",
 };

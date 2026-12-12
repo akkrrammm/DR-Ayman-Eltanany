@@ -10,21 +10,21 @@ export interface DoctorIntroContent {
 }
 
 export const doctorIntroContent: DoctorIntroContent = {
-  eyebrow: { en: "Meet Your Surgeon", ar: "تعرف على طبيبك" },
+  eyebrow: { en: "Meet Your Surgeon", ar: "تعرّف على طبيبك" },
   title: {
-    en: "A Surgeon Who Puts Your Recovery First",
-    ar: "جراح يضع تعافيك في المقدمة",
+    en: "A Clear Path from Diagnosis to Recovery",
+    ar: "طريق واضح من التشخيص حتى التعافي",
   },
   paragraph: {
-    en: "Dr. Ayman El-Tanany provides care based on precision and attention to each patient's needs, with a treatment plan tailored to every condition.",
-    ar: "رعاية د. أيمن الطناني تقوم على الدقة والاهتمام باحتياجات كل مريض، مع وضع خطة مناسبة لكل حالة.",
+    en: "Every visit starts with listening to how the pain began and how it affects your day, followed by a careful examination and only the imaging your case actually needs. Dr. Ayman then explains what is going on in plain language and walks you through every option, from physiotherapy and medication to surgery when it is truly indicated.",
+    ar: "كل زيارة تبدأ بالاستماع لك: إزاي بدأ الألم وإزاي بيأثر على يومك، ثم كشف دقيق والأشعة والتحاليل اللي حالتك محتاجاها فعلًا. بعدها يشرح لك د. أيمن حالتك بكلام بسيط، ويعرض عليك كل الاختيارات، من العلاج الطبيعي والأدوية وحتى الجراحة عندما تكون ضرورية فعلًا.",
   },
   supporting: {
-    en: "From accurate diagnosis to full recovery, every case is approached with the plan best suited to it, combining modern techniques with careful surgical judgment.",
-    ar: "من التشخيص الدقيق حتى التعافي الكامل، يتم اختيار النهج المناسب لكل حالة، بالاعتماد على التقنيات الحديثة والتقييم الجراحي الدقيق.",
+    en: "When surgery is the right step, you will know why, what to expect and how recovery will go — and follow-up continues until you are back to your normal routine.",
+    ar: "ولو كانت الجراحة هي الخطوة الصحيحة، هتكون فاهم ليه، وإيه اللي هيحصل، وإزاي هتكون فترة التعافي، والمتابعة مستمرة لحد ما ترجع لحياتك الطبيعية.",
   },
   cta: {
-    label: { en: "Learn More About Dr. Ayman El-Tanany", ar: "تعرف أكثر على د. أيمن الطناني" },
+    label: { en: "More About Dr. Ayman El-Tanany", ar: "تعرّف أكثر على د. أيمن الطناني" },
     path: "about",
   },
   video: {

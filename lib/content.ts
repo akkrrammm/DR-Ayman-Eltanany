@@ -23,6 +23,57 @@ export function paragraphsToDoc(paragraphs: string[]): RichNode {
   };
 }
 
+/** Inline text with **bold** and [label](href) links, as rich-text nodes. */
+function inline(text: string): RichNode[] {
+  const nodes: RichNode[] = [];
+  const pattern = /\*\*(.+?)\*\*|\[(.+?)\]\((.+?)\)/g;
+  let last = 0;
+  for (const match of text.matchAll(pattern)) {
+    if (match.index > last) nodes.push({ type: "text", text: text.slice(last, match.index) });
+    if (match[1]) nodes.push({ type: "text", text: match[1], marks: [{ type: "bold" }] });
+    else nodes.push({ type: "text", text: match[2], marks: [{ type: "link", attrs: { href: match[3] } }] });
+    last = match.index + match[0].length;
+  }
+  if (last < text.length) nodes.push({ type: "text", text: text.slice(last) });
+  return nodes;
+}
+
+/**
+ * Builds a rich-text document from simple lines — the format the bundled
+ * articles are written in, and exactly what the CMS editor would produce:
+ * "## " a section heading, "### " a subheading, "- " a bullet, "1. " a
+ * numbered item, anything else a paragraph. Inline **bold** and
+ * [label](/path) links are supported.
+ */
+export function linesToDoc(lines: string[]): RichNode {
+  const content: RichNode[] = [];
+  for (const raw of lines) {
+    const line = raw.trim();
+    if (!line) continue;
+    const heading = line.match(/^(#{2,3})\s+(.*)$/);
+    const bullet = line.match(/^-\s+(.*)$/);
+    const numbered = line.match(/^\d+\.\s+(.*)$/);
+    if (heading) {
+      content.push({ type: "heading", attrs: { level: heading[1].length }, content: inline(heading[2]) });
+    } else if (bullet || numbered) {
+      const listType = bullet ? "bulletList" : "orderedList";
+      const item: RichNode = { type: "listItem", content: [{ type: "paragraph", content: inline((bullet ?? numbered)![1]) }] };
+      const previous = content[content.length - 1];
+      if (previous?.type === listType) previous.content!.push(item);
+      else content.push({ type: listType, ...(numbered ? { attrs: { start: 1 } } : {}), content: [item] });
+    } else {
+      content.push({ type: "paragraph", content: inline(line) });
+    }
+  }
+  return { type: "doc", content };
+}
+
+/** Optional search-result copy for an item's own page (SEO → Service / Condition / Article SEO). */
+export interface ItemSeoCopy {
+  title: Localized;
+  description: Localized;
+}
+
 /** Plain text of a rich-text document, e.g. for meta descriptions and structured data. */
 export function docToPlainText(doc: RichNode | null | undefined): string {
   if (!doc) return "";
@@ -47,6 +98,8 @@ export interface RelatedLink {
  * one pop-up and one detail page layout.
  */
 export interface CareItem {
+  /** Services and conditions share one design; the kind picks the pop-up's headings. */
+  kind: "service" | "condition";
   id: string;
   slug: string;
   icon: IconName;
@@ -66,13 +119,12 @@ export interface CareItem {
   related: RelatedLink[];
   /** Shown in the Home page's (and About page's) selection. */
   featured: boolean;
+  /** Search-result copy for the item's own page; defaults to its title and short description. */
+  seo?: ItemSeoCopy;
 }
 
-export type CareItemSeed = Omit<CareItem, "treatment" | "additional" | "cta" | "related" | "featured">;
-
-const emptyList: Localized<string[]> = { en: [], ar: [] };
-
-/** Completes bundled fallback items with the fields that only the CMS fills in. */
-export function withCareDefaults(seed: CareItemSeed): CareItem {
-  return { ...seed, treatment: emptyList, additional: emptyList, cta: null, related: [], featured: true };
-}
+/** How a service or condition is written in /data: everything but the computed fields. */
+export type CareItemSeed = Omit<CareItem, "kind" | "related" | "featured" | "cta"> & {
+  featured?: boolean;
+  cta?: CareItem["cta"];
+};

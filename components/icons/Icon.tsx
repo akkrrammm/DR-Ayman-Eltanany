@@ -27,6 +27,8 @@ export type IconName =
   | "arthroscopy"
   | "spine"
   | "neck"
+  | "bone"
+  | "fracture"
   // Stats
   | "experience"
   | "procedures"
@@ -36,7 +38,9 @@ export type IconName =
   | "patient"
   | "technique"
   | "plan"
-  | "safety";
+  | "safety"
+  | "graduation"
+  | "hospital";
 
 /**
  * A single, dependency-free line-icon set drawn to match the brand's
@@ -215,6 +219,26 @@ function renderIcon(name: IconName): ReactNode {
           <rect x="9.3" y="18" width="5.4" height="2.2" rx="1" />
         </>
       );
+    case "bone":
+      return (
+        <g transform="rotate(-40 12 12)">
+          <path d="M7.2 10.6h9.6M7.2 13.4h9.6" />
+          <circle cx="5.7" cy="10" r="1.9" />
+          <circle cx="5.7" cy="14" r="1.9" />
+          <circle cx="18.3" cy="10" r="1.9" />
+          <circle cx="18.3" cy="14" r="1.9" />
+        </g>
+      );
+    case "fracture":
+      return (
+        <g transform="rotate(-40 12 12)">
+          <path d="M7.2 10.6h3.6l1 1.4-1 1.4H7.2M16.8 10.6h-3.6l1 1.4-1 1.4h3.6" />
+          <circle cx="5.7" cy="10" r="1.9" />
+          <circle cx="5.7" cy="14" r="1.9" />
+          <circle cx="18.3" cy="10" r="1.9" />
+          <circle cx="18.3" cy="14" r="1.9" />
+        </g>
+      );
     case "neck":
       return (
         <>
@@ -251,6 +275,24 @@ function renderIcon(name: IconName): ReactNode {
           <rect x="4" y="7" width="16" height="12" rx="2.5" />
           <path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7" />
           <path d="M4 12h16" />
+        </>
+      );
+    case "graduation":
+      return (
+        <>
+          <path d="M2.5 9.5L12 5l9.5 4.5L12 14z" />
+          <path d="M6.5 11.6v3.9c0 1.5 2.5 2.8 5.5 2.8s5.5-1.3 5.5-2.8v-3.9" />
+          <path d="M21.5 9.5v5" />
+        </>
+      );
+    case "hospital":
+      return (
+        <>
+          <path d="M5 20.5V6.5A1.5 1.5 0 0 1 6.5 5h11A1.5 1.5 0 0 1 19 6.5v14" />
+          <path d="M3 20.5h18" />
+          <path d="M12 8v5" />
+          <path d="M9.5 10.5h5" />
+          <path d="M10 20.5V17h4v3.5" />
         </>
       );
     case "patient":

@@ -2,7 +2,14 @@ import type { Localized } from "@/lib/types";
 
 /**
  * Global site identity, SEO defaults and reusable UI microcopy.
- * One logical content group — the future CMS "Site Settings" singleton.
+ * In the CMS: Website Settings (name, title), Global SEO, Buttons & Labels.
+ *
+ * Verified facts used across the site (supplied by the doctor's team):
+ * consultant orthopedic surgeon (orthopedic, joint and spine surgery, sports
+ * injuries, musculoskeletal conditions); 30 years of experience; approximately
+ * 6,500 successful operations; graduate of Kasr Al Ainy Faculty of Medicine,
+ * Cairo University; clinics in Madinaty and Shibin El Qanater (Qalyubia);
+ * phones 01003006307 and 01223406728. Nothing beyond these is claimed.
  */
 export const siteContent = {
   brand: {
@@ -11,65 +18,73 @@ export const siteContent = {
       en: "Dr. Ayman El-Tanany",
       ar: "د. أيمن الطناني",
     } satisfies Localized,
-    // The Arabic line names the specialty, not a rank: whether the title is
-    // "consultant" (استشاري) is one of the facts still to be confirmed — see
-    // CONTENT-NEEDED.md.
     credentials: {
-      en: "Orthopedic Surgeon",
-      ar: "جراحة العظام",
+      en: "Consultant Orthopedic Surgeon",
+      ar: "استشاري جراحة العظام",
     } satisfies Localized,
   },
 
   seo: {
     titleTemplate: {
-      en: "%s | Dr. Ayman El-Tanany — Orthopedic Surgeon",
-      ar: "%s | د. أيمن الطناني - جراحة العظام",
+      en: "%s | Dr. Ayman El-Tanany",
+      ar: "%s | د. أيمن الطناني",
     } satisfies Localized,
     defaultTitle: {
-      en: "Dr. Ayman El-Tanany | Orthopedic Surgeon",
-      ar: "د. أيمن الطناني | جراحة العظام",
+      en: "Dr. Ayman El-Tanany | Consultant Orthopedic Surgeon in Madinaty & Shibin El Qanater",
+      ar: "د. أيمن الطناني | استشاري جراحة العظام في مدينتي وشبين القناطر",
     } satisfies Localized,
+    /** The Home page's meta description, and the default for any page without one. */
     defaultDescription: {
-      en: "Dr. Ayman El-Tanany is an orthopedic surgeon providing care for bone and joint conditions, from diagnosis through recovery.",
-      ar: "د. أيمن الطناني، جراحة العظام. رعاية لحالات العظام والمفاصل من التشخيص وحتى التعافي.",
+      en: "Consultant orthopedic surgeon with 30 years of experience and about 6,500 operations. Joint, spine and sports injury care in Madinaty and Shibin El Qanater.",
+      ar: "استشاري جراحة العظام بخبرة ٣٠ عامًا وحوالي ٦٥٠٠ عملية جراحية. علاج المفاصل والعمود الفقري وإصابات الملاعب في مدينتي وشبين القناطر.",
     } satisfies Localized,
     keywords: {
-      en: ["orthopedic surgeon", "orthopedic surgery", "bone and joint care", "sports injuries", "knee pain", "back pain"],
-      ar: ["جراح عظام", "جراحة العظام", "العظام والمفاصل", "إصابات الملاعب", "ألم الركبة", "ألم الظهر"],
+      en: [
+        "orthopedic surgeon in Madinaty",
+        "orthopedic doctor in Egypt",
+        "joint surgeon",
+        "spine specialist",
+        "sports injury specialist",
+        "knee pain",
+        "back pain",
+        "disc herniation",
+      ],
+      ar: [
+        "استشاري جراحة عظام",
+        "دكتور عظام",
+        "دكتور عظام في مدينتي",
+        "دكتور عظام في شبين القناطر",
+        "دكتور مفاصل",
+        "دكتور عمود فقري",
+        "دكتور إصابات ملاعب",
+        "الانزلاق الغضروفي",
+      ],
     } satisfies Localized<string[]>,
   },
 
   /** Shared action labels reused across Navbar, Hero, CTA sections, etc. */
   actions: {
     bookAppointment: { en: "Book an Appointment", ar: "احجز موعدك" } satisfies Localized,
-    exploreServices: { en: "Explore Services", ar: "استكشف الخدمات" } satisfies Localized,
-    contactUs: { en: "Contact Us", ar: "تواصل معنا" } satisfies Localized,
-    readMore: { en: "Read More", ar: "اقرأ المزيد" } satisfies Localized,
-    learnMore: { en: "Learn More", ar: "اعرف المزيد" } satisfies Localized,
-    viewAllServices: { en: "View All Services", ar: "عرض كل الخدمات" } satisfies Localized,
-    exploreAllConditions: { en: "Explore All Conditions", ar: "استكشف كل الحالات" } satisfies Localized,
-    viewAllVideos: { en: "View All Videos", ar: "عرض كل الفيديوهات" } satisfies Localized,
-    viewAllArticles: { en: "View All Articles", ar: "عرض كل المقالات" } satisfies Localized,
-    learnMoreAboutDoctor: { en: "Learn More About Dr. Ayman El-Tanany", ar: "تعرف أكثر على د. أيمن الطناني" } satisfies Localized,
-    close: { en: "Close", ar: "إغلاق" } satisfies Localized,
-    play: { en: "Play video", ar: "تشغيل الفيديو" } satisfies Localized,
-    menu: { en: "Menu", ar: "القائمة" } satisfies Localized,
-    minRead: { en: "min read", ar: "دقائق قراءة" } satisfies Localized,
-    skipToContent: { en: "Skip to content", ar: "تخطَّ إلى المحتوى" } satisfies Localized,
-    videoComingSoon: { en: "Full video coming soon.", ar: "الفيديو الكامل قريبًا." } satisfies Localized,
+    exploreServices: { en: "Explore Specialties", ar: "تعرّف على التخصصات" } satisfies Localized,
+    contactUs: { en: "Contact the Doctor", ar: "تواصل مع الدكتور" } satisfies Localized,
+    callClinic: { en: "Call the Clinic", ar: "اتصل بالعيادة" } satisfies Localized,
+    findClinic: { en: "Find Your Nearest Clinic", ar: "اعرف أقرب عيادة لك" } satisfies Localized,
   },
 
   footer: {
     tagline: {
-      en: "Precision orthopedic care, guided by modern medicine and genuine compassion.",
-      ar: "رعاية دقيقة لعظامك ومفاصلك، بأحدث الأساليب الطبية وبعناية إنسانية حقيقية.",
+      en: "Consultant orthopedic surgeon for joints, spine and sports injuries — 30 years of experience, with clinics in Madinaty and Shibin El Qanater.",
+      ar: "استشاري جراحة العظام والمفاصل والعمود الفقري وإصابات الملاعب، بخبرة ٣٠ عامًا وعيادتين في مدينتي وشبين القناطر.",
     } satisfies Localized,
-    quickLinksTitle: { en: "Quick Links", ar: "روابط سريعة" } satisfies Localized,
-    contactTitle: { en: "Get in Touch", ar: "تواصل معنا" } satisfies Localized,
-    followTitle: { en: "Follow", ar: "تابعنا" } satisfies Localized,
     rights: {
       en: "All rights reserved.",
       ar: "جميع الحقوق محفوظة.",
     } satisfies Localized,
   },
 } as const;
+
+/** The two verified booking numbers, in the order they are shown. */
+export const clinicPhones = [
+  { display: "0100 300 6307", href: "tel:+201003006307" },
+  { display: "0122 340 6728", href: "tel:+201223406728" },
+] as const;

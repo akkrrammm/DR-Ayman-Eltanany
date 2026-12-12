@@ -4,6 +4,7 @@ import type { NavItem } from "@/data/navigation";
 import type { ContactInfo } from "@/lib/cms/publicSettings";
 import type { ContactLocation, SocialLink } from "@/data/contact";
 import { Icon } from "@/components/icons/Icon";
+import { contactPhones } from "@/lib/phones";
 import { AgencyCredit } from "./AgencyCredit";
 import type { Locale } from "@/lib/i18n/config";
 import type { Localized, MediaImage } from "@/lib/types";
@@ -86,16 +87,22 @@ export function Footer({
             <ul className="mt-4 space-y-3 text-sm text-white/70">
               <li className="flex items-start gap-2.5">
                 <Icon name="phone" className="mt-0.5 h-4 w-4 shrink-0 text-brand-accent-light" />
-                <a href={contactInfo.phoneHref} className="hover:text-brand-accent-light">
-                  {contactInfo.phoneDisplay}
-                </a>
+                <span className="flex flex-col gap-1">
+                  {contactPhones(contactInfo).map((phone) => (
+                    <a key={phone.href} href={phone.href} dir="ltr" className="w-fit hover:text-brand-accent-light">
+                      {phone.display}
+                    </a>
+                  ))}
+                </span>
               </li>
+              {contactInfo.email && (
               <li className="flex items-start gap-2.5">
                 <Icon name="mail" className="mt-0.5 h-4 w-4 shrink-0 text-brand-accent-light" />
                 <a href={contactInfo.emailHref} className="hover:text-brand-accent-light">
                   {contactInfo.email}
                 </a>
               </li>
+              )}
               {locations.map((location) => (
                 <li key={location.id} className="flex items-start gap-2.5">
                   <Icon name="map-pin" className="mt-0.5 h-4 w-4 shrink-0 text-brand-accent-light" />
@@ -105,12 +112,14 @@ export function Footer({
                   </span>
                 </li>
               ))}
+              {contactInfo.workingHours[locale] && (
               <li className="flex items-start gap-2.5">
                 <Icon name="clock" className="mt-0.5 h-4 w-4 shrink-0 text-brand-accent-light" />
                 <span>
                   <span className="font-semibold text-white">{labels.booking_times[locale]}:</span> {contactInfo.workingHours[locale]}
                 </span>
               </li>
+              )}
             </ul>
           </div>
 

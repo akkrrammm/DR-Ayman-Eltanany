@@ -1,9 +1,10 @@
 /**
- * Substitutes the `{{name}} {{phone}} {{contactMethod}} {{date}} {{message}}`
- * placeholders used by `contact_form_settings.whatsapp_template_en/ar` (see
- * migration 0004). A whole line is dropped rather than left with an empty
- * value when its only placeholder is the optional date/message field — the
- * same behavior the original hardcoded builder in data/contactForm.ts had.
+ * Substitutes the `{{name}} {{phone}} {{clinic}} {{contactMethod}} {{date}}
+ * {{message}}` placeholders used by
+ * `contact_form_settings.whatsapp_template_en/ar` (see migration 0004). A
+ * whole line is dropped rather than left with an empty value when its
+ * placeholder is an optional field the patient left empty (clinic, date,
+ * message).
  *
  * No "server-only" import here on purpose: ContactForm (a Client Component)
  * calls this from its submit handler, using a template it received as a
@@ -11,9 +12,11 @@
  */
 export function buildWhatsAppMessage(
   template: string,
-  values: { name: string; phone: string; contactMethod: string; date: string; message: string }
+  values: { name: string; phone: string; clinic?: string; contactMethod: string; date: string; message: string }
 ): string {
+  const clinic = values.clinic ?? "";
   const lines = template.split("\n").filter((line) => {
+    if (line.includes("{{clinic}}") && !clinic.trim()) return false;
     if (line.includes("{{date}}") && !values.date.trim()) return false;
     if (line.includes("{{message}}") && !values.message.trim()) return false;
     return true;
@@ -24,6 +27,7 @@ export function buildWhatsAppMessage(
       line
         .replaceAll("{{name}}", values.name)
         .replaceAll("{{phone}}", values.phone)
+        .replaceAll("{{clinic}}", clinic)
         .replaceAll("{{contactMethod}}", values.contactMethod)
         .replaceAll("{{date}}", values.date)
         .replaceAll("{{message}}", values.message)

@@ -34,7 +34,21 @@ export function HeroContactPanel({ locale, contactInfo, socialLinks, className }
           </span>
         </a>
 
-        <div className="flex items-center justify-between gap-2">
+        {contactInfo.phone2Display && contactInfo.phone2Href && (
+          <a
+            href={contactInfo.phone2Href}
+            className="-mt-2 flex items-center gap-3 rounded-2xl px-3 py-2 text-sm transition-colors duration-300 hover:bg-brand-accent-soft"
+          >
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-brand-accent/30 text-brand-accent">
+              <Icon name="phone" className="h-4 w-4" />
+            </span>
+            <span dir="ltr" className="block truncate font-bold text-brand-navy">
+              {contactInfo.phone2Display}
+            </span>
+          </a>
+        )}
+
+        <div className={socials.length > 3 ? "flex items-center justify-between gap-2" : "flex items-center gap-2.5"}>
           {socials.map((social) => (
             <a
               key={social.key}

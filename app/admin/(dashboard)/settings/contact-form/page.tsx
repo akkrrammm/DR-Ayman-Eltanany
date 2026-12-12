@@ -18,17 +18,18 @@ interface FieldSetting {
   placeholder?: L;
   required: boolean;
 }
-type FieldKey = "fullName" | "phone" | "preferredContact" | "preferredDate" | "message";
+type FieldKey = "fullName" | "phone" | "preferredClinic" | "preferredContact" | "preferredDate" | "message";
 
 const FIELDS: { key: FieldKey; name: string; placeholder: boolean; canBeOptional: boolean }[] = [
   { key: "fullName", name: "Full name", placeholder: true, canBeOptional: true },
   { key: "phone", name: "Phone number", placeholder: true, canBeOptional: true },
+  { key: "preferredClinic", name: "Preferred clinic (choice buttons, shown when there is more than one clinic)", placeholder: false, canBeOptional: true },
   { key: "preferredContact", name: "Preferred contact method (choice buttons)", placeholder: false, canBeOptional: false },
   { key: "preferredDate", name: "Preferred appointment date", placeholder: false, canBeOptional: true },
   { key: "message", name: "Message / reason for visit", placeholder: true, canBeOptional: true },
 ];
 
-const DEFAULT_REQUIRED: Record<FieldKey, boolean> = { fullName: true, phone: true, preferredContact: false, preferredDate: false, message: false };
+const DEFAULT_REQUIRED: Record<FieldKey, boolean> = { fullName: true, phone: true, preferredClinic: false, preferredContact: false, preferredDate: false, message: false };
 
 interface FormState {
   fields: Record<FieldKey, FieldSetting>;
@@ -61,8 +62,8 @@ function readState(row: Record<string, unknown> | null): FormState {
   };
 }
 
-const PLACEHOLDERS = ["{{name}}", "{{phone}}", "{{contactMethod}}", "{{date}}", "{{message}}"];
-const SAMPLE = { en: { name: "Ahmed Hassan", phone: "+20 100 123 4567", contactMethod: "WhatsApp", date: "2026-12-01", message: "Knee pain when climbing stairs." }, ar: { name: "أحمد حسن", phone: "+20 100 123 4567", contactMethod: "واتساب", date: "2026-12-01", message: "ألم في الركبة عند صعود السلم." } };
+const PLACEHOLDERS = ["{{name}}", "{{phone}}", "{{clinic}}", "{{contactMethod}}", "{{date}}", "{{message}}"];
+const SAMPLE = { en: { name: "Ahmed Hassan", phone: "+20 100 123 4567", clinic: "Madinaty Clinic", contactMethod: "WhatsApp", date: "2026-12-01", message: "Knee pain when climbing stairs." }, ar: { name: "أحمد حسن", phone: "+20 100 123 4567", clinic: "عيادة مدينتي", contactMethod: "واتساب", date: "2026-12-01", message: "ألم في الركبة عند صعود السلم." } };
 
 export default function AdminContactFormSettingsPage() {
   const row = useAdminData(getContactFormSettings);

@@ -2,8 +2,9 @@ import "server-only";
 import { cache } from "react";
 import { publicRead, type PublicClient } from "./publicClient";
 import { toMediaImage, resolveMediaUrl, type MediaRow } from "./media";
-import { specialties as fallbackSpecialties, type SpecialtyItem } from "@/data/specialties";
-import { conditions as fallbackConditions, type ConditionItem } from "@/data/conditions";
+import type { SpecialtyItem } from "@/data/specialties";
+import type { ConditionItem } from "@/data/conditions";
+import { specialties as fallbackSpecialties, conditions as fallbackConditions } from "@/data/care";
 import { certificates as fallbackCertificates, type CertificateItem } from "@/data/certificates";
 import { careerMilestones as fallbackCareerMilestones, type CareerMilestone } from "@/data/career";
 import { statsContent as fallbackStats, type StatItem } from "@/data/stats";
@@ -11,9 +12,9 @@ import { faqItems as fallbackFaqItems, type FaqItem } from "@/data/faq";
 import { videos as fallbackVideos, type VideoItem } from "@/data/videos";
 import { articles as fallbackArticles, type ArticleItem } from "@/data/articles";
 import { trustPoints as fallbackTrustPoints, type TrustPoint } from "@/data/trustPoints";
-import { placeholderDoctorGallery } from "@/data/doctorGallery";
-import { placeholderReviews } from "@/data/reviews";
-import { placeholderResearchPapers } from "@/data/research";
+import { fallbackDoctorGallery } from "@/data/doctorGallery";
+import { fallbackReviews } from "@/data/reviews";
+import { fallbackResearchPapers } from "@/data/research";
 import { isRichDoc, paragraphsToDoc, type CareItem, type RelatedLink, type RichNode } from "@/lib/content";
 import { toEmbedUrl } from "@/lib/video";
 import type { IconName } from "@/components/icons/Icon";
@@ -56,9 +57,15 @@ const pick = (media: Map<string, MediaRow>, id: string | null) => (id ? (media.g
 type ServiceRow = Tables<"services">;
 type ConditionRow = Tables<"conditions">;
 
-function toCareItem(row: ServiceRow | ConditionRow, media: Map<string, MediaRow>, related: RelatedLink[]): CareItem {
+function toCareItem(
+  kind: CareItem["kind"],
+  row: ServiceRow | ConditionRow,
+  media: Map<string, MediaRow>,
+  related: RelatedLink[],
+): CareItem {
   const ctaLabel = altOf(row.cta_label_en, row.cta_label_ar);
   return {
+    kind,
     id: row.id,
     slug: row.slug,
     icon: row.icon as IconName,
@@ -110,8 +117,8 @@ export const getCareCollections = cache(async (): Promise<CareCollections> => {
     });
 
   return {
-    services: loaded.services.map((row) => toCareItem(row, media, relatedFor("service", row.id))),
-    conditions: loaded.conditions.map((row) => toCareItem(row, media, relatedFor("condition", row.id))),
+    services: loaded.services.map((row) => toCareItem("service", row, media, relatedFor("service", row.id))),
+    conditions: loaded.conditions.map((row) => toCareItem("condition", row, media, relatedFor("condition", row.id))),
   };
 });
 
@@ -157,7 +164,7 @@ export const getCareerMilestones = cache(async (): Promise<CareerMilestone[]> =>
   const media = await mediaMap("getCareerMilestones media", rows.map((r) => r.image_id));
   return rows.map((row) => ({
     id: row.id,
-    year: row.year,
+    year: { en: row.year, ar: row.year_ar || row.year },
     icon: row.icon as IconName,
     title: { en: row.position_en, ar: row.position_ar },
     institution: { en: row.institution_en, ar: row.institution_ar },
@@ -268,11 +275,10 @@ export async function getFeaturedArticles(): Promise<ArticleItem[]> {
 }
 
 // ---------------------------------------------------------------------------
-// Doctor Photo Gallery, Reviews and Research Papers. Until a CMS is connected
-// these show clearly bracketed layout placeholders from /data, so the About
-// page keeps its full structure. Once one IS connected an empty table hides
-// its section, because a placeholder must never be published in place of a
-// real doctor's photos, reviews or publication record.
+// Doctor Photo Gallery, Reviews and Research Papers. Each section is hidden
+// while it has no entries — with or without a CMS — because a placeholder
+// must never be published in place of a real doctor's photos, reviews or
+// publication record.
 // ---------------------------------------------------------------------------
 
 export interface DoctorGalleryPhoto {
@@ -282,7 +288,7 @@ export interface DoctorGalleryPhoto {
 
 export const getDoctorGallery = cache(async (): Promise<DoctorGalleryPhoto[]> => {
   const rows = await publicRead("getDoctorGallery", (s) => s.from("doctor_gallery").select("*").order("display_order"));
-  if (!rows) return placeholderDoctorGallery;
+  if (!rows) return fallbackDoctorGallery;
   const media = await mediaMap("getDoctorGallery media", rows.map((r) => r.image_id));
   return rows.map((row) => ({
     id: row.id,
@@ -303,7 +309,7 @@ export interface Review {
 
 export const getReviews = cache(async (): Promise<Review[]> => {
   const rows = await publicRead("getReviews", (s) => s.from("reviews").select("*").order("display_order"));
-  if (!rows) return placeholderReviews;
+  if (!rows) return fallbackReviews;
   const media = await mediaMap("getReviews media", rows.map((r) => r.icon_media_id));
   return rows.map((row) => {
     const iconMedia = pick(media, row.icon_media_id);
@@ -330,7 +336,7 @@ export interface ResearchPaper {
 
 export const getResearchPapers = cache(async (): Promise<ResearchPaper[]> => {
   const rows = await publicRead("getResearchPapers", (s) => s.from("research_papers").select("*").order("display_order"));
-  if (!rows) return placeholderResearchPapers;
+  if (!rows) return fallbackResearchPapers;
   const media = await mediaMap("getResearchPapers media", rows.flatMap((r) => [r.image_id, r.pdf_media_id]));
   return rows.map((row) => {
     const imgMedia = pick(media, row.image_id);

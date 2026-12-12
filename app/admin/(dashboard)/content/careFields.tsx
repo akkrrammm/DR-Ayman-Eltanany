@@ -6,7 +6,7 @@ import { ICON_SETS } from "@/components/admin/IconPicker";
 export function careFields(kind: "service" | "condition"): FieldConfig[] {
   const noun = kind === "service" ? "service" : "condition";
   return [
-    { key: "slug", label: "Slug (web address)", type: "text", required: true, group: "Basics", help: `The ${noun}'s own page is /en/${kind === "service" ? "services" : "conditions"}/<slug>. Lowercase English, numbers and hyphens, e.g. ${kind === "service" ? "knee-surgery" : "knee-pain"}. Changing it changes the page address.` },
+    { key: "slug", label: "Slug (web address)", type: "text", required: true, group: "Basics", help: `The ${noun}'s own page is /en/${kind === "service" ? "services" : "conditions"}/<slug>. Lowercase English, numbers and hyphens, e.g. ${kind === "service" ? "spine-surgery" : "knee-pain"}. Changing it changes the page address.` },
     { key: "icon", label: "Icon", type: "icon", iconOptions: [...ICON_SETS.medical, ...ICON_SETS.general], required: true, group: "Basics" },
     { key: "image_id", label: "Card & Pop-up Image", type: "media", mediaCategory: kind === "service" ? "services" : "conditions", group: "Basics", help: "Landscape, roughly 4:3. Used on the card, at the top of the pop-up and on the page." },
     { key: "cta_url", label: "Pop-up Button Link (optional)", type: "url", group: "Pop-up button", help: "e.g. /contact. The button appears only when both a link and a label are set." },
@@ -14,9 +14,16 @@ export function careFields(kind: "service" | "condition"): FieldConfig[] {
     { key: "short_description", label: "Short Description", type: "textarea", bilingual: true, required: true, group: "Card", help: "Shown on the card and under the title in the pop-up." },
     { key: "image_alt", label: "Image Alt Text", type: "text", bilingual: true, group: "Card", help: "Describes the image for screen readers and search engines." },
     { key: "full_description", label: "Full Description (one paragraph per line)", type: "stringArray", bilingual: true, group: "Pop-up" },
-    { key: "benefits", label: "Key Benefits (one per line)", type: "stringArray", bilingual: true, group: "Pop-up" },
-    { key: "treatment_info", label: "Treatment Information (one paragraph per line, optional)", type: "stringArray", bilingual: true, group: "Pop-up" },
-    { key: "additional_info", label: "Additional Information (one paragraph per line, optional)", type: "stringArray", bilingual: true, group: "Pop-up" },
+    {
+      key: "benefits",
+      label: kind === "service" ? "\"What It Covers\" list (one per line)" : "\"Common Symptoms\" list (one per line)",
+      type: "stringArray",
+      bilingual: true,
+      group: "Pop-up",
+      help: `Short points under the heading set in Global Settings → Buttons & Labels (${kind === "service" ? "key_benefits" : "symptoms_heading"}).`,
+    },
+    { key: "treatment_info", label: "\"Diagnosis & Treatment\" (one paragraph per line, optional)", type: "stringArray", bilingual: true, group: "Pop-up" },
+    { key: "additional_info", label: "\"When to See a Specialist\" (one paragraph per line, optional)", type: "stringArray", bilingual: true, group: "Pop-up" },
     { key: "cta_label", label: "Pop-up Button Label (optional)", type: "text", bilingual: true, group: "Pop-up" },
   ];
 }

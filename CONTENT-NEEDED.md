@@ -1,20 +1,14 @@
 # Content needed from Dr. Ayman El-Tanany
 
-The site is structurally complete, but almost nothing about the doctor is known
-yet beyond the name and specialty. Nothing has been invented to fill the gaps:
-missing facts are visibly marked, so a draft can never be mistaken for a claim.
+Every page now has real copy in English and Arabic, built only from the facts
+below. Nothing beyond them has been invented: no extra degrees, fellowships,
+hospital posts, memberships, awards, success rates, reviews, addresses or
+working hours. Where a fact is missing, the slot is left empty and hidden
+rather than filled with a guess.
 
-**Do not publish until sections 1 to 3 are filled in and section 4 is approved.**
-
-## How missing content is marked
-
-| On the page | Meaning |
-|---|---|
-| `[Text in brackets]` | Real text needed |
-| `—` on a statistic, certificate or career entry | Real number or year needed |
-| `--:--` on a video | Real video needed |
-| Abstract navy-and-terracotta illustration | Real photo needed (cards, certificates, articles, videos) |
-| Link or button that goes nowhere | Real URL or file needed |
+**Before launch:** the doctor (or someone medically qualified on his behalf)
+should read and approve the medical copy in section 3, and the open questions
+in section 2 should be answered.
 
 Two places to enter content:
 
@@ -22,85 +16,71 @@ Two places to enter content:
   Every string has an English and an Arabic version.
 - **After a CMS is connected** (see [SETUP.md](SETUP.md)): use `/admin`. The
   screen for each item is named below. The CMS then overrides the files.
+  Migration `0021_content.sql` loads the same content into the database.
 
-Reviews, the photo gallery and research start empty in the CMS on purpose. Each
-section stays hidden until real entries are added, so their placeholders can
-never be published.
+## 1. Verified facts used on the site
 
-## 1. Identity and contact details
+| Fact | Where it appears |
+|---|---|
+| Dr. Ayman El-Tanany (د. أيمن الطناني), Consultant Orthopedic Surgeon (استشاري جراحة العظام) | Navbar, footer, every hero, About, structured data |
+| Specialties: orthopedic surgery, joint surgery, spine surgery, sports injuries, musculoskeletal conditions | Services, About, Home, structured data (`knowsAbout`) |
+| 30 years of experience | Hero, statistics, About, "Why choose", career |
+| About 6,500 successful operations (always shown as "about" / "حوالي" / "≈") | Hero, statistics, About, career |
+| Graduate of Kasr Al Ainy Faculty of Medicine, Cairo University | About, "Why choose", career, structured data (`alumniOf`) |
+| Has worked at Nasser Institute Hospital for Research and Treatment, Red Crescent Hospital, Agouza Hospital and Al Haram Hospital | About biography and career timeline, Home "Why choose", About search description |
+| Clinics in Madinaty and in Shibin El Qanater, Qalyubia (town only) | Home "Two Clinics Near You", Contact, footer |
+| Phones 0100 300 6307 and 0122 340 6728 | Hero panel, Contact, footer, clinic cards, structured data |
 
-| Needed | Where it appears | File | CMS screen |
+## 2. Still needed
+
+| Needed | What the site does now | File | CMS screen |
 |---|---|---|---|
-| Exact professional title in both languages (consultant, specialist, professor…). Currently only "Orthopedic Surgeon" / "جراحة العظام" | Navbar, footer, Hero, Contact card | [data/site.ts](data/site.ts) | Settings → Website |
-| Confirm the Arabic name spelling: **د. أيمن الطناني** | Everywhere | [data/site.ts](data/site.ts) | Settings → Website |
-| Phone number | Hero, footer, Contact | [data/contact.ts](data/contact.ts) | Settings → Contact |
-| WhatsApp number. **The contact form sends its messages here** | Hero, footer, Contact form | [data/contact.ts](data/contact.ts) | Settings → Contact |
-| Email address | Footer, Contact | [data/contact.ts](data/contact.ts) | Settings → Contact |
-| General booking hours | Footer, Contact | [data/contact.ts](data/contact.ts) | Settings → Contact |
-| Each clinic: name, address, booking times, Google Maps link (any number of clinics; 2 cards shown now) | Footer, Contact | [data/contact.ts](data/contact.ts) | Content → Locations |
-| Facebook and Instagram links (YouTube is also supported) | Hero, footer | [data/contact.ts](data/contact.ts) | Settings → Social |
+| **Confirm WhatsApp is on 0100 300 6307.** The booking form sends its messages there | WhatsApp buttons and the form use that number | [data/contact.ts](data/contact.ts) | Settings → Contact |
+| Street address of each clinic | Only the town is shown | [data/contact.ts](data/contact.ts) | Content → Clinic Locations |
+| Google Maps link of each clinic | Cards show the phone numbers instead of "Open in Maps" | [data/contact.ts](data/contact.ts) | Content → Clinic Locations |
+| Visiting days and hours of each clinic, and general booking hours | Hidden | [data/contact.ts](data/contact.ts) | Content → Clinic Locations; Settings → Contact |
+| Which number belongs to which clinic, if they differ | Both numbers are shown for both clinics | [data/contact.ts](data/contact.ts) | Content → Clinic Locations |
+| Email address | Hidden; the form's "Email" contact option still works as a preference | [data/contact.ts](data/contact.ts) | Settings → Contact |
+| Facebook, Instagram or YouTube accounts | Not shown (only phone and WhatsApp) | [data/contact.ts](data/contact.ts) | Settings → Social |
+| Confirm the Arabic name spelling **د. أيمن الطناني** | Used everywhere | [data/site.ts](data/site.ts) | Settings → Website |
+| Career details: his post and years at each of the four hospitals, and whether he still works at any of them | The timeline uses stage labels ("Kasr Al Ainy", "Hospitals", "30 Years", "Today") instead of years, and the hospitals are described as past experience only | [data/career.ts](data/career.ts) | Content → Career Journey |
+| Certificates, with a scan of each | The section is hidden while empty | [data/certificates.ts](data/certificates.ts) | Content → Certificates |
+| **Which procedures he performs** (for example joint replacement, arthroscopy, ACL reconstruction, spinal fixation) | The copy names conditions and the five specialties, never a specific operation. Procedure pages can be added once confirmed | [data/specialties.ts](data/specialties.ts) | Content → Services |
+| Clinic policy: referral needed? remote consultations? | Not mentioned | [data/faq.ts](data/faq.ts) | Content → FAQs |
+| Patient reviews, supplied **with each patient's consent** | The section is hidden while empty | [data/reviews.ts](data/reviews.ts) | Content → Reviews |
+| Published research, if any | Hidden while empty | [data/research.ts](data/research.ts) | Content → Research Papers |
+| Gallery photos, 3:4 | Hidden while empty | [data/doctorGallery.ts](data/doctorGallery.ts) | Content → Doctor Gallery |
+| Introduction video (its cover is already set) | Shows "coming soon" on play | [data/doctorIntro.ts](data/doctorIntro.ts) | Pages → Home |
+| The 11 videos, with 9:16 covers and durations | Titles and descriptions are written; each shows "coming soon" | [data/videos.ts](data/videos.ts) | Content → Videos |
+| Photos for services, conditions and articles, 4:3 | On-brand illustrations | [data/specialties.ts](data/specialties.ts), [data/conditions.ts](data/conditions.ts), [data/articles.ts](data/articles.ts) | Content → each |
+| Logo | Typographic name; the icons in `public/` are stand-ins | `public/` | Settings → Website → Logo; SEO → Global SEO → Favicon |
 
-## 2. Professional background
+## 3. Copy to review and approve
 
-| Needed | Quantity shown now | File | CMS screen |
-|---|---|---|---|
-| Biography: position, medical education, surgical training, places of practice, academic and research activity, memberships, clinical focus | 2 paragraphs | [data/doctor.ts](data/doctor.ts) | Pages → About |
-| Credentials summary on the Contact page call card | 1 line | [lib/cms/publicSections.ts](lib/cms/publicSections.ts) (`fallbackContactCta`) | Pages → Contact Us |
-| Statistics: years of experience, procedures, patients treated, complex cases | 4 figures | [data/stats.ts](data/stats.ts) | Content → Statistics |
-| Career milestones: year, title, institution, description | 6 | [data/career.ts](data/career.ts) | Content → Career Journey |
-| Certificates: title, institution, year, and a scan of each | 7 | [data/certificates.ts](data/certificates.ts) | Content → Certificates |
-| Published research: title, journal, year, short summary, cover image, PDF | 7 | [data/research.ts](data/research.ts) | Content → Research Papers |
-| Patient reviews, supplied by the clinic **with each patient's consent** | 10 | [data/reviews.ts](data/reviews.ts) | Content → Reviews |
-| Clinic policy: is a referral needed to book? Are remote consultations offered? | 2 FAQ answers | [data/faq.ts](data/faq.ts) | Content → FAQs |
+This copy is general patient education, written without invented credentials,
+but it appears under the doctor's name, so he should read it first.
 
-Quantities are not fixed. Grids and sliders adapt to any number, and a section
-can be left out if there is nothing real to show for it.
-
-## 3. Photos, video and branding
-
-**Done:** the doctor's two studio portraits are on the site — every page's hero
-(with a separate composition for the Arabic layout), the About and "Why choose"
-portraits, the Contact call card, the introduction video's cover and the
-social sharing image. The files are in [public/images/doctor/](public/images/doctor/);
-in the CMS they're ordinary Media Library files that can be replaced any time.
-Still needed:
-
-| Needed | Used for | File | CMS screen |
-|---|---|---|---|
-| Gallery photos, 3:4 | About page slider (6 shown) | [data/doctorGallery.ts](data/doctorGallery.ts) | Content → Doctor Gallery |
-| Introduction video (its cover is already set) | Home page | [data/doctorIntro.ts](data/doctorIntro.ts) | Pages → Home |
-| Videos with portrait (9:16) covers and durations | Videos page (11), Home (5), Services (the last 2) | [data/videos.ts](data/videos.ts) | Content → Videos |
-| Images, 4:3 | 6 services, 6 conditions, 7 articles | [data/specialties.ts](data/specialties.ts), [data/conditions.ts](data/conditions.ts), [data/articles.ts](data/articles.ts) | Content → each |
-| Logo | Navbar, mobile menu, footer and the browser-tab icon. The bundled icon set in `public/` (`icon.png`, `apple-icon.png`, `favicon.ico`) is a typographic stand-in | `public/` | Website Settings → Logo; SEO → Global SEO → Favicon |
-
-## 4. Written copy to review and approve
-
-This text is generic, not invented credentials, but it has not been written or
-checked by the doctor. Medical statements in particular need a clinician's
-review before they appear under the doctor's name.
-
-| Copy | File | Why it needs review |
+| Copy | File | What to check |
 |---|---|---|
-| The 6 services and their pop-up text | [data/specialties.ts](data/specialties.ts) | **Confirm each is actually offered.** The list is general orthopedics, including joint replacement and arthroscopy, and is a claim about the practice |
-| The 6 conditions and their pop-up text | [data/conditions.ts](data/conditions.ts) | Medical content |
-| The 8 factual FAQ answers, including recovery timelines | [data/faq.ts](data/faq.ts) | Medical content |
-| The 7 articles and their publish dates | [data/articles.ts](data/articles.ts) | Medical content; the dates are placeholders. Also shared template text, so rewrite it before launch to avoid duplicate-content problems in search |
-| The 11 video titles | [data/videos.ts](data/videos.ts) | These are suggested topics. No such videos exist yet |
-| Headlines and marketing lines, such as "Precise Expertise", "With the Latest Medical Techniques" and the 5 "Why choose" points | [data/hero.ts](data/hero.ts), [data/trustPoints.ts](data/trustPoints.ts), [lib/cms/publicSections.ts](lib/cms/publicSections.ts) | The doctor should be comfortable standing behind them |
-| Page titles and search descriptions | [lib/seo.ts](lib/seo.ts) | Update once the title and specialties are confirmed |
+| 6 specialties and their detail pages | [data/specialties.ts](data/specialties.ts) | Medical accuracy; that each area matches his practice |
+| 8 conditions and their detail pages (symptoms, diagnosis and treatment, when to see a specialist) | [data/conditions.ts](data/conditions.ts) | Medical accuracy and the red-flag advice |
+| 12 FAQ answers | [data/faq.ts](data/faq.ts) | Medical accuracy; recovery wording is deliberately general |
+| 8 articles | [data/articles.ts](data/articles.ts) | Medical accuracy. No author is shown; add him as author once approved. The publish dates (October to December 2026) can be changed |
+| Hero lines, "Why choose" points, statistics wording | [data/hero.ts](data/hero.ts), [data/trustPoints.ts](data/trustPoints.ts), [data/pages.ts](data/pages.ts), [data/stats.ts](data/stats.ts) | That he is comfortable standing behind them |
+| Page titles and search descriptions | [lib/seo.ts](lib/seo.ts) | Wording only; they use the verified facts |
 
-## 5. A lead to verify
+## 4. A lead to verify
 
 One public listing appears to match the name. It is **not used anywhere on the
 site**, because it is a single unconfirmed source and may not be the same person.
-If the doctor confirms it, it is a useful start for sections 1 and 2:
+If the doctor confirms it, it can fill some of section 2:
 
 - [Vezeeta: Dr. Ayman El-Tanany](https://www.vezeeta.com/en/dr/doctor-ayman-eltanany-orthopedics) lists a consultant in
   orthopedic, joint and spine surgery; a fellowship of the European Orthopedic
   Society; a consultant post at Heliopolis Specialized Hospital; and a clinic at
   All Season Mall, Madinaty.
 
-## 6. Technical decisions
+## 5. Technical decisions
 
 | Needed | Notes |
 |---|---|

@@ -9,11 +9,11 @@ export interface TrustPoint {
 }
 
 export const trustContent = {
-  eyebrow: { en: "Why Choose Us", ar: "لماذا تختارنا" } satisfies Localized,
-  title: { en: "Why Is Dr. Ayman El-Tanany the Right Choice for You?", ar: "لماذا د. أيمن الطناني خيارك المناسب؟" } satisfies Localized,
+  eyebrow: { en: "Why Patients Choose Him", ar: "لماذا يختاره المرضى" } satisfies Localized,
+  title: { en: "Why Dr. Ayman El-Tanany?", ar: "لماذا د. أيمن الطناني؟" } satisfies Localized,
   description: {
-    en: "Precision in every procedure, clarity at every step, and genuine care for your results.",
-    ar: "رعاية جراحية تجمع بين الدقة والوضوح والاهتمام الحقيقي بكل حالة.",
+    en: "Experience you can rely on, and a consultation where you are heard, examined properly and told the whole picture.",
+    ar: "خبرة تقدر تعتمد عليها، واستشارة يُسمع فيها كلامك ويتم فيها الكشف بدقة وتعرف فيها الصورة كاملة.",
   } satisfies Localized,
   portrait: {
     src: "/images/doctor/ayman-eltanany-portrait.webp",
@@ -26,46 +26,55 @@ export const trustPoints: TrustPoint[] = [
   {
     id: "experience",
     icon: "experience",
-    title: { en: "Focused Orthopedic Care", ar: "رعاية متخصصة في جراحة العظام" },
+    title: { en: "30 Years of Experience", ar: "خبرة ٣٠ عامًا" },
     description: {
-      en: "Dedicated to diagnosing and treating bone, joint and sports-related conditions.",
-      ar: "تركيز على تشخيص وعلاج حالات العظام والمفاصل والإصابات الرياضية.",
+      en: "Three decades in orthopedic surgery, including work at Nasser Institute, Red Crescent, Agouza and Al Haram hospitals.",
+      ar: "ثلاثة عقود في جراحة العظام، منها العمل في مستشفيات معهد ناصر والهلال الأحمر والعجوزة والهرم.",
     },
   },
   {
-    id: "patient",
+    id: "operations",
+    icon: "procedures",
+    title: { en: "Around 6,500 Operations", ar: "حوالي ٦٥٠٠ عملية جراحية" },
+    description: {
+      en: "Extensive surgical experience behind every recommendation, including the decision not to operate.",
+      ar: "خبرة جراحية واسعة وراء كل توصية، بما فيها قرار عدم اللجوء للجراحة.",
+    },
+  },
+  {
+    id: "education",
+    icon: "graduation",
+    title: { en: "Kasr Al Ainy Graduate", ar: "خريج قصر العيني" },
+    description: {
+      en: "Medical education at the Faculty of Medicine, Cairo University (Kasr Al Ainy).",
+      ar: "درس الطب في كلية طب قصر العيني – جامعة القاهرة.",
+    },
+  },
+  {
+    id: "consultation",
     icon: "patient",
-    title: { en: "Patient-Centered Care", ar: "رعاية تتمحور حول المريض" },
+    title: { en: "Unhurried Consultations", ar: "استشارة بدون استعجال" },
     description: {
-      en: "Every treatment plan starts with truly listening to your story and goals.",
-      ar: "تبدأ كل خطة علاجية بالاستماع الحقيقي لقصتك وأهدافك.",
-    },
-  },
-  {
-    id: "technique",
-    icon: "technique",
-    title: { en: "Modern Treatment Techniques", ar: "تقنيات علاجية حديثة" },
-    description: {
-      en: "Minimally invasive and arthroscopic methods for faster, safer recovery.",
-      ar: "أساليب طفيفة التوغل وجراحة المناظير لتعافٍ أسرع وأكثر أمانًا.",
+      en: "Time to listen to your story, examine you properly and answer every question.",
+      ar: "وقت كافٍ للاستماع لحالتك، والكشف بدقة، والإجابة عن كل أسئلتك.",
     },
   },
   {
     id: "plan",
     icon: "plan",
-    title: { en: "Personalized Treatment Plans", ar: "خطط علاج مخصصة" },
+    title: { en: "A Plan Built for Your Case", ar: "خطة علاج تناسب حالتك" },
     description: {
-      en: "No two patients are alike — care is tailored to your body and lifestyle.",
-      ar: "لا يوجد مريضان متشابهان، لذا تُصمَّم الرعاية بما يناسب جسمك وأسلوب حياتك.",
+      en: "Non-surgical options first whenever they can work; surgery when it is truly the better choice.",
+      ar: "العلاج التحفظي أولًا كلما أمكن، والجراحة عندما تكون فعلًا الاختيار الأفضل.",
     },
   },
   {
-    id: "safety",
+    id: "follow-up",
     icon: "safety",
-    title: { en: "Precision and Safety", ar: "الدقة والأمان" },
+    title: { en: "Clear Explanations & Follow-Up", ar: "شرح واضح ومتابعة مستمرة" },
     description: {
-      en: "Rigorous surgical standards and post-operative monitoring at every step.",
-      ar: "معايير جراحية دقيقة ومتابعة حريصة بعد العملية في كل خطوة.",
+      en: "You understand your diagnosis and your recovery plan, with follow-up at every stage.",
+      ar: "تفهم تشخيصك وخطة تعافيك، مع متابعة في كل مرحلة.",
     },
   },
 ];

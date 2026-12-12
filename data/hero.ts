@@ -16,20 +16,20 @@ export interface HeroContent {
 
 export const heroContent: HeroContent = {
   eyebrow: {
-    en: "Orthopedic Surgeon",
-    ar: "جراحة العظام",
+    en: "Consultant Orthopedic Surgeon",
+    ar: "استشاري جراحة العظام",
   },
   headline: {
-    en: "Precise Expertise.. Better Movement",
-    ar: "خبرة دقيقة.. حركة أفضل",
+    en: "30 Years of Orthopedic Expertise",
+    ar: "خبرة ٣٠ عامًا في جراحة العظام",
   },
   headlineAccent: {
-    en: "With the Latest Medical Techniques",
-    ar: "بأحدث التقنيات الطبية",
+    en: "for Joints, Spine & Sports Injuries",
+    ar: "للمفاصل والعمود الفقري وإصابات الملاعب",
   },
   description: {
-    en: "Dr. Ayman El-Tanany provides orthopedic surgical care focused on helping patients regain mobility and return to their daily lives with greater comfort, from diagnosis through recovery.",
-    ar: "رعاية جراحية في العظام مع د. أيمن الطناني، تساعد المريض على استعادة حركته والعودة إلى حياته بشكل أفضل، بدءًا من التشخيص وحتى مرحلة التعافي.",
+    en: "Dr. Ayman El-Tanany is a Kasr Al Ainy–trained consultant with around 6,500 operations behind him. He starts with an accurate diagnosis, explains every option clearly, and recommends surgery only when it is the right choice for you.",
+    ar: "د. أيمن الطناني استشاري جراحة العظام، خريج طب قصر العيني، وأجرى حوالي ٦٥٠٠ عملية جراحية ناجحة. يبدأ بتشخيص دقيق، ويشرح لك كل الاختيارات بوضوح، ولا يرشّح الجراحة إلا عندما تكون الحل الأنسب لحالتك.",
   },
   // A 2800x1600 studio portrait composed for the hero: the doctor stands on
   // the photo side (where the brand overlay is lightest) and the studio

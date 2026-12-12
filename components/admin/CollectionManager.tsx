@@ -371,6 +371,7 @@ export function CollectionManager({
           hasFeatured={hasFeatured}
           otherSlugs={rows.filter((r) => r.id !== editing.id).map((r) => r.slug).filter((s): s is string => typeof s === "string")}
           preview={preview}
+          careKind={table === "conditions" ? "condition" : "service"}
           relation={relation}
           seoHref={seoHref}
           liveHref={liveHref}
@@ -390,6 +391,7 @@ function RowEditor({
   hasFeatured,
   otherSlugs,
   preview,
+  careKind,
   relation,
   seoHref,
   liveHref,
@@ -403,6 +405,8 @@ function RowEditor({
   hasFeatured: boolean;
   otherSlugs: string[];
   preview?: "care" | "article" | "video";
+  /** For the care preview: services and conditions use different pop-up headings. */
+  careKind: "service" | "condition";
   relation?: RelationField;
   seoHref?: string;
   liveHref?: (row: Row) => string | null;
@@ -638,7 +642,7 @@ function RowEditor({
         </div>
       </div>
 
-      {showPreview && preview === "care" && <CarePreview row={values} onClose={() => setShowPreview(false)} />}
+      {showPreview && preview === "care" && <CarePreview row={values} kind={careKind} onClose={() => setShowPreview(false)} />}
       {showPreview && preview === "article" && <ArticlePreview row={values} onClose={() => setShowPreview(false)} />}
       {showPreview && preview === "video" && <VideoPreview row={values} onClose={() => setShowPreview(false)} />}
     </div>

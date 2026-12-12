@@ -33,9 +33,10 @@ function image(row: Row, key: string, altKey: string): MediaImage {
   return { src: resolveMediaUrl(media) ?? PLACEHOLDER, alt: { en: alt.en || text(row, "title_en"), ar: alt.ar || text(row, "title_ar") } };
 }
 
-export function rowToCareItem(row: Row): CareItem {
+export function rowToCareItem(row: Row, kind: CareItem["kind"]): CareItem {
   const ctaLabel = pair(row, "cta_label");
   return {
+    kind,
     id: text(row, "id") || "preview",
     slug: text(row, "slug") || "preview",
     icon: (text(row, "icon") || "knee") as IconName,
@@ -91,8 +92,8 @@ function PreviewFrame({ title, onClose, children }: { title: string; onClose: ()
 const sectionLabel = "mb-2 mt-6 text-xs font-bold uppercase tracking-wider text-white/80";
 
 /** A service or condition: its card, and its pop-up (= its own page). */
-export function CarePreview({ row, onClose }: { row: Row; onClose: () => void }) {
-  const item = rowToCareItem(row);
+export function CarePreview({ row, kind, onClose }: { row: Row; kind: CareItem["kind"]; onClose: () => void }) {
+  const item = rowToCareItem(row, kind);
   return (
     <PreviewFrame title={item.title.en || "Untitled"} onClose={onClose}>
       {(locale) => (

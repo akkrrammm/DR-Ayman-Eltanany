@@ -1,0 +1,28 @@
+<svg width="800" height="640" viewBox="0 0 800 640" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">
+  <defs>
+  <linearGradient id="specialty-spine-placeholder-l-bg" x1="78.6788218175523%" y1="9.042397785550413%" x2="21.321178182447696%" y2="90.9576022144496%">
+    <stop offset="0" stop-color="#f7f5f6" />
+    <stop offset="0.55" stop-color="#fbefeb" />
+    <stop offset="1" stop-color="#ffffff" />
+  </linearGradient>
+  <linearGradient id="specialty-spine-placeholder-l-brand" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0" stop-color="#1c2a54" />
+    <stop offset="1" stop-color="#de633a" />
+  </linearGradient>
+  <radialGradient id="specialty-spine-placeholder-l-glow" cx="50%" cy="35%" r="65%">
+    <stop offset="0" stop-color="#de633a" stop-opacity="0.28" />
+    <stop offset="1" stop-color="#de633a" stop-opacity="0" />
+  </radialGradient></defs>
+  <rect width="800" height="640" fill="url(#specialty-spine-placeholder-l-bg)" />
+  
+  <pattern id="specialty-spine-placeholder-l-dots" width="26" height="26" patternUnits="userSpaceOnUse">
+    <circle cx="2" cy="2" r="1.6" fill="#1c2a54" opacity="0.1" />
+  </pattern>
+  <rect width="800" height="640" fill="url(#specialty-spine-placeholder-l-dots)" />
+  <rect width="800" height="640" fill="url(#specialty-spine-placeholder-l-glow)" />
+  <circle cx="400" cy="300.8" r="192" fill="#ffffff" opacity="0.55" />
+  <circle cx="400" cy="300.8" r="192" fill="none" stroke="url(#specialty-spine-placeholder-l-brand)" stroke-width="2" opacity="0.5" />
+  <g transform="translate(299.2 200) scale(8.4)" fill="url(#specialty-spine-placeholder-l-brand)" stroke="url(#specialty-spine-placeholder-l-brand)" stroke-linecap="round" stroke-linejoin="round" opacity="1"><path d="M12 3v18" fill="none" stroke-width="1.5"/><rect x="9.3" y="4.5" width="5.4" height="2.6" rx="1" fill="none" stroke-width="1.5"/><rect x="9.3" y="9" width="5.4" height="2.6" rx="1" fill="none" stroke-width="1.5"/><rect x="9.3" y="13.5" width="5.4" height="2.6" rx="1" fill="none" stroke-width="1.5"/><rect x="9.3" y="18" width="5.4" height="2.2" rx="1" fill="none" stroke-width="1.5"/></g>
+  <circle cx="688" cy="102.4" r="40" fill="#e89275" opacity="0.35" />
+  <circle cx="80" cy="563.2" r="28.000000000000004" fill="#1c2a54" opacity="0.18" />
+</svg>

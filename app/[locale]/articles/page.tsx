@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { isLocale, type Locale } from "@/lib/i18n/config";
+import { toLocaleHref } from "@/lib/links";
 import { buildPageMetadata, breadcrumbJsonLd, webPageJsonLd } from "@/lib/seo";
 import { getPageSeo, getSeoConfig } from "@/lib/cms/publicSeo";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -28,7 +29,6 @@ export default async function ArticlesPage({ params }: PageProps<"/[locale]/arti
   const { locale: rawLocale } = await params;
   if (!isLocale(rawLocale)) notFound();
   const locale = rawLocale;
-  const localeRoot = `/${locale}`;
 
   const [hero, articles, cta, contactInfo, socialLinks] = await Promise.all([
     getArticlesHero(),
@@ -41,7 +41,7 @@ export default async function ArticlesPage({ params }: PageProps<"/[locale]/arti
   // The most recently published article leads the page as the large,
   // editorial feature; everything else fills the grid beneath it.
   const [mainArticle, ...restArticles] = [...articles].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
-  const otherArticles = restArticles.slice(0, 6);
+  const otherArticles = restArticles;
 
   const [seo, seoConfig] = await Promise.all([getPageSeo("articles"), getSeoConfig()]);
 
@@ -51,8 +51,8 @@ export default async function ArticlesPage({ params }: PageProps<"/[locale]/arti
       <Hero
         locale={locale}
         content={hero.content}
-        primaryCta={{ label: hero.primaryCta.label, href: `${localeRoot}${hero.primaryCta.url}` }}
-        secondaryCta={{ label: hero.secondaryCta.label, href: `${localeRoot}${hero.secondaryCta.url}` }}
+        primaryCta={{ label: hero.primaryCta.label, href: toLocaleHref(locale, hero.primaryCta.url) }}
+        secondaryCta={{ label: hero.secondaryCta.label, href: toLocaleHref(locale, hero.secondaryCta.url) }}
         contactInfo={contactInfo}
         socialLinks={socialLinks}
       />
