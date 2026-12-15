@@ -103,7 +103,8 @@ export interface ItemSeoDefaults {
   imageUrl: string;
 }
 
-const itemTitle = (title: Localized, siteName: string): Localized => ({ en: `${title.en} | ${siteName}`, ar: `${title.ar} | ${siteName}` });
+/** "{title} | {siteName}" — the same pattern every item type's SEO title uses. */
+export const itemTitle = (title: Localized, siteName: string): Localized => ({ en: `${title.en} | ${siteName}`, ar: `${title.ar} | ${siteName}` });
 
 async function itemSeo(
   label: string,

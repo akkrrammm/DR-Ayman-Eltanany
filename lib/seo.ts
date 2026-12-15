@@ -275,6 +275,41 @@ export function articleJsonLd(
   };
 }
 
+export function videoObjectJsonLd(
+  config: SeoConfig,
+  locale: Locale,
+  path: string,
+  input: {
+    name: string;
+    description: string;
+    thumbnailUrl: string;
+    uploadDate: string;
+    /** ISO 8601 ("PT3M45S") — omit rather than pass a fabricated value. */
+    duration?: string;
+    /** The video file itself, when one has been uploaded. */
+    contentUrl?: string;
+    /** A YouTube/Vimeo embed URL, when the video plays from there instead. */
+    embedUrl?: string;
+  }
+): JsonLdObject {
+  const url = absoluteUrl(config, localizedPath(locale, path));
+  return {
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    "@id": `${url}#video`,
+    url,
+    name: input.name,
+    description: input.description,
+    thumbnailUrl: [input.thumbnailUrl],
+    uploadDate: input.uploadDate,
+    inLanguage: localeTag[locale],
+    ...(input.duration ? { duration: input.duration } : {}),
+    ...(input.contentUrl ? { contentUrl: input.contentUrl } : {}),
+    ...(input.embedUrl ? { embedUrl: input.embedUrl } : {}),
+    isPartOf: { "@id": `${config.siteUrl}/#website` },
+  };
+}
+
 export function medicalItemJsonLd(
   config: SeoConfig,
   locale: Locale,

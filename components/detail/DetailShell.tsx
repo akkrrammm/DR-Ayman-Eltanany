@@ -15,21 +15,25 @@ interface DetailShellProps {
   /** The trail between Home and this page, e.g. Services. */
   trail: { name: string; href: string }[];
   title: string;
-  image: MediaImage;
+  /** The hero image. Omit when passing `media` instead. */
+  image?: MediaImage;
+  /** Replaces the plain hero image with custom content — e.g. a playable
+   *  video thumbnail on a video's own page. `image` is ignored when set. */
+  media?: ReactNode;
   /** Drawn over the image, bottom-start (an icon badge). */
   imageBadge?: ReactNode;
   /** Small line above the title (category, date...). */
   meta?: ReactNode;
-  back: { href: string; label: UiLabelKey };
+  back?: { href: string; label: UiLabelKey };
   children: ReactNode;
 }
 
 /**
  * The page version of a pop-up: same glass card, same image treatment, same
- * typography — at a full URL of its own, so each service, condition and
- * article can be found, shared and indexed.
+ * typography — at a full URL of its own, so each service, condition,
+ * article and video can be found, shared and indexed.
  */
-export function DetailShell({ locale, trail, title, image, imageBadge, meta, back, children }: DetailShellProps) {
+export function DetailShell({ locale, trail, title, image, media, imageBadge, meta, back, children }: DetailShellProps) {
   const crumbs = [{ name: HOME_BREADCRUMB_LABEL[locale], href: `/${locale}` }, ...trail];
   return (
     <section className="px-4 pb-8 pt-10 sm:px-6 sm:pt-14 lg:px-8" data-band="plain">
@@ -53,8 +57,14 @@ export function DetailShell({ locale, trail, title, image, imageBadge, meta, bac
         <Reveal scale>
           <GlassCard as="article" hover={false} className="mt-6 overflow-hidden p-0">
             <div className="relative aspect-[16/9] w-full overflow-hidden">
-              <Image src={image.src} alt={image.alt[locale]} fill priority sizes="(min-width: 768px) 48rem, 100vw" className="object-cover" style={image.position ? { objectPosition: image.position } : undefined} />
-              <div className="absolute inset-0 bg-gradient-to-t from-brand-navy/45 via-brand-navy/5 to-transparent" />
+              {media ? (
+                media
+              ) : image ? (
+                <>
+                  <Image src={image.src} alt={image.alt[locale]} fill priority sizes="(min-width: 768px) 48rem, 100vw" className="object-cover" style={image.position ? { objectPosition: image.position } : undefined} />
+                  <div className="absolute inset-0 bg-gradient-to-t from-brand-navy/45 via-brand-navy/5 to-transparent" />
+                </>
+              ) : null}
               {imageBadge && <div className="absolute bottom-4 start-4">{imageBadge}</div>}
             </div>
             <div className="p-6 sm:p-10">
@@ -65,10 +75,12 @@ export function DetailShell({ locale, trail, title, image, imageBadge, meta, bac
           </GlassCard>
         </Reveal>
 
-        <Link href={back.href} className="mt-6 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-brand-accent-strong hover:text-brand-navy">
-          <Icon name="arrow" className="h-4 w-4 rotate-180 rtl:rotate-0" />
-          <UiText k={back.label} locale={locale} />
-        </Link>
+        {back && (
+          <Link href={back.href} className="mt-6 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-brand-accent-strong hover:text-brand-navy">
+            <Icon name="arrow" className="h-4 w-4 rotate-180 rtl:rotate-0" />
+            <UiText k={back.label} locale={locale} />
+          </Link>
+        )}
       </div>
     </section>
   );

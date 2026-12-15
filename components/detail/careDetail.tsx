@@ -76,7 +76,7 @@ export async function CareDetailPage({ kind, rawLocale, slug }: { kind: CareKind
         imageBadge={<IconBadge icon={item.icon} />}
         back={{ href: `/${locale}/services`, label: "back_to_services" }}
       >
-        <CareItemBody item={item} locale={locale} />
+        <CareItemBody item={item} locale={locale} headingLevel="h2" />
       </DetailShell>
       <CTASection locale={locale} content={cta} />
     </>

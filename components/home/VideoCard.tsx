@@ -13,6 +13,7 @@ export function VideoCard({ video, locale }: { video: VideoItem; locale: Locale 
         imageSizes="(min-width: 1024px) 33vw, 50vw"
         durationLabel={video.duration}
         aspectRatio="portrait"
+        href={`/${locale}/videos/${video.slug}`}
       />
       {/* Phones show two videos per row: category and title only; the description joins from sm up. */}
       <div className="flex flex-1 flex-col px-1.5 pb-2 pt-3 sm:p-4">

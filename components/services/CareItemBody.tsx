@@ -17,11 +17,11 @@ function Paragraphs({ items }: { items: string[] }) {
   );
 }
 
-function BlockHeading({ k, locale }: { k: UiLabelKey; locale: Locale }) {
+function BlockHeading({ k, locale, as: Tag = "h3" }: { k: UiLabelKey; locale: Locale; as?: "h2" | "h3" }) {
   return (
-    <h3 className="text-xs font-bold uppercase tracking-wider text-brand-navy">
+    <Tag className="text-xs font-bold uppercase tracking-wider text-brand-navy">
       <UiText k={k} locale={locale} />
-    </h3>
+    </Tag>
   );
 }
 
@@ -29,8 +29,12 @@ function BlockHeading({ k, locale }: { k: UiLabelKey; locale: Locale }) {
  * Everything below the image in a service's or condition's pop-up — and the
  * body of its own page. All of it comes from the CMS (Content → Services /
  * Conditions); optional blocks stay hidden until they have content.
+ *
+ * `headingLevel` picks the tag for these section labels: the pop-up (whose
+ * own title is an `h2`) keeps the default `h3`; the full page (whose title
+ * is an `h1`) passes `h2` so the page's heading order never skips a level.
  */
-export function CareItemBody({ item, locale }: { item: CareItem; locale: Locale }) {
+export function CareItemBody({ item, locale, headingLevel = "h3" }: { item: CareItem; locale: Locale; headingLevel?: "h2" | "h3" }) {
   const treatment = item.treatment[locale];
   const additional = item.additional[locale];
 
@@ -46,7 +50,7 @@ export function CareItemBody({ item, locale }: { item: CareItem; locale: Locale 
 
       {item.benefits[locale].length > 0 && (
         <div className="mt-8">
-          <BlockHeading k={item.kind === "condition" ? "symptoms_heading" : "key_benefits"} locale={locale} />
+          <BlockHeading k={item.kind === "condition" ? "symptoms_heading" : "key_benefits"} locale={locale} as={headingLevel} />
           <ul className="mt-4 space-y-3">
             {item.benefits[locale].map((benefit, index) => (
               <li key={index} className="flex items-start gap-3 text-sm leading-relaxed text-brand-ink-soft">
@@ -62,7 +66,7 @@ export function CareItemBody({ item, locale }: { item: CareItem; locale: Locale 
 
       {treatment.length > 0 && (
         <div className="mt-8">
-          <BlockHeading k="treatment_info" locale={locale} />
+          <BlockHeading k="treatment_info" locale={locale} as={headingLevel} />
           <div className="mt-4">
             <Paragraphs items={treatment} />
           </div>
@@ -71,7 +75,7 @@ export function CareItemBody({ item, locale }: { item: CareItem; locale: Locale 
 
       {additional.length > 0 && (
         <div className="mt-8">
-          <BlockHeading k="additional_info" locale={locale} />
+          <BlockHeading k="additional_info" locale={locale} as={headingLevel} />
           <div className="mt-4">
             <Paragraphs items={additional} />
           </div>
@@ -80,7 +84,7 @@ export function CareItemBody({ item, locale }: { item: CareItem; locale: Locale 
 
       {item.related.length > 0 && (
         <div className="mt-8">
-          <BlockHeading k={item.related[0].kind === "condition" ? "related_conditions" : "related_services"} locale={locale} />
+          <BlockHeading k={item.related[0].kind === "condition" ? "related_conditions" : "related_services"} locale={locale} as={headingLevel} />
           <ul className="mt-4 flex flex-wrap gap-2">
             {item.related.map((related) => (
               <li key={`${related.kind}-${related.slug}`}>
