@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import { DetailShell } from "@/components/detail/DetailShell";
 import { NO_ITEMS_SLUG } from "@/components/detail/careDetail";
@@ -82,15 +83,33 @@ export default async function VideoPage({ params }: PageProps<"/[locale]/videos/
         locale={locale}
         trail={[{ name: videosLabel, href: `/${locale}/videos` }]}
         title={video.title[locale]}
+        mediaAspect="aspect-[4/5] sm:aspect-[16/9]"
         media={
-          <VideoThumbnail
-            video={{ poster: video.thumbnail, src: video.src, externalUrl: video.externalUrl }}
-            title={video.title}
-            locale={locale}
-            imageSizes="(min-width: 768px) 48rem, 100vw"
-            durationLabel={video.duration}
-            priority
-          />
+          // The videos are vertical (9:16): show the cover whole, centred on a
+          // blurred copy of itself, rather than cropping it to the 16:9 frame.
+          <div className="absolute inset-0 flex items-center justify-center overflow-hidden bg-brand-navy">
+            <Image
+              src={video.thumbnail.src}
+              alt=""
+              aria-hidden="true"
+              fill
+              sizes="(min-width: 768px) 48rem, 100vw"
+              className="scale-125 object-cover opacity-70 blur-2xl"
+            />
+            <div className="absolute inset-0 bg-brand-navy/30" />
+            <div className="relative aspect-[9/16] h-[88%]">
+              <VideoThumbnail
+                video={{ poster: video.thumbnail, src: video.src, externalUrl: video.externalUrl }}
+                title={video.title}
+                locale={locale}
+                aspectRatio="portrait"
+                className="shadow-glass-lg"
+                imageSizes="(min-width: 768px) 15rem, 50vw"
+                durationLabel={video.duration}
+                priority
+              />
+            </div>
+          </div>
         }
         meta={
           video.category[locale] ? (

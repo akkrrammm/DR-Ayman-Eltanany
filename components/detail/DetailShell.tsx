@@ -20,6 +20,9 @@ interface DetailShellProps {
   /** Replaces the plain hero image with custom content — e.g. a playable
    *  video thumbnail on a video's own page. `image` is ignored when set. */
   media?: ReactNode;
+  /** The hero frame's shape (Tailwind aspect classes). 16:9 unless set — e.g.
+   *  taller on phones for a vertical video. */
+  mediaAspect?: string;
   /** Drawn over the image, bottom-start (an icon badge). */
   imageBadge?: ReactNode;
   /** Small line above the title (category, date...). */
@@ -33,7 +36,7 @@ interface DetailShellProps {
  * typography — at a full URL of its own, so each service, condition,
  * article and video can be found, shared and indexed.
  */
-export function DetailShell({ locale, trail, title, image, media, imageBadge, meta, back, children }: DetailShellProps) {
+export function DetailShell({ locale, trail, title, image, media, mediaAspect = "aspect-[16/9]", imageBadge, meta, back, children }: DetailShellProps) {
   const crumbs = [{ name: HOME_BREADCRUMB_LABEL[locale], href: `/${locale}` }, ...trail];
   return (
     <section className="px-4 pb-8 pt-10 sm:px-6 sm:pt-14 lg:px-8" data-band="plain">
@@ -56,7 +59,7 @@ export function DetailShell({ locale, trail, title, image, media, imageBadge, me
 
         <Reveal scale>
           <GlassCard as="article" hover={false} className="mt-6 overflow-hidden p-0">
-            <div className="relative aspect-[16/9] w-full overflow-hidden">
+            <div className={`relative ${mediaAspect} w-full overflow-hidden`}>
               {media ? (
                 media
               ) : image ? (
