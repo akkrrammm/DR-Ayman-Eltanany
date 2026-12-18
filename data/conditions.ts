@@ -24,8 +24,8 @@ export const conditionSeeds: CareItemSeed[] = [
       ar: "من خشونة الغضروف للإصابات، ألم الركبة أسبابه كتير، ومعرفة السبب الصح هي اللي بتحدد العلاج الصح.",
     },
     image: {
-      src: "/images/conditions/condition-knee-placeholder.svg",
-      alt: { en: "Knee pain illustration", ar: "رسم توضيحي لألم الركبة" },
+      src: "/images/conditions/knee-pain.webp",
+      alt: { en: "Hands holding a painful knee", ar: "يدان تمسكان ركبة تؤلم صاحبها" },
     },
     details: {
       en: [
@@ -89,8 +89,8 @@ export const conditionSeeds: CareItemSeed[] = [
       ar: "من أكتر أسباب الكشف عند دكتور العظام، وغالبًا بيتعالج من غير جراحة لما السبب يكون واضح.",
     },
     image: {
-      src: "/images/conditions/condition-back-placeholder.svg",
-      alt: { en: "Lower back pain illustration", ar: "رسم توضيحي لألم أسفل الظهر" },
+      src: "/images/conditions/lower-back-pain.webp",
+      alt: { en: "A man holding his lower back in pain", ar: "رجل يمسك أسفل ظهره من الألم" },
     },
     details: {
       en: [
@@ -156,8 +156,8 @@ export const conditionSeeds: CareItemSeed[] = [
       ar: "لما الغضروف يضغط على عصب، الألم ممكن ينزل على الرجل أو الدراع. وأغلب الحالات بتتحسن من غير جراحة.",
     },
     image: {
-      src: "/images/conditions/condition-disc-placeholder.svg",
-      alt: { en: "Slipped disc illustration", ar: "رسم توضيحي للانزلاق الغضروفي" },
+      src: "/images/conditions/disc-herniation-sciatica.webp",
+      alt: { en: "MRI images of the spine", ar: "صور رنين مغناطيسي للعمود الفقري" },
     },
     details: {
       en: [
@@ -221,8 +221,8 @@ export const conditionSeeds: CareItemSeed[] = [
       ar: "ألم الرقبة وتيبّسها بسبب القوام أو المجهود أو العمود الفقري نفسه، وإمتى يحتاج متخصص.",
     },
     image: {
-      src: "/images/conditions/condition-neck-placeholder.svg",
-      alt: { en: "Neck pain illustration", ar: "رسم توضيحي لألم الرقبة" },
+      src: "/images/conditions/neck-pain.webp",
+      alt: { en: "A man holding the back of his neck in pain", ar: "رجل يمسك رقبته من الألم" },
     },
     details: {
       en: [
@@ -286,8 +286,8 @@ export const conditionSeeds: CareItemSeed[] = [
       ar: "ألم أو تيبّس لما ترفع دراعك، بسبب مشكلة في الأوتار، أو إصابة، أو تجمد الكتف.",
     },
     image: {
-      src: "/images/conditions/condition-shoulder-placeholder.svg",
-      alt: { en: "Shoulder pain illustration", ar: "رسم توضيحي لألم الكتف" },
+      src: "/images/conditions/shoulder-pain.webp",
+      alt: { en: "A man holding his painful shoulder", ar: "رجل يمسك كتفه من الألم" },
     },
     details: {
       en: [
@@ -353,8 +353,8 @@ export const conditionSeeds: CareItemSeed[] = [
       ar: "ألم في الحوض أو أعلى الفخذ أو الأُربية بيأثر على المشي والقعدة والنوم، وأسبابه الكتير.",
     },
     image: {
-      src: "/images/conditions/condition-hip-placeholder.svg",
-      alt: { en: "Hip pain illustration", ar: "رسم توضيحي لألم الحوض" },
+      src: "/images/conditions/hip-pain.webp",
+      alt: { en: "Anatomical model of the pelvis and hip joints", ar: "نموذج تشريحي لعظام الحوض ومفصل الفخذ" },
     },
     details: {
       en: [
@@ -418,8 +418,8 @@ export const conditionSeeds: CareItemSeed[] = [
       ar: "مفاصل بتوجع أو متيبسة أو وارمة بسبب التآكل أو الالتهاب، وبتتعالج بخطة طويلة المدى بتحافظ على الحركة.",
     },
     image: {
-      src: "/images/conditions/condition-joint-placeholder.svg",
-      alt: { en: "Arthritis and joint pain illustration", ar: "رسم توضيحي للخشونة وآلام المفاصل" },
+      src: "/images/conditions/arthritis-joint-pain.webp",
+      alt: { en: "Anatomical model of the knee joint", ar: "نموذج تشريحي لمفصل الركبة" },
     },
     details: {
       en: [
@@ -485,8 +485,8 @@ export const conditionSeeds: CareItemSeed[] = [
       ar: "إصابات التواء الركبة زي قطع الرباط الصليبي والغضروف الهلالي، منتشرة في الرياضة ومهم تتشخص بدري.",
     },
     image: {
-      src: "/images/conditions/condition-sports-placeholder.svg",
-      alt: { en: "Knee ligament and meniscus injury illustration", ar: "رسم توضيحي لإصابات أربطة الركبة والغضروف الهلالي" },
+      src: "/images/conditions/ligament-meniscus-injuries.webp",
+      alt: { en: "A football player receiving care for a knee injury on the pitch", ar: "لاعب كرة قدم يتلقى الإسعاف لإصابة في الركبة داخل الملعب" },
     },
     details: {
       en: [

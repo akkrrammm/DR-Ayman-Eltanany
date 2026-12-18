@@ -28,8 +28,8 @@ export const specialtySeeds: CareItemSeed[] = [
       ar: "تشخيص وعلاج لمشكلات العظام والمفاصل، من الكسور والإصابات لحد الحالات اللي بتعطّل حركتك اليومية.",
     },
     image: {
-      src: "/images/specialties/specialty-fracture-placeholder.svg",
-      alt: { en: "Orthopedic surgery illustration of a bone", ar: "رسم توضيحي لعظمة يرمز لجراحة العظام" },
+      src: "/images/specialties/orthopedic-surgery.webp",
+      alt: { en: "Reviewing an X-ray of the leg bones", ar: "مراجعة صورة أشعة سينية لعظام الساق" },
     },
     details: {
       en: [
@@ -93,8 +93,8 @@ export const specialtySeeds: CareItemSeed[] = [
       ar: "علاج الركبة والحوض والكتف لما يكون فيها ألم أو تيبّس أو تلف، من العلاج غير الجراحي للجراحة لما تكون مطلوبة.",
     },
     image: {
-      src: "/images/specialties/specialty-joint-placeholder.svg",
-      alt: { en: "Joint surgery illustration", ar: "رسم توضيحي لجراحة المفاصل" },
+      src: "/images/specialties/joint-surgery.webp",
+      alt: { en: "Gloved hands performing a knee arthroscopy", ar: "منظار جراحي على الركبة أثناء العملية" },
     },
     details: {
       en: [
@@ -158,8 +158,8 @@ export const specialtySeeds: CareItemSeed[] = [
       ar: "علاج آلام الظهر والرقبة والانزلاق الغضروفي وعرق النسا، والجراحة بس للحالات اللي فعلًا محتاجاها.",
     },
     image: {
-      src: "/images/specialties/specialty-spine-placeholder.svg",
-      alt: { en: "Spine surgery illustration of the vertebrae", ar: "رسم توضيحي لفقرات العمود الفقري" },
+      src: "/images/specialties/spine-surgery.webp",
+      alt: { en: "A surgical team at work in the operating room", ar: "فريق جراحي أثناء العمل في غرفة العمليات" },
     },
     details: {
       en: [
@@ -225,8 +225,8 @@ export const specialtySeeds: CareItemSeed[] = [
       ar: "تشخيص وعلاج دقيق لإصابات الأربطة والغضروف الهلالي والعضلات والأوتار، مع خطة آمنة للرجوع للملعب.",
     },
     image: {
-      src: "/images/specialties/specialty-sports-placeholder.svg",
-      alt: { en: "Sports injuries illustration", ar: "رسم توضيحي لإصابات الملاعب" },
+      src: "/images/specialties/sports-injuries.webp",
+      alt: { en: "A football player holding her injured knee on the pitch", ar: "لاعبة كرة قدم تمسك ركبتها المصابة في الملعب" },
     },
     details: {
       en: [
@@ -290,8 +290,8 @@ export const specialtySeeds: CareItemSeed[] = [
       ar: "تشخيص وعلاج الآلام والمشكلات المزمنة في العظام والعضلات والأوتار والأربطة.",
     },
     image: {
-      src: "/images/specialties/specialty-orthopedic-placeholder.svg",
-      alt: { en: "Musculoskeletal conditions illustration", ar: "رسم توضيحي لأمراض الجهاز العضلي الهيكلي" },
+      src: "/images/specialties/musculoskeletal-conditions.webp",
+      alt: { en: "Kinesiology tape applied across a patient's back and shoulder", ar: "شريط علاجي لاصق على ظهر وكتف مريض" },
     },
     details: {
       en: [
@@ -355,8 +355,8 @@ export const specialtySeeds: CareItemSeed[] = [
       ar: "استشارة وافية تفهم فيها مشكلتك، وتتراجع فيها أشعتك، وتتفق فيها على خطة علاج واضحة.",
     },
     image: {
-      src: "/images/specialties/specialty-consultation-placeholder.svg",
-      alt: { en: "Orthopedic consultation and treatment plan illustration", ar: "رسم توضيحي لاستشارة العظام وخطة العلاج" },
+      src: "/images/specialties/orthopedic-consultation.webp",
+      alt: { en: "Notes being written on a clipboard during a consultation", ar: "تدوين الملاحظات أثناء الكشف" },
     },
     details: {
       en: [

@@ -51,8 +51,8 @@ Two places to enter content:
 | Published research, if any | Hidden while empty | [data/research.ts](data/research.ts) | Content → Research Papers |
 | Gallery photos, 3:4 | Hidden while empty | [data/doctorGallery.ts](data/doctorGallery.ts) | Content → Doctor Gallery |
 | Introduction video (its cover is already set) | Shows "coming soon" on play | [data/doctorIntro.ts](data/doctorIntro.ts) | Pages → Home |
-| The 11 videos, with 9:16 covers and durations | Titles and descriptions are written; each shows "coming soon" | [data/videos.ts](data/videos.ts) | Content → Videos |
-| Photos for services, conditions and articles, 4:3 | On-brand illustrations | [data/specialties.ts](data/specialties.ts), [data/conditions.ts](data/conditions.ts), [data/articles.ts](data/articles.ts) | Content → each |
+| The 11 videos, with durations | Titles and descriptions are written; each shows "coming soon". The covers are stock photos in the brand grade (the "Meet the doctor" cover is his own portrait) | [data/videos.ts](data/videos.ts) | Content → Videos |
+| The clinic's own photos for services, conditions and articles, 4:3 (optional) | Free-licence Pexels stock photos in the brand grade, one per card. They illustrate the topic and don't show the doctor, his patients or his clinics. Sources: [docs/IMAGE-CREDITS.md](docs/IMAGE-CREDITS.md) | [data/specialties.ts](data/specialties.ts), [data/conditions.ts](data/conditions.ts), [data/articles.ts](data/articles.ts) | Content → each |
 | Logo | Typographic name; the icons in `public/` are stand-ins | `public/` | Settings → Website → Logo; SEO → Global SEO → Favicon |
 
 ## 3. Copy to review and approve

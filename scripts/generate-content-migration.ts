@@ -55,28 +55,24 @@ const videoId = (index: number) => uuid("34000000", index + 1);
 const articleId = (index: number) => uuid("35000000", index + 1);
 const trustId = (index: number) => uuid("36000000", index + 1);
 
-/** Bundled image path → media row id. New illustrations get rows of their own below. */
-const NEW_MEDIA: { id: number; path: string; category: "services" | "conditions"; alt: Localized }[] = [
-  { id: 70, path: "/images/specialties/specialty-orthopedic-placeholder.svg", category: "services", alt: { en: "Musculoskeletal conditions illustration", ar: "رسم توضيحي لأمراض الجهاز العضلي الهيكلي" } },
-  { id: 71, path: "/images/specialties/specialty-spine-placeholder.svg", category: "services", alt: { en: "Spine surgery illustration of the vertebrae", ar: "رسم توضيحي لفقرات العمود الفقري" } },
-  { id: 72, path: "/images/specialties/specialty-fracture-placeholder.svg", category: "services", alt: { en: "Orthopedic surgery illustration of a bone", ar: "رسم توضيحي لعظمة يرمز لجراحة العظام" } },
-  { id: 73, path: "/images/specialties/specialty-consultation-placeholder.svg", category: "services", alt: { en: "Orthopedic consultation and treatment plan illustration", ar: "رسم توضيحي لاستشارة العظام وخطة العلاج" } },
-  { id: 74, path: "/images/conditions/condition-hip-placeholder.svg", category: "conditions", alt: { en: "Hip pain illustration", ar: "رسم توضيحي لألم الحوض" } },
-  { id: 75, path: "/images/conditions/condition-disc-placeholder.svg", category: "conditions", alt: { en: "Slipped disc illustration", ar: "رسم توضيحي للانزلاق الغضروفي" } },
+/**
+ * The card photos bundled with the site (docs/IMAGE-CREDITS.md): one media row
+ * each, numbered from 80 in /data order. Cards are 1400×1050 (4:3) and video
+ * covers 720×1280 (9:16).
+ */
+type PhotoCategory = "services" | "conditions" | "articles" | "videos";
+const PHOTO_SOURCES: [PhotoCategory, { src: string; alt: Localized }][] = [
+  ...specialtySeeds.map((s) => ["services", s.image] as [PhotoCategory, { src: string; alt: Localized }]),
+  ...conditionSeeds.map((s) => ["conditions", s.image] as [PhotoCategory, { src: string; alt: Localized }]),
+  ...articleSeeds.map((s) => ["articles", s.image] as [PhotoCategory, { src: string; alt: Localized }]),
+  ...videos.map((v) => ["videos", v.thumbnail] as [PhotoCategory, { src: string; alt: Localized }]),
 ];
-const MEDIA_BY_PATH = new Map<string, string>([
-  ["/images/specialties/specialty-joint-placeholder.svg", uuid("20000000", 13)],
-  ["/images/specialties/specialty-sports-placeholder.svg", uuid("20000000", 14)],
-  ["/images/conditions/condition-knee-placeholder.svg", uuid("20000000", 20)],
-  ["/images/conditions/condition-back-placeholder.svg", uuid("20000000", 21)],
-  ["/images/conditions/condition-shoulder-placeholder.svg", uuid("20000000", 22)],
-  ["/images/conditions/condition-neck-placeholder.svg", uuid("20000000", 23)],
-  ["/images/conditions/condition-joint-placeholder.svg", uuid("20000000", 24)],
-  ["/images/conditions/condition-sports-placeholder.svg", uuid("20000000", 25)],
-  ...NEW_MEDIA.map((m) => [m.path, uuid("20000000", m.id)] as [string, string]),
-]);
-/** The seeded video covers, in the seed's order (0012 / 0019). */
-const VIDEO_COVER_IDS = [40, 41, 42, 43, 44, 45, 46, 47, 48, 57, 58];
+const PHOTO_MEDIA = PHOTO_SOURCES.map(([category, image], index) => {
+  if (!image.src.endsWith(".webp")) throw new Error(`Expected a bundled photo, got ${image.src}`);
+  const [width, height] = category === "videos" ? [720, 1280] : [1400, 1050];
+  return { id: 80 + index, path: image.src, category, alt: image.alt, width, height };
+});
+const MEDIA_BY_PATH = new Map<string, string>(PHOTO_MEDIA.map((m) => [m.path, uuid("20000000", m.id)]));
 
 function mediaId(path: string): string {
   const id = MEDIA_BY_PATH.get(path);
@@ -154,14 +150,17 @@ emit(
 // --- Media ------------------------------------------------------------------------
 emit(
   "-- ---------------------------------------------------------------------------",
-  "-- Media: card illustrations for the new topics (bundled with the site)",
+  "-- Media: the card photos and video covers (bundled with the site; free-",
+  "-- licence Pexels photos in the brand grade — see docs/IMAGE-CREDITS.md)",
   "-- ---------------------------------------------------------------------------",
   "insert into public.media (id, external_url, file_name, mime_type, kind, category, alt_text_en, alt_text_ar, width, height) values",
-  NEW_MEDIA.map(
+  PHOTO_MEDIA.map(
     (m) =>
-      `  (${uuid("20000000", m.id)}, ${q(m.path)}, ${q(m.path.split("/").pop()!)}, 'image/svg+xml', 'image', '${m.category}', ${q(m.alt.en)}, ${q(m.alt.ar)}, 800, 640)`,
+      `  (${uuid("20000000", m.id)}, ${q(m.path)}, ${q(m.path.split("/").pop()!)}, 'image/webp', 'image', '${m.category}', ${q(m.alt.en)}, ${q(m.alt.ar)}, ${m.width}, ${m.height})`,
   ).join(",\n"),
-  "on conflict (id) do nothing;",
+  "on conflict (id) do update set external_url = excluded.external_url, file_name = excluded.file_name,",
+  "  mime_type = excluded.mime_type, category = excluded.category, alt_text_en = excluded.alt_text_en,",
+  "  alt_text_ar = excluded.alt_text_ar, width = excluded.width, height = excluded.height;",
   "",
 );
 
@@ -512,11 +511,11 @@ videos.forEach((video, index) => {
     "  cover_media_id, cover_alt_en, cover_alt_ar, duration_label, display_order, is_active, is_featured, published_at)",
     `values (${videoId(index)}, ${q(video.slug)}, ${q(video.title.en)}, ${q(video.title.ar)},`,
     `  ${q(video.description.en)}, ${q(video.description.ar)}, ${q(video.category.en)}, ${q(video.category.ar)},`,
-    `  ${uuid("20000000", VIDEO_COVER_IDS[index])}, ${q(video.thumbnail.alt.en)}, ${q(video.thumbnail.alt.ar)}, null, ${index + 1}, true, ${bool(video.featured)}, ${q(video.publishedAt)})`,
+    `  ${mediaId(video.thumbnail.src)}, ${q(video.thumbnail.alt.en)}, ${q(video.thumbnail.alt.ar)}, null, ${index + 1}, true, ${bool(video.featured)}, ${q(video.publishedAt)})`,
     "on conflict (id) do update set slug = excluded.slug, title_en = excluded.title_en, title_ar = excluded.title_ar,",
     "  description_en = excluded.description_en, description_ar = excluded.description_ar,",
     "  category_en = excluded.category_en, category_ar = excluded.category_ar,",
-    "  cover_alt_en = excluded.cover_alt_en, cover_alt_ar = excluded.cover_alt_ar,",
+    "  cover_media_id = excluded.cover_media_id, cover_alt_en = excluded.cover_alt_en, cover_alt_ar = excluded.cover_alt_ar,",
     "  display_order = excluded.display_order, is_active = true, is_featured = excluded.is_featured, published_at = excluded.published_at;",
   );
 });
