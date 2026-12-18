@@ -13,8 +13,8 @@ export const finalCtaContent: CtaContent = {
     ar: "ماتسيبش الألم يتحكم في يومك",
   },
   description: {
-    en: "Book a consultation with Dr. Ayman El-Tanany in Madinaty or Shibin El Qanater and leave with a clear diagnosis and a plan you understand.",
-    ar: "احجز استشارتك مع د. أيمن الطناني في مدينتي أو شبين القناطر، واخرج بتشخيص واضح وخطة علاج فاهمها.",
+    en: "Book a consultation with Dr. Ayman El-Tanany at one of his two clinics in Madinaty and leave with a clear diagnosis and a plan you understand.",
+    ar: "احجز استشارتك مع د. أيمن الطناني في إحدى عيادتيه بمدينتي، واخرج بتشخيص واضح وخطة علاج فاهمها.",
   },
 };
 

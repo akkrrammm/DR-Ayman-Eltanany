@@ -25,7 +25,7 @@ async function findItem(kind: CareKind, slug: string): Promise<CareItem | undefi
 }
 
 async function seoFor(kind: CareKind, item: CareItem) {
-  const defaults = { title: item.seo?.title ?? item.title, description: item.seo?.description ?? item.description, imageUrl: item.image.src };
+  const defaults = { title: item.title, fullTitle: item.seo?.title, description: item.seo?.description ?? item.description, imageUrl: item.image.src };
   return kind === "service" ? getServiceSeo(item.id, defaults) : getConditionSeo(item.id, defaults);
 }
 

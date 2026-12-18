@@ -99,6 +99,11 @@ export const getPageSeo = cache(async (path: PublicPath): Promise<SeoValues> => 
 
 export interface ItemSeoDefaults {
   title: Localized;
+  /**
+   * A complete search title with the brand already in it (the bundled /data
+   * `seo.title`), used as given. Without one, the brand is added to `title`.
+   */
+  fullTitle?: Localized;
   description: Localized;
   imageUrl: string;
 }
@@ -126,7 +131,7 @@ async function itemSeo(
 ): Promise<SeoValues> {
   const config = await getSeoConfig();
   const base: SeoValues = {
-    title: itemTitle(defaults.title, config.siteName),
+    title: defaults.fullTitle ?? itemTitle(defaults.title, config.siteName),
     description: defaults.description,
     ogImageUrl: defaults.imageUrl,
     isIndexed: true,

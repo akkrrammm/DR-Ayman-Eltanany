@@ -5,8 +5,8 @@ export const careerIntro = {
   eyebrow: { en: "The Journey", ar: "المسيرة المهنية" } satisfies Localized,
   title: { en: "A Career Built on Experience", ar: "مسيرة بُنيت على الخبرة" } satisfies Localized,
   description: {
-    en: "From Kasr Al Ainy, through Nasser Institute, Red Crescent, Agouza and Al Haram hospitals, to two clinics serving patients today.",
-    ar: "من قصر العيني، مرورًا بمستشفيات معهد ناصر والهلال الأحمر والعجوزة والهرم، إلى عيادتين تستقبلان المرضى اليوم.",
+    en: "From Kasr Al Ainy, through Nasser Institute, Red Crescent, Agouza and Al Haram hospitals, to two clinics in Madinaty serving patients today.",
+    ar: "من قصر العيني، مرورًا بمستشفيات معهد ناصر والهلال الأحمر والعجوزة والهرم، إلى عيادتين في مدينتي تستقبلان المرضى اليوم.",
   } satisfies Localized,
 };
 
@@ -64,35 +64,35 @@ export const careerMilestones: CareerMilestone[] = [
   },
   {
     id: "milestone-operations",
-    year: { en: "≈ 6,500", ar: "≈ ٦٥٠٠" },
+    year: { en: "15,000+", ar: "١٥٬٠٠٠+" },
     icon: "procedures",
     title: { en: "Successful Operations", ar: "عملية جراحية ناجحة" },
     institution: { en: "Across his surgical career", ar: "على مدار مسيرته الجراحية" },
     description: {
-      en: "Around 6,500 operations, each guided by a careful decision about whether surgery was the right choice.",
-      ar: "حوالي ٦٥٠٠ عملية، سبق كلًّا منها قرار مدروس بأن الجراحة هي الاختيار الصحيح.",
+      en: "More than 15,000 successful operations, more than 50,000 cases treated and 5,000 fracture fixation cases.",
+      ar: "أكثر من ١٥ ألف عملية ناجحة، وأكثر من ٥٠ ألف حالة تم علاجها، و٥ آلاف حالة تثبيت كسور.",
     },
   },
   {
     id: "milestone-experience",
-    year: { en: "30 Years", ar: "٣٠ عامًا" },
+    year: { en: "25 Years", ar: "٢٥ عامًا" },
     icon: "experience",
     title: { en: "Consultant Orthopedic Surgeon", ar: "استشاري جراحة العظام" },
-    institution: { en: "Three decades of practice", ar: "ثلاثة عقود من الممارسة" },
+    institution: { en: "A quarter of a century of practice", ar: "ربع قرن من الممارسة" },
     description: {
-      en: "Thirty years of diagnosing, treating and following up orthopedic patients.",
-      ar: "ثلاثون عامًا من تشخيص وعلاج ومتابعة مرضى العظام.",
+      en: "Twenty-five years of diagnosing, treating and following up orthopedic patients.",
+      ar: "خمسة وعشرون عامًا من تشخيص وعلاج ومتابعة مرضى العظام.",
     },
   },
   {
     id: "milestone-clinics",
     year: { en: "Today", ar: "اليوم" },
     icon: "map-pin",
-    title: { en: "Two Clinics", ar: "عيادتان لاستقبال المرضى" },
-    institution: { en: "Madinaty · Shibin El Qanater", ar: "مدينتي · شبين القناطر" },
+    title: { en: "Two Clinics in Madinaty", ar: "عيادتان في مدينتي" },
+    institution: { en: "All Seasons Park · Medical Center 1", ar: "أول سيزونز بارك · المركز الطبي 1" },
     description: {
-      en: "Patients are seen in Madinaty and in Shibin El Qanater, Qalyubia.",
-      ar: "يستقبل المرضى في مدينتي وفي شبين القناطر بالقليوبية.",
+      en: "Patients are seen at his two clinics in Madinaty: All Seasons Park and Medical Center 1.",
+      ar: "يستقبل المرضى في عيادتيه بمدينتي: أول سيزونز بارك والمركز الطبي 1.",
     },
   },
 ];

@@ -23,29 +23,36 @@ Two places to enter content:
 | Fact | Where it appears |
 |---|---|
 | Dr. Ayman El-Tanany (د. أيمن الطناني), Consultant Orthopedic Surgeon (استشاري جراحة العظام) | Navbar, footer, every hero, About, structured data |
-| Specialties: orthopedic surgery, joint surgery, spine surgery, sports injuries, musculoskeletal conditions | Services, About, Home, structured data (`knowsAbout`) |
-| 30 years of experience | Hero, statistics, About, "Why choose", career |
-| About 6,500 successful operations (always shown as "about" / "حوالي" / "≈") | Hero, statistics, About, career |
+| Specialties: orthopedic surgery, joint surgery, spine surgery, sports injuries, musculoskeletal conditions, **spinal fixation** and **long bone fracture fixation** | Services, About, Home, structured data (`knowsAbout`). Home and About show spinal fixation and long bone fracture fixation first, in place of Orthopedic Surgery and Joint Surgery, which stay on the Services page |
+| 25 years of experience | Hero, statistics, About, "Why choose", career, intro video text |
+| More than 15,000 successful operations (shown as "15,000+" / "أكثر من ١٥ ألف") | Hero, statistics, About, "Why choose", career |
+| More than 50,000 cases treated (shown as "50,000+") | Statistics, About, career |
+| 5,000 fracture fixation cases | Statistics, About, career, the long bone fracture fixation page |
 | Graduate of Kasr Al Ainy Faculty of Medicine, Cairo University | About, "Why choose", career, structured data (`alumniOf`) |
 | Has worked at Nasser Institute Hospital for Research and Treatment, Red Crescent Hospital, Agouza Hospital and Al Haram Hospital | About biography and career timeline, Home "Why choose", About search description |
-| Clinics in Madinaty and in Shibin El Qanater, Qalyubia (town only) | Home "Two Clinics Near You", Contact, footer |
+| Two clinics, both in Madinaty: All Seasons Park ([map](https://maps.app.goo.gl/awijDK35eegaLKj2A)) and Medical Center 1, South Sector ([map](https://maps.app.goo.gl/osfBy3q9C2C3XPgDA)) | Home "Two Clinics in Madinaty", Contact, footer, structured data. Each clinic card opens its map |
 | Phones 0100 300 6307 and 0122 340 6728 | Hero panel, Contact, footer, clinic cards, structured data |
+
+The text beside the Home introduction video is, at the team's request, the
+same wording as on Dr. Islam Mousa's site, with Dr. Ayman's name and 25 years.
+It mentions joint replacement, arthroscopic sports repairs and joint
+reconstruction, so the doctor should confirm he wants those named
+([data/doctorIntro.ts](data/doctorIntro.ts)).
 
 ## 2. Still needed
 
 | Needed | What the site does now | File | CMS screen |
 |---|---|---|---|
 | **Confirm WhatsApp is on 0100 300 6307.** The booking form sends its messages there | WhatsApp buttons and the form use that number | [data/contact.ts](data/contact.ts) | Settings → Contact |
-| Street address of each clinic | Only the town is shown | [data/contact.ts](data/contact.ts) | Content → Clinic Locations |
-| Google Maps link of each clinic | Cards show the phone numbers instead of "Open in Maps" | [data/contact.ts](data/contact.ts) | Content → Clinic Locations |
+| Confirm how each clinic should be named and the exact unit or floor, if any | Shown as "Madinaty — All Seasons Park" and "Madinaty — Medical Center 1", with the area from each map link | [data/contact.ts](data/contact.ts) | Content → Clinic Locations |
 | Visiting days and hours of each clinic, and general booking hours | Hidden | [data/contact.ts](data/contact.ts) | Content → Clinic Locations; Settings → Contact |
 | Which number belongs to which clinic, if they differ | Both numbers are shown for both clinics | [data/contact.ts](data/contact.ts) | Content → Clinic Locations |
 | Email address | Hidden. The booking form offers WhatsApp or a phone call as the reply method (it has no email field) | [data/contact.ts](data/contact.ts) | Settings → Contact |
 | Facebook, Instagram or YouTube accounts | Not shown (only phone and WhatsApp) | [data/contact.ts](data/contact.ts) | Settings → Social |
 | Confirm the Arabic name spelling **د. أيمن الطناني** | Used everywhere | [data/site.ts](data/site.ts) | Settings → Website |
-| Career details: his post and years at each of the four hospitals, and whether he still works at any of them | The timeline uses stage labels ("Kasr Al Ainy", "Hospitals", "30 Years", "Today") instead of years, and the hospitals are described as past experience only | [data/career.ts](data/career.ts) | Content → Career Journey |
+| Career details: his post and years at each of the four hospitals, and whether he still works at any of them | The timeline uses stage labels ("Kasr Al Ainy", "Hospitals", "25 Years", "Today") instead of years, and the hospitals are described as past experience only | [data/career.ts](data/career.ts) | Content → Career Journey |
 | Certificates, with a scan of each | The section is hidden while empty | [data/certificates.ts](data/certificates.ts) | Content → Certificates |
-| **Which procedures he performs** (for example joint replacement, arthroscopy, ACL reconstruction, spinal fixation) | The copy names conditions and the five specialties, never a specific operation. Procedure pages can be added once confirmed | [data/specialties.ts](data/specialties.ts) | Content → Services |
+| **Which other procedures he performs** (for example joint replacement, arthroscopy, ACL reconstruction). Spinal fixation and long bone fracture fixation are confirmed and have their own pages | Apart from those two, the copy names conditions and specialties, never a specific operation (the intro video text is the exception, see section 1). More procedure pages can be added once confirmed | [data/specialties.ts](data/specialties.ts) | Content → Services |
 | Clinic policy: referral needed? remote consultations? | Not mentioned | [data/faq.ts](data/faq.ts) | Content → FAQs |
 | Patient reviews, supplied **with each patient's consent** | The section is hidden while empty | [data/reviews.ts](data/reviews.ts) | Content → Reviews |
 | Published research, if any | Hidden while empty | [data/research.ts](data/research.ts) | Content → Research Papers |
@@ -62,7 +69,7 @@ but it appears under the doctor's name, so he should read it first.
 
 | Copy | File | What to check |
 |---|---|---|
-| 6 specialties and their detail pages | [data/specialties.ts](data/specialties.ts) | Medical accuracy; that each area matches his practice |
+| 8 specialties and their detail pages, including the new spinal fixation and long bone fracture fixation pages | [data/specialties.ts](data/specialties.ts) | Medical accuracy; that each area matches his practice |
 | 8 conditions and their detail pages (symptoms, diagnosis and treatment, when to see a specialist) | [data/conditions.ts](data/conditions.ts) | Medical accuracy and the red-flag advice |
 | 12 FAQ answers | [data/faq.ts](data/faq.ts) | Medical accuracy; recovery wording is deliberately general |
 | 8 articles | [data/articles.ts](data/articles.ts) | Medical accuracy. No author is shown; add him as author once approved. The publish dates (October to December 2026) can be changed |
@@ -78,7 +85,8 @@ If the doctor confirms it, it can fill some of section 2:
 - [Vezeeta: Dr. Ayman El-Tanany](https://www.vezeeta.com/en/dr/doctor-ayman-eltanany-orthopedics) lists a consultant in
   orthopedic, joint and spine surgery; a fellowship of the European Orthopedic
   Society; a consultant post at Heliopolis Specialized Hospital; and a clinic at
-  All Season Mall, Madinaty.
+  All Season Mall, Madinaty. (The All Seasons Park clinic is now confirmed by
+  the team's own map link; the fellowship and the hospital post are not.)
 
 ## 5. Technical decisions
 

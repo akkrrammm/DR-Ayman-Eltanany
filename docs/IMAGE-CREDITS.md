@@ -29,6 +29,8 @@ Every photo gets the same treatment so the set reads as one identity:
 
 | File (`public/images/…`) | Pexels photo | Photographer |
 |---|---|---|
+| `specialties/spinal-fixation.webp` | [27376659](https://www.pexels.com/photo/27376659/) | see the Pexels page |
+| `specialties/long-bone-fracture-fixation.webp` | [7446985](https://www.pexels.com/photo/7446985/) | see the Pexels page |
 | `specialties/orthopedic-surgery.webp` | [7446986](https://www.pexels.com/photo/7446986/) | Gustavo Fring |
 | `specialties/joint-surgery.webp` | [30964506](https://www.pexels.com/photo/30964506/) | Viktors Duks |
 | `specialties/spine-surgery.webp` | [13697925](https://www.pexels.com/photo/13697925/) | see the Pexels page |

@@ -23,7 +23,7 @@ import { contactFormContent, whatsappTemplate } from "@/data/contactForm";
 import { contactInfo, contactLocations } from "@/data/contact";
 import { specialtiesIntro, specialtySeeds } from "@/data/specialties";
 import { conditionsIntro, conditionSeeds } from "@/data/conditions";
-import { careCta, careLinks, featuredConditionSlugs } from "@/data/care";
+import { careCta, careLinks, featuredConditionSlugs, featuredServiceSlugs } from "@/data/care";
 import { articleSeeds, articlesIntro } from "@/data/articles";
 import { videos, videosIntro } from "@/data/videos";
 import { contactCallCard, heroCtas, pageHeroes, sectionIntros } from "@/data/pages";
@@ -113,13 +113,15 @@ emit(
   "-- content in the CMS after this has run (or edit /data and regenerate before).",
   "--",
   "-- Verified facts only: consultant orthopedic surgeon; orthopedic, joint and",
-  "-- spine surgery, sports injuries and musculoskeletal conditions; 30 years of",
-  "-- experience; approximately 6,500 operations; Kasr Al Ainy Faculty of",
-  "-- Medicine, Cairo University; clinics in Madinaty and in Shibin El Qanater,",
-  "-- Qalyubia; phones 01003006307 and 01223406728. Nothing else is stated as a",
-  "-- fact: no street addresses, hours, map links, email, certificates, reviews,",
-  "-- awards or procedures beyond these. Placeholder rows those would fill are",
-  "-- hidden instead (see CONTENT-NEEDED.md).",
+  "-- spine surgery, spinal fixation, long bone fracture fixation, sports injuries",
+  "-- and musculoskeletal conditions; 25 years of experience; more than 15,000",
+  "-- successful operations; more than 50,000 cases treated; 5,000 fracture",
+  "-- fixation cases; Kasr Al Ainy Faculty of Medicine, Cairo University; two",
+  "-- clinics in Madinaty (All Seasons Park and Medical Center 1) with their",
+  "-- Google Maps links; phones 01003006307 and 01223406728. Nothing else is",
+  "-- stated as a fact: no hours, email, certificates, reviews, awards or",
+  "-- procedures beyond these. Placeholder rows those would fill are hidden",
+  "-- instead (see CONTENT-NEEDED.md).",
   "--",
   "-- Schema: two optional columns only — a second phone number and an Arabic",
   "-- career year. Everything else is content.",
@@ -221,15 +223,15 @@ emit(
   `  whatsapp_template_en = ${q(whatsappTemplate.en)}, whatsapp_template_ar = ${q(whatsappTemplate.ar)}`,
   "where id;",
   "",
-  "-- The two clinics: town only until street addresses, hours and map links are",
-  "-- confirmed. Without a map link the card offers the booking numbers.",
+  "-- The two clinics, both in Madinaty, with the Google Maps links the doctor's",
+  "-- team supplied. Hours are not confirmed yet, so they stay empty (hidden).",
 );
 contactLocations.forEach((location, index) => {
   emit(
     "insert into public.contact_locations (id, name_en, name_ar, address_en, address_ar, hours_en, hours_ar, map_url, display_order, is_active)",
-    `values (${uuid("42000000", index + 1)}, ${q(location.name.en)}, ${q(location.name.ar)}, ${q(location.address.en)}, ${q(location.address.ar)}, null, null, '', ${index + 1}, true)`,
+    `values (${uuid("42000000", index + 1)}, ${q(location.name.en)}, ${q(location.name.ar)}, ${q(location.address.en)}, ${q(location.address.ar)}, null, null, ${q(location.mapUrl)}, ${index + 1}, true)`,
     "on conflict (id) do update set name_en = excluded.name_en, name_ar = excluded.name_ar, address_en = excluded.address_en,",
-    "  address_ar = excluded.address_ar, hours_en = null, hours_ar = null, map_url = '', display_order = excluded.display_order, is_active = true;",
+    "  address_ar = excluded.address_ar, hours_en = null, hours_ar = null, map_url = excluded.map_url, display_order = excluded.display_order, is_active = true;",
   );
 });
 emit(
@@ -417,7 +419,9 @@ function careUpsert(table: "services" | "conditions", id: string, seed: Seed, or
     "",
   );
 }
-specialtySeeds.forEach((seed, index) => careUpsert("services", serviceId(index), seed, index + 1, true));
+specialtySeeds.forEach((seed, index) =>
+  careUpsert("services", serviceId(index), seed, index + 1, featuredServiceSlugs.includes(seed.slug)),
+);
 conditionSeeds.forEach((seed, index) =>
   careUpsert("conditions", conditionId(index), seed, index + 1, featuredConditionSlugs.includes(seed.slug)),
 );

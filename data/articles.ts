@@ -79,7 +79,7 @@ export const articleSeeds: ArticleSeed[] = [
         "- The knee is hot and red, especially with fever — this needs prompt medical attention",
         "## How the cause is diagnosed",
         "The diagnosis starts with your story and a careful examination of the knee's movement, stability and tender points. An X-ray shows the bones and the joint space, and an MRI is requested when a meniscus or ligament injury is suspected. From there, treatment is matched to the cause — physiotherapy, medication, weight management or, when it is truly needed, surgery.",
-        "Read more about [knee pain and knee osteoarthritis](/en/conditions/knee-pain), or [book a consultation](/en/contact) at the Madinaty or Shibin El Qanater clinic.",
+        "Read more about [knee pain and knee osteoarthritis](/en/conditions/knee-pain), or [book a consultation](/en/contact) at one of the two clinics in Madinaty.",
       ],
       ar: [
         "ألم الركبة من أكتر الأسباب اللي بتخلي الناس تروح عيادة العظام. الركبة بتشيل وزن جسمك في كل خطوة، فحتى المشكلة الصغيرة جوه المفصل ممكن تأثر على المشي وطلوع السلم والنوم. والخبر الكويس إن أغلب حالات ألم الركبة بتتعالج من غير جراحة لما السبب يبقى واضح.",
@@ -100,7 +100,7 @@ export const articleSeeds: ArticleSeed[] = [
         "- الركبة سخنة وحمرا، خصوصًا مع سخونية؛ دي محتاجة كشف سريع",
         "## السبب بيتشخص إزاي",
         "التشخيص بيبدأ بكلامك عن الألم، وكشف دقيق على حركة الركبة وثباتها وأماكن الألم. الإكس راي بيوضح العظم والمسافة بين المفصل، والرنين بيتطلب لو فيه شك في إصابة غضروف هلالي أو رباط. وبعدها العلاج بيتحدد حسب السبب: علاج طبيعي، أو أدوية، أو التحكم في الوزن، أو الجراحة لما تكون فعلًا ضرورية.",
-        "اقرأ أكتر عن [ألم الركبة وخشونة الركبة](/ar/conditions/knee-pain)، أو [احجز استشارة](/ar/contact) في عيادة مدينتي أو شبين القناطر.",
+        "اقرأ أكتر عن [ألم الركبة وخشونة الركبة](/ar/conditions/knee-pain)، أو [احجز استشارة](/ar/contact) في إحدى العيادتين بمدينتي.",
       ],
     },
     image: {
@@ -627,7 +627,7 @@ export const articleSeeds: ArticleSeed[] = [
         "## What happens during the visit",
         "Dr. Ayman El-Tanany will listen to your history, examine the affected area carefully and review your imaging. By the end of the consultation you should understand your diagnosis and the next step — whether that is further tests, a non-surgical treatment plan or a discussion of surgery.",
         "## Booking",
-        "Consultations are available at the Madinaty clinic and the Shibin El Qanater clinic in Qalyubia. Call 0100 300 6307 or 0122 340 6728, or [send a booking request](/en/contact). Read more about [orthopedic consultation and treatment planning](/en/services/orthopedic-consultation).",
+        "Consultations are available at both clinics in Madinaty: All Seasons Park and Medical Center 1. Call 0100 300 6307 or 0122 340 6728, or [send a booking request](/en/contact). Read more about [orthopedic consultation and treatment planning](/en/services/orthopedic-consultation).",
       ],
       ar: [
         "كشف العظام فرصتك تفهم إيه سبب الألم اللي عندك وإيه اللي ممكن يتعمل. ولما تيجي محضّر، الزيارة بتفيدك أكتر وبتساعد الدكتور يوصل لتشخيص دقيق.",
@@ -655,7 +655,7 @@ export const articleSeeds: ArticleSeed[] = [
         "## إيه اللي بيحصل في الكشف",
         "د. أيمن الطناني هيسمع منك تاريخ المشكلة، ويكشف على المكان المصاب بدقة، ويراجع الأشعة. وفي آخر الاستشارة المفروض تكون فاهم تشخيصك والخطوة الجاية: فحوصات إضافية، أو خطة علاج من غير جراحة، أو مناقشة للجراحة.",
         "## الحجز",
-        "الاستشارة متاحة في عيادة مدينتي وعيادة شبين القناطر بالقليوبية. اتصل على 01003006307 أو 01223406728، أو [ابعت طلب حجز](/ar/contact). واقرأ أكتر عن [استشارة العظام وخطة العلاج](/ar/services/orthopedic-consultation).",
+        "الاستشارة متاحة في العيادتين بمدينتي: أول سيزونز بارك والمركز الطبي 1. اتصل على 01003006307 أو 01223406728، أو [ابعت طلب حجز](/ar/contact). واقرأ أكتر عن [استشارة العظام وخطة العلاج](/ar/services/orthopedic-consultation).",
       ],
     },
     image: {
@@ -669,8 +669,8 @@ export const articleSeeds: ArticleSeed[] = [
     seo: {
       title: { en: "Preparing for an Orthopedic Consultation | Dr. Ayman El-Tanany", ar: "قبل كشف العظام: تجيب إيه وتسأل عن إيه | د. أيمن الطناني" },
       description: {
-        en: "What to bring to your orthopedic consultation, how to describe your symptoms and the questions worth asking — plus how to book in Madinaty or Shibin El Qanater.",
-        ar: "تجيب معاك إيه في كشف العظام، وإزاي توصف الأعراض، والأسئلة اللي تستاهل تسألها، وإزاي تحجز في مدينتي أو شبين القناطر.",
+        en: "What to bring to your orthopedic consultation, how to describe your symptoms and the questions worth asking — plus how to book at his clinics in Madinaty.",
+        ar: "تجيب معاك إيه في كشف العظام، وإزاي توصف الأعراض، والأسئلة اللي تستاهل تسألها، وإزاي تحجز في عيادتيه بمدينتي.",
       },
     },
   },

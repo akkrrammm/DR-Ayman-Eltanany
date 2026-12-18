@@ -137,8 +137,8 @@ export const faqItems: FaqItem[] = [
       ar: "د. أيمن بيكشف فين؟",
     },
     answer: {
-      en: "Dr. Ayman El-Tanany sees patients at two clinics: in Madinaty, and in Shibin El Qanater, Qalyubia. Call to book at the clinic that is most convenient for you.",
-      ar: "د. أيمن الطناني بيستقبل المرضى في عيادتين: في مدينتي، وفي شبين القناطر بالقليوبية. اتصل واحجز في العيادة الأقرب ليك.",
+      en: "Dr. Ayman El-Tanany sees patients at two clinics, both in Madinaty: All Seasons Park and Medical Center 1. Call to book at the clinic that is most convenient for you.",
+      ar: "د. أيمن الطناني بيستقبل المرضى في عيادتين، الاتنين في مدينتي: أول سيزونز بارك والمركز الطبي 1. اتصل واحجز في العيادة الأقرب ليك.",
     },
   },
   {

@@ -9,22 +9,27 @@ export interface DoctorIntroContent {
   video: MediaVideo;
 }
 
+/**
+ * The text beside the introduction video is, at the doctor's team's request,
+ * the same wording as on Dr. Islam Mousa's site — only the name and the years
+ * of experience (25) are Dr. Ayman El-Tanany's.
+ */
 export const doctorIntroContent: DoctorIntroContent = {
-  eyebrow: { en: "Meet Your Surgeon", ar: "تعرّف على طبيبك" },
+  eyebrow: { en: "Meet Your Surgeon", ar: "تعرف على طبيبك" },
   title: {
-    en: "A Clear Path from Diagnosis to Recovery",
-    ar: "طريق واضح من التشخيص حتى التعافي",
+    en: "A Surgeon Focused on Your Full Recovery",
+    ar: "جراح يركز على تعافيك الكامل",
   },
   paragraph: {
-    en: "Every visit starts with listening to how the pain began and how it affects your day, followed by a careful examination and only the imaging your case actually needs. Dr. Ayman then explains what is going on in plain language and walks you through every option, from physiotherapy and medication to surgery when it is truly indicated.",
-    ar: "كل زيارة تبدأ بالاستماع لك: إزاي بدأ الألم وإزاي بيأثر على يومك، ثم كشف دقيق والأشعة والتحاليل اللي حالتك محتاجاها فعلًا. بعدها يشرح لك د. أيمن حالتك بكلام بسيط، ويعرض عليك كل الاختيارات، من العلاج الطبيعي والأدوية وحتى الجراحة عندما تكون ضرورية فعلًا.",
+    en: "With 25 years dedicated to orthopedic and joint replacement surgery, Dr. Ayman El-Tanany has built a practice on precision, evidence-based technique and genuine care for every patient's story.",
+    ar: "بخبرة تمتد ٢٥ عامًا في جراحة العظام واستبدال المفاصل، بنى د. أيمن الطناني ممارسة طبية قائمة على الدقة والأسلوب العلمي والاهتمام الحقيقي بقصة كل مريض.",
   },
   supporting: {
-    en: "When surgery is the right step, you will know why, what to expect and how recovery will go — and follow-up continues until you are back to your normal routine.",
-    ar: "ولو كانت الجراحة هي الخطوة الصحيحة، هتكون فاهم ليه، وإيه اللي هيحصل، وإزاي هتكون فترة التعافي، والمتابعة مستمرة لحد ما ترجع لحياتك الطبيعية.",
+    en: "From arthroscopic sports repairs to complex joint reconstruction, every treatment plan is tailored — combining modern technology with a calm, reassuring approach.",
+    ar: "من إصلاحات المناظير الرياضية إلى إعادة بناء المفاصل المعقدة، تُصمَّم كل خطة علاجية خصيصًا لكل حالة، بالجمع بين التقنية الحديثة وأسلوب هادئ ومطمئن.",
   },
   cta: {
-    label: { en: "More About Dr. Ayman El-Tanany", ar: "تعرّف أكثر على د. أيمن الطناني" },
+    label: { en: "Learn More About Dr. Ayman El-Tanany", ar: "تعرف أكثر على د. أيمن الطناني" },
     path: "about",
   },
   video: {

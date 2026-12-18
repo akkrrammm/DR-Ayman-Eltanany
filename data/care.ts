@@ -12,6 +12,8 @@ import { specialtySeeds } from "./specialties";
 
 /** Which conditions each service covers — shown both ways as "related" chips. */
 export const careLinks: Record<string, string[]> = {
+  "spinal-fixation": ["lower-back-pain", "disc-herniation-sciatica"],
+  "long-bone-fracture-fixation": [],
   "orthopedic-surgery": ["knee-pain", "hip-pain", "shoulder-pain", "arthritis-joint-pain"],
   "joint-surgery": ["knee-pain", "hip-pain", "shoulder-pain", "arthritis-joint-pain", "ligament-meniscus-injuries"],
   "spine-surgery": ["lower-back-pain", "disc-herniation-sciatica", "neck-pain"],
@@ -19,6 +21,20 @@ export const careLinks: Record<string, string[]> = {
   "musculoskeletal-conditions": ["arthritis-joint-pain", "lower-back-pain", "neck-pain", "shoulder-pain"],
   "orthopedic-consultation": ["knee-pain", "lower-back-pain", "arthritis-joint-pain"],
 };
+
+/**
+ * Services shown on the Home and About pages, in the doctor's chosen order:
+ * spinal fixation and long bone fracture fixation took the places of
+ * Orthopedic Surgery and Joint Surgery, which stay on the Services page.
+ */
+export const featuredServiceSlugs = [
+  "spinal-fixation",
+  "long-bone-fracture-fixation",
+  "spine-surgery",
+  "sports-injuries",
+  "musculoskeletal-conditions",
+  "orthopedic-consultation",
+];
 
 /** Conditions shown on the Home page; the others appear on the Services page. */
 export const featuredConditionSlugs = [
@@ -41,7 +57,7 @@ export const specialties: CareItem[] = specialtySeeds.map((seed) => ({
   ...seed,
   kind: "service",
   cta: careCta,
-  featured: true,
+  featured: featuredServiceSlugs.includes(seed.slug),
   related: conditionSeeds.filter((c) => careLinks[seed.slug]?.includes(c.slug)).map((c) => link("condition", c)),
 }));
 

@@ -6,10 +6,12 @@ import type { Localized } from "@/lib/types";
  *
  * Verified facts used across the site (supplied by the doctor's team):
  * consultant orthopedic surgeon (orthopedic, joint and spine surgery, sports
- * injuries, musculoskeletal conditions); 30 years of experience; approximately
- * 6,500 successful operations; graduate of Kasr Al Ainy Faculty of Medicine,
- * Cairo University; clinics in Madinaty and Shibin El Qanater (Qalyubia);
- * phones 01003006307 and 01223406728. Nothing beyond these is claimed.
+ * injuries, musculoskeletal conditions, spinal fixation and long bone
+ * fracture fixation); 25 years of experience; more than 15,000 successful
+ * operations; more than 50,000 cases treated; 5,000 fracture fixation cases;
+ * graduate of Kasr Al Ainy Faculty of Medicine, Cairo University; two clinics
+ * in Madinaty (All Seasons Park and Medical Center 1); phones 01003006307
+ * and 01223406728. Nothing beyond these is claimed.
  */
 export const siteContent = {
   brand: {
@@ -30,13 +32,13 @@ export const siteContent = {
       ar: "%s | د. أيمن الطناني",
     } satisfies Localized,
     defaultTitle: {
-      en: "Dr. Ayman El-Tanany | Consultant Orthopedic Surgeon in Madinaty & Shibin El Qanater",
-      ar: "د. أيمن الطناني | استشاري جراحة العظام في مدينتي وشبين القناطر",
+      en: "Dr. Ayman El-Tanany | Consultant Orthopedic Surgeon in Madinaty",
+      ar: "د. أيمن الطناني | استشاري جراحة العظام في مدينتي",
     } satisfies Localized,
     /** The Home page's meta description, and the default for any page without one. */
     defaultDescription: {
-      en: "Consultant orthopedic surgeon with 30 years of experience and about 6,500 operations. Joint, spine and sports injury care in Madinaty and Shibin El Qanater.",
-      ar: "استشاري جراحة العظام بخبرة ٣٠ عامًا وحوالي ٦٥٠٠ عملية جراحية. علاج المفاصل والعمود الفقري وإصابات الملاعب في مدينتي وشبين القناطر.",
+      en: "Consultant orthopedic surgeon with 25 years of experience and more than 15,000 successful operations. Joint, spine, fracture and sports injury care in Madinaty.",
+      ar: "استشاري جراحة العظام بخبرة ٢٥ عامًا وأكثر من ١٥ ألف عملية ناجحة. علاج المفاصل والعمود الفقري والكسور وإصابات الملاعب في مدينتي.",
     } satisfies Localized,
     keywords: {
       en: [
@@ -44,6 +46,8 @@ export const siteContent = {
         "orthopedic doctor in Egypt",
         "joint surgeon",
         "spine specialist",
+        "spinal fixation",
+        "fracture fixation",
         "sports injury specialist",
         "knee pain",
         "back pain",
@@ -53,9 +57,10 @@ export const siteContent = {
         "استشاري جراحة عظام",
         "دكتور عظام",
         "دكتور عظام في مدينتي",
-        "دكتور عظام في شبين القناطر",
         "دكتور مفاصل",
         "دكتور عمود فقري",
+        "تثبيت العمود الفقري",
+        "تثبيت الكسور",
         "دكتور إصابات ملاعب",
         "الانزلاق الغضروفي",
       ],
@@ -73,8 +78,8 @@ export const siteContent = {
 
   footer: {
     tagline: {
-      en: "Consultant orthopedic surgeon for joints, spine and sports injuries — 30 years of experience, with clinics in Madinaty and Shibin El Qanater.",
-      ar: "استشاري جراحة العظام والمفاصل والعمود الفقري وإصابات الملاعب، بخبرة ٣٠ عامًا وعيادتين في مدينتي وشبين القناطر.",
+      en: "Consultant orthopedic surgeon for joints, spine, fractures and sports injuries — 25 years of experience, with two clinics in Madinaty.",
+      ar: "استشاري جراحة العظام والمفاصل والعمود الفقري والكسور وإصابات الملاعب، بخبرة ٢٥ عامًا وعيادتين في مدينتي.",
     } satisfies Localized,
     rights: {
       en: "All rights reserved.",

@@ -25,13 +25,15 @@ function isProvided(value: string): boolean {
 }
 
 /**
- * Only the town is verified so far (no street addresses), so the address is
- * published as a locality. Once a full street address is entered in the CMS
- * it is published as given.
+ * A town on its own (e.g. "Madinaty, Egypt") is published as the locality.
+ * Anything more specific — a number, or a place with its area and city such
+ * as "All Seasons Park, Madinaty, New Cairo, Cairo" — is published as given,
+ * as the street address. Digits count in either script.
  */
 function clinicAddress(location: ContactLocation, locale: Locale): JsonLdObject {
   const address = location.address[locale];
-  const hasStreet = /\d/.test(address);
+  const parts = address.split(/[,،]/).filter((part) => part.trim());
+  const hasStreet = /[0-9٠-٩]/.test(address) || parts.length >= 3;
   return { "@type": "PostalAddress", ...(hasStreet ? { streetAddress: address } : { addressLocality: address }), addressCountry: "EG" };
 }
 
@@ -41,8 +43,24 @@ const ALUMNI_OF: Localized = {
   ar: "كلية طب قصر العيني، جامعة القاهرة",
 };
 const KNOWS_ABOUT: Localized<string[]> = {
-  en: ["Orthopedic surgery", "Joint surgery", "Spine surgery", "Sports injuries", "Musculoskeletal conditions"],
-  ar: ["جراحة العظام", "جراحة المفاصل", "جراحة العمود الفقري", "إصابات الملاعب", "أمراض الجهاز العضلي الهيكلي"],
+  en: [
+    "Orthopedic surgery",
+    "Joint surgery",
+    "Spine surgery",
+    "Spinal fixation",
+    "Long bone fracture fixation",
+    "Sports injuries",
+    "Musculoskeletal conditions",
+  ],
+  ar: [
+    "جراحة العظام",
+    "جراحة المفاصل",
+    "جراحة العمود الفقري",
+    "تثبيت العمود الفقري",
+    "تثبيت كسور العظام الطويلة",
+    "إصابات الملاعب",
+    "أمراض الجهاز العضلي الهيكلي",
+  ],
 };
 
 /**

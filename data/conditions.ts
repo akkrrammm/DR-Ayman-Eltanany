@@ -74,8 +74,8 @@ export const conditionSeeds: CareItemSeed[] = [
     seo: {
       title: { en: "Knee Pain & Osteoarthritis Treatment | Dr. Ayman El-Tanany", ar: "علاج ألم الركبة وخشونة الركبة | د. أيمن الطناني" },
       description: {
-        en: "Causes, symptoms and treatment of knee pain and knee osteoarthritis, with consultant orthopedic surgeon Dr. Ayman El-Tanany in Madinaty and Shibin El Qanater.",
-        ar: "أسباب وأعراض وعلاج ألم الركبة وخشونة الركبة مع استشاري جراحة العظام د. أيمن الطناني في مدينتي وشبين القناطر.",
+        en: "Causes, symptoms and treatment of knee pain and knee osteoarthritis, with consultant orthopedic surgeon Dr. Ayman El-Tanany in Madinaty.",
+        ar: "أسباب وأعراض وعلاج ألم الركبة وخشونة الركبة مع استشاري جراحة العظام د. أيمن الطناني في مدينتي.",
       },
     },
   },
@@ -141,8 +141,8 @@ export const conditionSeeds: CareItemSeed[] = [
     seo: {
       title: { en: "Lower Back Pain Treatment | Dr. Ayman El-Tanany", ar: "علاج ألم أسفل الظهر | د. أيمن الطناني" },
       description: {
-        en: "Causes, warning signs and treatment of lower back pain with consultant orthopedic surgeon Dr. Ayman El-Tanany. Clinics in Madinaty and Shibin El Qanater.",
-        ar: "أسباب ألم أسفل الظهر وعلامات الخطر وطرق العلاج مع استشاري جراحة العظام د. أيمن الطناني. عيادات في مدينتي وشبين القناطر.",
+        en: "Causes, warning signs and treatment of lower back pain with consultant orthopedic surgeon Dr. Ayman El-Tanany. Two clinics in Madinaty.",
+        ar: "أسباب ألم أسفل الظهر وعلامات الخطر وطرق العلاج مع استشاري جراحة العظام د. أيمن الطناني. عيادتان في مدينتي.",
       },
     },
   },
@@ -403,8 +403,8 @@ export const conditionSeeds: CareItemSeed[] = [
     seo: {
       title: { en: "Hip Pain Treatment | Dr. Ayman El-Tanany", ar: "علاج ألم الحوض ومفصل الفخذ | د. أيمن الطناني" },
       description: {
-        en: "Causes and treatment of hip pain and hip osteoarthritis with Dr. Ayman El-Tanany, consultant orthopedic surgeon in Madinaty and Shibin El Qanater.",
-        ar: "أسباب وعلاج ألم الحوض وخشونة مفصل الفخذ مع د. أيمن الطناني، استشاري جراحة العظام في مدينتي وشبين القناطر.",
+        en: "Causes and treatment of hip pain and hip osteoarthritis with Dr. Ayman El-Tanany, consultant orthopedic surgeon in Madinaty.",
+        ar: "أسباب وعلاج ألم الحوض وخشونة مفصل الفخذ مع د. أيمن الطناني، استشاري جراحة العظام في مدينتي.",
       },
     },
   },
@@ -470,8 +470,8 @@ export const conditionSeeds: CareItemSeed[] = [
     seo: {
       title: { en: "Arthritis & Joint Pain Treatment | Dr. Ayman El-Tanany", ar: "علاج الخشونة وآلام المفاصل | د. أيمن الطناني" },
       description: {
-        en: "Diagnosis and long-term management of osteoarthritis and joint pain with consultant orthopedic surgeon Dr. Ayman El-Tanany in Madinaty and Shibin El Qanater.",
-        ar: "تشخيص وعلاج الخشونة وآلام المفاصل على المدى الطويل مع استشاري جراحة العظام د. أيمن الطناني في مدينتي وشبين القناطر.",
+        en: "Diagnosis and long-term management of osteoarthritis and joint pain with consultant orthopedic surgeon Dr. Ayman El-Tanany in Madinaty.",
+        ar: "تشخيص وعلاج الخشونة وآلام المفاصل على المدى الطويل مع استشاري جراحة العظام د. أيمن الطناني في مدينتي.",
       },
     },
   },

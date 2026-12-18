@@ -224,8 +224,8 @@ export const videos: VideoItem[] = [
     slug: "meet-the-doctor",
     title: { en: "Meet Dr. Ayman El-Tanany", ar: "تعرّف على د. أيمن الطناني" },
     description: {
-      en: "Consultant orthopedic surgeon, Kasr Al Ainy graduate, with 30 years of experience — and his approach to patient care.",
-      ar: "استشاري جراحة العظام وخريج قصر العيني بخبرة ٣٠ عامًا، وأسلوبه في رعاية المرضى.",
+      en: "Consultant orthopedic surgeon, Kasr Al Ainy graduate, with 25 years of experience — and his approach to patient care.",
+      ar: "استشاري جراحة العظام وخريج قصر العيني بخبرة ٢٥ عامًا، وأسلوبه في رعاية المرضى.",
     },
     thumbnail: {
       src: "/images/videos/meet-the-doctor.webp",
@@ -242,8 +242,8 @@ export const videos: VideoItem[] = [
     slug: "your-visit-to-the-clinic",
     title: { en: "Your Visit to the Clinic", ar: "زيارتك للعيادة" },
     description: {
-      en: "What to expect when you visit the clinic in Madinaty or Shibin El Qanater, from booking to your treatment plan.",
-      ar: "تتوقع إيه لما تزور العيادة في مدينتي أو شبين القناطر، من الحجز لحد خطة العلاج.",
+      en: "What to expect when you visit the clinic in Madinaty, from booking to your treatment plan.",
+      ar: "تتوقع إيه لما تزور العيادة في مدينتي، من الحجز لحد خطة العلاج.",
     },
     thumbnail: {
       src: "/images/videos/clinic-visit.webp",

@@ -14,14 +14,14 @@ export interface StatItem {
 }
 
 /**
- * Verified figures only: 30 years of experience and approximately 6,500
- * successful operations (shown with "≈", since the figure is approximate),
- * plus two plain facts — the five verified areas of expertise and two clinics.
+ * The four verified figures, as supplied by the doctor's team: 25 years of
+ * experience, more than 15,000 successful operations, more than 50,000 cases
+ * treated and 5,000 fracture fixation cases.
  */
 export const statsContent: StatItem[] = [
   {
     id: "experience",
-    value: 30,
+    value: 25,
     prefix: "",
     suffix: "",
     label: { en: "Years of Experience", ar: "عامًا من الخبرة" },
@@ -30,32 +30,29 @@ export const statsContent: StatItem[] = [
   },
   {
     id: "operations",
-    value: 6500,
-    prefix: "≈",
-    suffix: "",
-    label: { en: "Successful Operations", ar: "عملية جراحية ناجحة" },
+    value: 15000,
+    prefix: "",
+    suffix: "+",
+    label: { en: "Successful Operations", ar: "عملية ناجحة" },
     icon: "procedures",
-    description: { en: "Approximately, across his career", ar: "تقريبًا على مدار مسيرته" },
+    description: { en: "Across his surgical career", ar: "على مدار مسيرته الجراحية" },
   },
   {
-    id: "specialties",
-    value: 5,
+    id: "cases",
+    value: 50000,
     prefix: "",
-    suffix: "",
-    label: { en: "Areas of Expertise", ar: "مجالات تخصص" },
-    icon: "joint",
-    description: {
-      en: "Orthopedics, joints, spine, sports injuries and musculoskeletal conditions",
-      ar: "العظام، والمفاصل، والعمود الفقري، وإصابات الملاعب، والجهاز العضلي الهيكلي",
-    },
+    suffix: "+",
+    label: { en: "Cases Treated", ar: "حالة تم علاجها" },
+    icon: "patients",
+    description: { en: "Bone, joint and spine conditions", ar: "في العظام والمفاصل والعمود الفقري" },
   },
   {
-    id: "clinics",
-    value: 2,
+    id: "fracture-fixation",
+    value: 5000,
     prefix: "",
     suffix: "",
-    label: { en: "Clinic Locations", ar: "عيادتان لاستقبالك" },
-    icon: "map-pin",
-    description: { en: "Madinaty and Shibin El Qanater", ar: "في مدينتي وشبين القناطر" },
+    label: { en: "Fracture Fixation Cases", ar: "حالة تثبيت كسور" },
+    icon: "fracture",
+    description: { en: "Surgical fixation of broken bones", ar: "تثبيت جراحي للعظام المكسورة" },
   },
 ];

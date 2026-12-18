@@ -83,22 +83,22 @@ export const PAGE_SEO_FALLBACK: Record<PublicPath, { title: Localized; descripti
   "": {
     title: {
       en: "Dr. Ayman El-Tanany | Consultant Orthopedic Surgeon",
-      ar: "د. أيمن الطناني | استشاري جراحة العظام في مدينتي وشبين القناطر",
+      ar: "د. أيمن الطناني | استشاري جراحة العظام في مدينتي",
     },
     description: siteContent.seo.defaultDescription,
   },
   about: {
     title: { en: "About Dr. Ayman El-Tanany | Consultant Orthopedic Surgeon", ar: "عن د. أيمن الطناني | استشاري جراحة العظام" },
     description: {
-      en: "Consultant orthopedic surgeon, Kasr Al Ainy graduate: 30 years, about 6,500 operations, and work at Nasser Institute, Red Crescent, Agouza and Al Haram hospitals.",
-      ar: "استشاري جراحة العظام خريج قصر العيني، بخبرة ٣٠ عامًا وحوالي ٦٥٠٠ عملية، وعمل في مستشفيات معهد ناصر والهلال الأحمر والعجوزة والهرم.",
+      en: "Consultant orthopedic surgeon, Kasr Al Ainy graduate: 25 years, 15,000+ successful operations, and work at Nasser Institute, Red Crescent, Agouza and Al Haram hospitals.",
+      ar: "استشاري جراحة العظام خريج قصر العيني، بخبرة ٢٥ عامًا وأكثر من ١٥ ألف عملية ناجحة، وعمل في مستشفيات معهد ناصر والهلال الأحمر والعجوزة والهرم.",
     },
   },
   services: {
     title: { en: "Orthopedic Specialties & Conditions | Dr. Ayman El-Tanany", ar: "تخصصات جراحة العظام والحالات | د. أيمن الطناني" },
     description: {
-      en: "Orthopedic, joint and spine surgery, sports injuries, knee pain, back pain, slipped disc and arthritis — diagnosis and treatment with Dr. Ayman El-Tanany.",
-      ar: "جراحة العظام والمفاصل والعمود الفقري وإصابات الملاعب، وعلاج خشونة الركبة وآلام الظهر والانزلاق الغضروفي مع د. أيمن الطناني.",
+      en: "Spinal fixation, long bone fracture fixation, joint and spine surgery, sports injuries, knee pain, back pain and slipped disc — care with Dr. Ayman El-Tanany.",
+      ar: "تثبيت العمود الفقري وكسور العظام الطويلة، وجراحة المفاصل والعمود الفقري، وإصابات الملاعب، وعلاج خشونة الركبة وآلام الظهر والانزلاق الغضروفي مع د. أيمن الطناني.",
     },
   },
   videos: {
@@ -116,10 +116,10 @@ export const PAGE_SEO_FALLBACK: Record<PublicPath, { title: Localized; descripti
     },
   },
   contact: {
-    title: { en: "Book an Appointment | Dr. Ayman El-Tanany", ar: "احجز موعد | د. أيمن الطناني، دكتور عظام في مدينتي وشبين القناطر" },
+    title: { en: "Book an Appointment | Dr. Ayman El-Tanany", ar: "احجز موعد | د. أيمن الطناني، دكتور عظام في مدينتي" },
     description: {
-      en: "Book with consultant orthopedic surgeon Dr. Ayman El-Tanany in Madinaty or Shibin El Qanater, Qalyubia. Call 0100 300 6307 or 0122 340 6728.",
-      ar: "احجز مع استشاري جراحة العظام د. أيمن الطناني في مدينتي أو شبين القناطر بالقليوبية. اتصل على 01003006307 أو 01223406728.",
+      en: "Book with consultant orthopedic surgeon Dr. Ayman El-Tanany at All Seasons Park or Medical Center 1, Madinaty. Call 0100 300 6307 or 0122 340 6728.",
+      ar: "احجز مع استشاري جراحة العظام د. أيمن الطناني في أول سيزونز بارك أو المركز الطبي 1 بمدينتي. اتصل على 01003006307 أو 01223406728.",
     },
   },
 };

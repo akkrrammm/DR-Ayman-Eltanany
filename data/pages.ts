@@ -44,11 +44,11 @@ export const heroCtas: Record<"home" | "about" | "services" | "videos" | "articl
 export const pageHeroes: Record<"about" | "services" | "videos" | "articles" | "contact", HeroCopy> = {
   about: {
     eyebrow: { en: "About the Doctor", ar: "عن الطبيب" },
-    headline: { en: "Three Decades of Orthopedic Surgery,", ar: "ثلاثة عقود في جراحة العظام" },
+    headline: { en: "25 Years of Orthopedic Surgery,", ar: "٢٥ عامًا في جراحة العظام" },
     headlineAccent: { en: "Built on Careful Diagnosis", ar: "أساسها التشخيص الدقيق" },
     description: {
-      en: "A Kasr Al Ainy graduate and consultant orthopedic surgeon with 30 years of experience and around 6,500 operations, caring for joints, spine and sports injuries.",
-      ar: "خريج طب قصر العيني واستشاري جراحة العظام، بخبرة ٣٠ عامًا وحوالي ٦٥٠٠ عملية جراحية، في علاج المفاصل والعمود الفقري وإصابات الملاعب.",
+      en: "A Kasr Al Ainy graduate and consultant orthopedic surgeon with 25 years of experience and more than 15,000 successful operations, caring for joints, the spine, fractures and sports injuries.",
+      ar: "خريج طب قصر العيني واستشاري جراحة العظام، بخبرة ٢٥ عامًا وأكثر من ١٥ ألف عملية ناجحة، في علاج المفاصل والعمود الفقري والكسور وإصابات الملاعب.",
     },
   },
   services: {
@@ -81,7 +81,7 @@ export const pageHeroes: Record<"about" | "services" | "videos" | "articles" | "
   contact: {
     eyebrow: { en: "Book an Appointment", ar: "احجز موعدك" },
     headline: { en: "Book Your Visit", ar: "احجز زيارتك" },
-    headlineAccent: { en: "in Madinaty or Shibin El Qanater", ar: "في مدينتي أو شبين القناطر" },
+    headlineAccent: { en: "in Madinaty", ar: "في مدينتي" },
     description: {
       en: "Call 0100 300 6307 or 0122 340 6728, or send a booking request on WhatsApp. Choose the clinic that is closest to you.",
       ar: "اتصل على 01003006307 أو 01223406728، أو ابعت طلب الحجز على واتساب، واختار العيادة الأقرب ليك.",
@@ -95,8 +95,8 @@ export const sectionIntros = {
     eyebrow: { en: "Areas of Expertise", ar: "مجالات التخصص" },
     title: { en: "What Dr. Ayman Treats", ar: "مجالات علاج د. أيمن" },
     description: {
-      en: "Orthopedic, joint and spine surgery, sports injuries and musculoskeletal conditions — each starting with an accurate diagnosis.",
-      ar: "جراحة العظام والمفاصل والعمود الفقري، وإصابات الملاعب، وأمراض الجهاز العضلي الهيكلي؛ وكلها تبدأ بتشخيص دقيق.",
+      en: "Spinal fixation, long bone fracture fixation, orthopedic, joint and spine surgery, sports injuries and musculoskeletal conditions — each starting with an accurate diagnosis.",
+      ar: "تثبيت العمود الفقري، وتثبيت كسور العظام الطويلة، وجراحة العظام والمفاصل والعمود الفقري، وإصابات الملاعب، وأمراض الجهاز العضلي الهيكلي؛ وكلها تبدأ بتشخيص دقيق.",
     },
   },
   servicesSpecialties: {
@@ -125,10 +125,10 @@ export const sectionIntros = {
   },
   homeClinics: {
     eyebrow: { en: "Our Clinics", ar: "عياداتنا" },
-    title: { en: "Two Clinics Near You", ar: "عيادتان قريبتان منك" },
+    title: { en: "Two Clinics in Madinaty", ar: "عيادتان في مدينتي" },
     description: {
-      en: "Dr. Ayman El-Tanany sees patients in Madinaty and in Shibin El Qanater, Qalyubia. Call either number to book at the clinic that suits you.",
-      ar: "يستقبل د. أيمن الطناني المرضى في مدينتي وفي شبين القناطر بالقليوبية. اتصل على أي رقم واحجز في العيادة الأنسب ليك.",
+      en: "Dr. Ayman El-Tanany sees patients at All Seasons Park and at Medical Center 1 in Madinaty. Call either number to book at the clinic that suits you.",
+      ar: "يستقبل د. أيمن الطناني المرضى في أول سيزونز بارك وفي المركز الطبي 1 بمدينتي. اتصل على أي رقم واحجز في العيادة الأنسب ليك.",
     },
   },
   contactForm: {
@@ -170,8 +170,8 @@ export const contactCallCard = {
   eyebrow: { en: "Call to Book", ar: "اتصل واحجز" } satisfies Localized,
   heading: { en: "Speak with the Clinic Directly", ar: "كلّم العيادة مباشرة" } satisfies Localized,
   lines: {
-    en: ["Consultant Orthopedic Surgeon", "30 years of experience, approximately 6,500 operations", "Clinics in Madinaty and Shibin El Qanater"],
-    ar: ["استشاري جراحة العظام", "خبرة ٣٠ عامًا وحوالي ٦٥٠٠ عملية جراحية", "عيادات في مدينتي وشبين القناطر"],
+    en: ["Consultant Orthopedic Surgeon", "25 years of experience, more than 15,000 successful operations", "Two clinics in Madinaty"],
+    ar: ["استشاري جراحة العظام", "خبرة ٢٥ عامًا وأكثر من ١٥ ألف عملية ناجحة", "عيادتان في مدينتي"],
   } satisfies Localized<string[]>,
   buttonLabel: { en: "Call Now", ar: "اتصل الآن" } satisfies Localized,
 };

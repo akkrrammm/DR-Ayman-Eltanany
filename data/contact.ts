@@ -6,9 +6,10 @@ import { clinicPhones } from "@/data/site";
  * when Supabase is unavailable — the same values the CMS is seeded with
  * (Global Settings → Contact Information, Content → Clinic Locations).
  *
- * Verified: the two phone numbers and the two clinic towns. Not provided yet
- * (left empty, so nothing is shown rather than something invented): an email
- * address, booking hours, street addresses and map links.
+ * Verified: the two phone numbers and the two clinics, both in Madinaty, with
+ * the Google Maps links the doctor's team supplied. Not provided yet (left
+ * empty, so nothing is shown rather than something invented): an email
+ * address and booking hours.
  *
  * TO CONFIRM: the WhatsApp destination is set to the first number. Confirm it
  * receives WhatsApp messages (CONTENT-NEEDED.md).
@@ -41,18 +42,18 @@ export interface ContactLocation {
 /** The clinic's branches, in display order — see lib/cms/publicSettings.ts's getContactLocations() for the CMS-editable version. */
 export const contactLocations: ContactLocation[] = [
   {
-    id: "clinic-madinaty",
-    name: { en: "Madinaty Clinic", ar: "عيادة مدينتي" },
-    address: { en: "Madinaty, Egypt", ar: "مدينتي، مصر" },
+    id: "clinic-all-seasons-park",
+    name: { en: "Madinaty — All Seasons Park", ar: "مدينتي – أول سيزونز بارك" },
+    address: { en: "All Seasons Park, Madinaty, New Cairo, Cairo", ar: "أول سيزونز بارك، مدينتي، القاهرة الجديدة، القاهرة" },
     hours: { en: "", ar: "" },
-    mapUrl: "",
+    mapUrl: "https://maps.app.goo.gl/awijDK35eegaLKj2A",
   },
   {
-    id: "clinic-shibin-el-qanater",
-    name: { en: "Shibin El Qanater Clinic", ar: "عيادة شبين القناطر" },
-    address: { en: "Shibin El Qanater, Qalyubia, Egypt", ar: "شبين القناطر، القليوبية، مصر" },
+    id: "clinic-medical-center-1",
+    name: { en: "Madinaty — Medical Center 1", ar: "مدينتي – المركز الطبي 1" },
+    address: { en: "Medical Center 1, South Sector, Madinaty, Cairo", ar: "المركز الطبي 1، القطاع الجنوبي، مدينتي، القاهرة" },
     hours: { en: "", ar: "" },
-    mapUrl: "",
+    mapUrl: "https://maps.app.goo.gl/osfBy3q9C2C3XPgDA",
   },
 ];
 

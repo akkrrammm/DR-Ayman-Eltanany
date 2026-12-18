@@ -26,16 +26,16 @@ export const trustPoints: TrustPoint[] = [
   {
     id: "experience",
     icon: "experience",
-    title: { en: "30 Years of Experience", ar: "خبرة ٣٠ عامًا" },
+    title: { en: "25 Years of Experience", ar: "خبرة ٢٥ عامًا" },
     description: {
-      en: "Three decades in orthopedic surgery, including work at Nasser Institute, Red Crescent, Agouza and Al Haram hospitals.",
-      ar: "ثلاثة عقود في جراحة العظام، منها العمل في مستشفيات معهد ناصر والهلال الأحمر والعجوزة والهرم.",
+      en: "A quarter of a century in orthopedic surgery, including work at Nasser Institute, Red Crescent, Agouza and Al Haram hospitals.",
+      ar: "ربع قرن في جراحة العظام، منها العمل في مستشفيات معهد ناصر والهلال الأحمر والعجوزة والهرم.",
     },
   },
   {
     id: "operations",
     icon: "procedures",
-    title: { en: "Around 6,500 Operations", ar: "حوالي ٦٥٠٠ عملية جراحية" },
+    title: { en: "15,000+ Successful Operations", ar: "أكثر من ١٥ ألف عملية ناجحة" },
     description: {
       en: "Extensive surgical experience behind every recommendation, including the decision not to operate.",
       ar: "خبرة جراحية واسعة وراء كل توصية، بما فيها قرار عدم اللجوء للجراحة.",
